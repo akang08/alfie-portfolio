@@ -50,7 +50,7 @@
             --surface-1: oklch(0.998 0.002 278.6);    /* Crisp elevated white cards */
             --surface-2: oklch(0.954 0.014 270.0);    /* Blueprint tint chips & hover */
             --surface-3: oklch(0.924 0.020 266.0);    /* Active hover & pills */
-            --surface-paper: oklch(0.968 0.011 274.0);/* Drafting plate for multiply CAD */
+            --surface-paper: #ffffff;                 /* Solid crisp white stage for CAD & drawings */
             --surface-photo: oklch(0.940 0.014 268.0);/* Recessed photo frame */
             --surface-glass: oklch(0.983 0.008 278.6 / 0.86);
 
@@ -111,7 +111,7 @@
             --surface-1: oklch(0.223 0.045 253.8);    /* Level 1: Midnight Slate cards (#0B1C30) */
             --surface-2: oklch(0.272 0.046 253.8);    /* Level 2: Hover cards, chips, trays */
             --surface-3: oklch(0.324 0.045 253.8);    /* Level 3: Active pills, toast */
-            --surface-paper: oklch(0.964 0.011 274.0);/* Blueprint drafting plate for multiply CAD */
+            --surface-paper: #ffffff;                 /* Solid crisp white stage for CAD & drawings */
             --surface-photo: oklch(0.150 0.030 253.8);/* Recessed photo frame */
             --surface-glass: oklch(0.178 0.036 253.8 / 0.86);
 
@@ -283,15 +283,13 @@
             overflow: hidden;
         }
 
-        /* Blueprint Paper drafting plate where white CAD backgrounds vanish via multiply */
+        /* Solid crisp matte stage for CAD models & drawings (no dots or transparency) */
         .cad-paper-stage {
             background-color: var(--surface-paper);
-            background-image: radial-gradient(var(--dot-tint) 1px, transparent 1px);
-            background-size: 16px 16px;
         }
 
         .cad-multiply {
-            mix-blend-mode: multiply;
+            mix-blend-mode: normal;
         }
 
         .photo-stage {
