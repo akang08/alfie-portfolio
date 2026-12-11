@@ -97,18 +97,22 @@
             /* Blueprint grid lines */
             --grid-line: oklch(0.402 0.198 262.7 / 0.048);
 
-            /* Concentric radius tokens: inner = outer - padding */
+            /* Concentric radius tokens: inner = outer - padding, clamped >= outer / 2 for images */
             --card-r: 20px;
-            --card-pad: 12px;
-            --card-inner-r: calc(var(--card-r) - var(--card-pad));
+            --card-pad: 10px;
+            --card-inner-r: max(calc(var(--card-r) - var(--card-pad)), calc(var(--card-r) / 2));
 
             --skill-r: 20px;
-            --skill-pad: 12px;
-            --skill-inner-r: calc(var(--skill-r) - var(--skill-pad));
+            --skill-pad: 10px;
+            --skill-inner-r: max(calc(var(--skill-r) - var(--skill-pad)), calc(var(--skill-r) / 2));
 
             --modal-r: 24px;
-            --modal-pad: 16px;
-            --modal-inner-r: calc(var(--modal-r) - var(--modal-pad));
+            --modal-pad: 12px;
+            --modal-inner-r: max(calc(var(--modal-r) - var(--modal-pad)), calc(var(--modal-r) / 2));
+
+            --thumb-r: 12px;
+            --thumb-pad: 6px;
+            --thumb-inner-r: max(calc(var(--thumb-r) - var(--thumb-pad)), calc(var(--thumb-r) / 2));
         }
 
         .dark {
@@ -854,7 +858,7 @@
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8" style="color: var(--ink-primary);">Technical Skills</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
                         <div class="px-2 pt-1.5 flex items-center gap-2">
                             <i data-lucide="cpu" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--primary-text);" aria-hidden="true"></i>
                             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary-text);">Software &amp; CAD</h3>
@@ -866,7 +870,7 @@
                         </div>
                     </div>
 
-                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
                         <div class="px-2 pt-1.5 flex items-center gap-2">
                             <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--tertiary-text);" aria-hidden="true"></i>
                             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--tertiary-text);">Manufacturing</h3>
@@ -879,7 +883,7 @@
                         </div>
                     </div>
 
-                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
                         <div class="px-2 pt-1.5 flex items-center gap-2">
                             <i data-lucide="sliders" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--secondary-text);" aria-hidden="true"></i>
                             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--secondary-text);">Engineering</h3>
@@ -987,7 +991,7 @@
                     <i data-lucide="x" class="w-5 h-5 stroke-w-medium" aria-hidden="true"></i>
                 </button>
             </div>
-            <div id="lightbox-content" class="p-4 flex items-center justify-center max-h-[75dvh] overflow-auto">
+            <div id="lightbox-content" class="flex items-center justify-center max-h-[75dvh] overflow-auto" style="padding: var(--modal-pad);">
                 <!-- Populated dynamically -->
             </div>
         </div>
@@ -1250,8 +1254,8 @@
 
             // Quick-Jump Edge-Faded Figure Carousel
             document.getElementById('detail-carousel').innerHTML = project.gallery.map(item => `
-                <button type="button" onclick="openLightbox('${project.id}', '${item.id}')" class="surface-interactive shrink-0 flex items-center gap-2.5 p-1.5 pr-3.5 rounded-[12px] text-left">
-                    <span class="w-10 h-10 rounded-[6px] overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border: 1px solid var(--border-subtle);">
+                <button type="button" onclick="openLightbox('${project.id}', '${item.id}')" class="surface-interactive shrink-0 flex items-center gap-2.5 pr-3.5 text-left" style="padding: var(--thumb-pad); padding-right: 0.875rem; border-radius: var(--thumb-r);">
+                    <span class="w-10 h-10 overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border-radius: var(--thumb-inner-r); border: 1px solid var(--border-subtle);">
                         <img src="${item.src}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${item.whiteBg ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}" />
                     </span>
                     <span class="leading-tight">
