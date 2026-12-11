@@ -2,7 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F8F9FF" id="meta-theme-color">
     <title>Alfie Kang — Engineering Design Portfolio</title>
     <meta name="description" content="Alfie Kang’s portfolio of mechanical design, precision machining, and UW Rocketry projects at the University of Waterloo.">
     <meta property="og:type" content="website">
@@ -10,13 +11,17 @@
     <meta property="og:title" content="Alfie Kang — Engineering Design Portfolio">
     <meta property="og:description" content="Alfie Kang’s portfolio of mechanical design, precision machining, and UW Rocketry projects at the University of Waterloo.">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <!-- Preconnect to external asset/CDN origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+    <!-- Google Fonts: Inter & JetBrains Mono (display=swap) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -45,6 +50,8 @@
               - Surface:   Blueprint Paper   (#F8F9FF -> oklch(0.983 0.008 278.6))
            ===================================================================== */
         :root {
+            color-scheme: light;
+
             /* Light mode (Default): Blueprint Paper canvas + crisp elevated sheets */
             --surface-0: oklch(0.983 0.008 278.6);    /* Blueprint Paper (#F8F9FF) */
             --surface-1: oklch(0.998 0.002 278.6);    /* Crisp elevated white cards */
@@ -57,7 +64,7 @@
             /* Typography: Midnight Slate hierarchy */
             --ink-primary: oklch(0.223 0.045 253.8);  /* Midnight Slate (#0B1C30) */
             --ink-secondary: oklch(0.405 0.030 255.0);/* Slate body copy */
-            --ink-muted: oklch(0.535 0.024 256.0);    /* Muted technical labels */
+            --ink-muted: oklch(0.515 0.024 256.0);    /* Muted technical labels (AA contrast) */
             --ink-on-accent: oklch(0.988 0.005 278.6);/* Crisp Blueprint White */
 
             /* Alpha borders — blend seamlessly into any surface */
@@ -89,7 +96,6 @@
 
             /* Blueprint grid lines */
             --grid-line: oklch(0.402 0.198 262.7 / 0.048);
-            --dot-tint: oklch(0.223 0.045 253.8 / 0.11);
 
             /* Concentric radius tokens: inner = outer - padding */
             --card-r: 20px;
@@ -106,6 +112,8 @@
         }
 
         .dark {
+            color-scheme: dark;
+
             /* Dark mode: Midnight Slate elevation ladder (depth via lighter surfaces) */
             --surface-0: oklch(0.178 0.036 253.8);    /* Level 0: Deep Midnight Slate canvas */
             --surface-1: oklch(0.223 0.045 253.8);    /* Level 1: Midnight Slate cards (#0B1C30) */
@@ -118,7 +126,7 @@
             /* Blueprint Paper typography on Midnight Slate */
             --ink-primary: oklch(0.975 0.008 278.6);
             --ink-secondary: oklch(0.790 0.018 262.0);
-            --ink-muted: oklch(0.640 0.022 258.0);
+            --ink-muted: oklch(0.675 0.020 258.0);
             --ink-on-accent: oklch(0.988 0.005 278.6);
 
             /* Alpha borders — light blueprint tint over Midnight Slate */
@@ -126,7 +134,7 @@
             --border-default: oklch(0.983 0.008 278.6 / 0.13);
             --border-strong: oklch(0.983 0.008 278.6 / 0.24);
 
-            /* Perceptually matched OKLCH accents for dark mode (equal L = 0.74 for text) */
+            /* Perceptually matched OKLCH accents for dark mode (equal L = 0.745 for text) */
             --primary: oklch(0.545 0.198 262.7);
             --primary-2: oklch(0.620 0.170 242.0);
             --primary-text: oklch(0.745 0.145 262.7);
@@ -149,21 +157,34 @@
             --surface-top-sheen: inset 0 1px 0 oklch(0.983 0.008 278.6 / 0.09);
 
             --grid-line: oklch(0.983 0.008 278.6 / 0.042);
-            --dot-tint: oklch(0.223 0.045 253.8 / 0.11);
         }
 
         /* =====================================================================
-           2. CANVAS, BLUEPRINT GRID & OKLCH GRADIENTS
+           2. CANVAS, TOUCH, TYPOGRAPHY & SAFE-AREA DEFAULTS
            ===================================================================== */
+        html {
+            scroll-padding-top: 5.5rem;
+            -webkit-tap-highlight-color: oklch(0.402 0.198 262.7 / 0.14);
+        }
+
+        @media (pointer: fine) {
+            html {
+                overscroll-behavior: none;
+            }
+        }
+
         body {
             background-color: var(--surface-0);
             color: var(--ink-primary);
+            overflow-x: clip;
             background-image:
                 radial-gradient(58% 42% at 14% 0% in oklch, oklch(0.402 0.198 262.7 / 0.07), transparent 70%),
                 radial-gradient(45% 35% at 88% 8% in oklch, oklch(0.472 0.082 186.9 / 0.055), transparent 68%),
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
         }
         .dark body {
             background-image:
@@ -173,9 +194,48 @@
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
         }
 
+        button, a {
+            touch-action: manipulation;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+        }
+
+        p {
+            text-wrap: pretty;
+        }
+
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
         ::selection {
             background: oklch(0.402 0.198 262.7 / 0.18);
             color: var(--primary-text);
+        }
+
+        /* Skip to main content link (accessible keyboard navigation) */
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 60;
+            padding: 0.625rem 1rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: var(--primary);
+            color: var(--ink-on-accent);
+            transform: translateY(-200%);
+            transition: transform 0.2s ease;
+        }
+        .skip-link:focus-visible {
+            transform: translateY(0);
         }
 
         .bg-header-glass {
@@ -206,7 +266,7 @@
             background: linear-gradient(90deg in oklch, var(--tertiary-text), var(--primary));
         }
 
-        /* Focus ring in Precision Cobalt */
+        /* Focus ring in Precision Cobalt (:focus-visible only) */
         :focus-visible {
             outline: 2px solid var(--primary);
             outline-offset: 2px;
@@ -269,8 +329,15 @@
             background-color: var(--surface-2);
         }
 
+        /* Explicit toast transition (never transition: all) */
+        .toast-wrap {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            bottom: max(1.5rem, env(safe-area-inset-bottom));
+            right: max(1.5rem, env(safe-area-inset-right));
+        }
+
         /* =====================================================================
-           3. NESTED CONCENTRIC CORNERS & MULTIPLY CAD DRAFTING STAGE
+           3. NESTED CONCENTRIC CORNERS & SOLID OPAQUE CAD STAGE
            ===================================================================== */
         .card-media-shell {
             padding: var(--card-pad);
@@ -286,10 +353,6 @@
         /* Solid crisp matte stage for CAD models & drawings (no dots or transparency) */
         .cad-paper-stage {
             background-color: var(--surface-paper);
-        }
-
-        .cad-multiply {
-            mix-blend-mode: normal;
         }
 
         .photo-stage {
@@ -327,6 +390,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            transform-origin: center;
             transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                         filter 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                         transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -376,7 +440,7 @@
         svg.lucide.stroke-w-semibold { stroke-width: 2.15; }
 
         /* =====================================================================
-           7. ANIMATIONS & LIGHTBOX
+           7. ANIMATIONS, LIGHTBOX & REDUCED MOTION
            ===================================================================== */
         @keyframes fadeUp {
             from {
@@ -397,6 +461,7 @@
             background-color: var(--surface-1);
             color: var(--ink-primary);
             border: 1px solid var(--border-default);
+            overscroll-behavior: contain;
             box-shadow: var(--surface-top-sheen), 0 24px 64px oklch(0.223 0.045 253.8 / 0.25);
         }
         .dark dialog#lightbox {
@@ -407,15 +472,44 @@
             background: oklch(0.14 0.032 253.8 / 0.78);
             backdrop-filter: blur(6px);
         }
+        #lightbox-content {
+            overscroll-behavior: contain;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .animate-fade-up {
+                animation: none;
+            }
+            .project-card,
+            .project-card:hover,
+            .icon-swap-slot,
+            .toast-wrap,
+            .btn-primary,
+            .surface-interactive {
+                transition: none !important;
+                transform: none !important;
+                filter: none !important;
+            }
+            img {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased transition-colors duration-200 min-h-[100dvh]">
 
-    <!-- Toast Notification (Nested radius: outer 16px, pad 8px -> inner icon 8px) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <!-- Skip Link for Keyboard / Screen Reader Navigation -->
+    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+    <!-- Toast Notification (aria-live polite, explicit transform/opacity transitions) -->
+    <div id="toast" aria-live="polite" aria-atomic="true" class="toast-wrap fixed z-50 translate-y-20 opacity-0 pointer-events-none">
         <div class="p-2 pr-4 rounded-[16px] flex items-center gap-2.5 text-sm font-medium" style="background: var(--surface-1); color: var(--ink-primary); border: 1px solid var(--secondary-border); box-shadow: var(--surface-top-sheen), 0 12px 30px oklch(0.223 0.045 253.8 / 0.16);">
-            <span class="w-7 h-7 rounded-[8px] flex items-center justify-center" style="background: var(--secondary-soft); color: var(--secondary-text);">
-                <i data-lucide="check" class="w-4 h-4 stroke-w-medium"></i>
+            <span class="w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0" style="background: var(--secondary-soft); color: var(--secondary-text);">
+                <i data-lucide="check" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
             </span>
             <span id="toast-message" role="status"></span>
         </div>
@@ -423,449 +517,474 @@
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 bg-header-glass backdrop-blur-md">
-        <div class="h-[2.5px] w-full accent-gradient-bar"></div>
-        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <!-- Brand / Home Trigger -->
-            <button onclick="navigateHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-                <span class="w-8 h-8 rounded-[9px] flex items-center justify-center font-mono text-xs font-semibold group-hover:scale-105 transition-transform" style="background: var(--primary-soft); color: var(--primary-text); border: 1px solid var(--primary-border);">
+        <div class="h-[2.5px] w-full accent-gradient-bar" aria-hidden="true"></div>
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand / Home Link (Semantic <a> with focus-visible ring) -->
+            <a href="#top" onclick="event.preventDefault(); navigateHome();" class="flex items-center gap-2.5 text-left group rounded-[10px] min-w-0">
+                <span translate="no" class="w-8 h-8 rounded-[9px] flex items-center justify-center font-mono text-xs font-semibold shrink-0 group-hover:scale-105 transition-transform" style="background: var(--primary-soft); color: var(--primary-text); border: 1px solid var(--primary-border);">
                     AK
                 </span>
-                <div>
-                    <div class="text-sm font-semibold tracking-tight leading-none" style="color: var(--ink-primary);">Alfie Kang</div>
-                    <div class="text-[11px] font-mono mt-0.5" style="color: var(--ink-muted);">UWaterloo • Design</div>
+                <div class="min-w-0">
+                    <div translate="no" class="text-sm font-semibold tracking-tight leading-none truncate" style="color: var(--ink-primary);">Alfie Kang</div>
+                    <div translate="no" class="text-[11px] font-mono mt-0.5 truncate" style="color: var(--ink-muted);">UWaterloo • Design</div>
                 </div>
-            </button>
+            </a>
 
             <!-- Navigation Links -->
-            <div class="flex items-center gap-2 sm:gap-5">
-                <nav class="hidden sm:flex items-center gap-6 text-sm font-normal" style="color: var(--ink-secondary);">
-                    <button onclick="navigateToSection('projects')" class="transition-colors hover:text-[var(--primary-text)]">Projects</button>
-                    <button onclick="navigateToSection('experience')" class="transition-colors hover:text-[var(--primary-text)]">Experience</button>
-                    <button onclick="navigateToSection('skills')" class="transition-colors hover:text-[var(--primary-text)]">Skills</button>
+            <div class="flex items-center gap-2 sm:gap-5 shrink-0">
+                <nav aria-label="Primary" class="hidden sm:flex items-center gap-6 text-sm font-normal" style="color: var(--ink-secondary);">
+                    <a href="#projects" onclick="event.preventDefault(); navigateToSection('projects');" class="transition-colors hover:text-[var(--primary-text)] rounded-md py-1">Projects</a>
+                    <a href="#experience" onclick="event.preventDefault(); navigateToSection('experience');" class="transition-colors hover:text-[var(--primary-text)] rounded-md py-1">Experience</a>
+                    <a href="#skills" onclick="event.preventDefault(); navigateToSection('skills');" class="transition-colors hover:text-[var(--primary-text)] rounded-md py-1">Skills</a>
                 </nav>
 
                 <!-- Theme Toggle with blurred outgoing icon swap -->
-                <button onclick="toggleTheme()" class="p-2 rounded-[10px] surface-interactive" style="color: var(--ink-secondary);" aria-label="Toggle dark mode" title="Switch Theme">
-                    <span class="icon-swap">
+                <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-[10px] surface-interactive" style="color: var(--ink-secondary);" aria-label="Toggle dark mode" aria-pressed="false" title="Switch Theme">
+                    <span class="icon-swap" aria-hidden="true">
                         <span class="icon-swap-slot theme-icon-moon">
-                            <i data-lucide="moon" class="w-4 h-4 stroke-w-medium"></i>
+                            <i data-lucide="moon" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
                         </span>
                         <span class="icon-swap-slot theme-icon-sun">
-                            <i data-lucide="sun" class="w-4 h-4 stroke-w-medium"></i>
+                            <i data-lucide="sun" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
                         </span>
                     </span>
                 </button>
 
                 <!-- Primary CTA: Precision Cobalt OKLCH Gradient -->
-                <button id="btn-header-email" onclick="copyEmail(this)" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-xs font-semibold">
-                    <span class="icon-swap w-3.5 h-3.5">
+                <button id="btn-header-email" type="button" onclick="copyEmail(this)" aria-label="Copy email address a56kang@uwaterloo.ca" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-xs font-semibold">
+                    <span class="icon-swap w-3.5 h-3.5" aria-hidden="true">
                         <span class="icon-swap-slot" data-icon-default data-state="in">
-                            <i data-lucide="mail" class="w-3.5 h-3.5 stroke-w-semibold"></i>
+                            <i data-lucide="mail" class="w-3.5 h-3.5 stroke-w-semibold" aria-hidden="true"></i>
                         </span>
                         <span class="icon-swap-slot" data-icon-success data-state="out">
-                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-w-semibold"></i>
+                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-w-semibold" aria-hidden="true"></i>
                         </span>
                     </span>
-                    <span class="hidden sm:inline">a56kang@uwaterloo.ca</span>
-                    <span class="sm:hidden">Email</span>
+                    <span translate="no" class="hidden sm:inline">a56kang@uwaterloo.ca</span>
+                    <span class="sm:hidden">Copy Email</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: MAIN PORTFOLIO LANDING PAGE                                   -->
+    <!-- MAIN LANDMARK WRAPPING BOTH VIEWS                                     -->
     <!-- ===================================================================== -->
-    <main id="home-view" class="max-w-5xl mx-auto px-5 sm:px-8 animate-fade-up">
+    <main id="main-content">
 
-        <!-- Full-height Hero Section using 100dvh (Safari-safe) -->
-        <section class="min-h-[calc(100dvh-4.25rem)] py-14 sm:py-16 flex flex-col justify-between" style="border-bottom: 1px solid var(--border-default);">
-            <div class="my-auto max-w-2xl">
-                <!-- Featured Callout in Warm Amber (Tertiary) -->
-                <div class="inline-flex items-center gap-2.5 mb-5">
-                    <span class="w-6 h-[2px] rounded-full tertiary-gradient-bar"></span>
-                    <p class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--tertiary-text);">
-                        University of Waterloo — Honours Mathematics
+        <!-- VIEW 1: MAIN PORTFOLIO LANDING PAGE -->
+        <div id="home-view" class="max-w-5xl mx-auto px-5 sm:px-8 animate-fade-up">
+
+            <!-- Full-height Hero Section using 100dvh (Safari-safe) -->
+            <section class="min-h-[calc(100dvh-4.25rem)] py-14 sm:py-16 flex flex-col justify-between" style="border-bottom: 1px solid var(--border-default);">
+                <div class="my-auto max-w-2xl">
+                    <!-- Featured Callout in Warm Amber (Tertiary) -->
+                    <div class="inline-flex items-center gap-2.5 mb-5">
+                        <span class="w-6 h-[2px] rounded-full tertiary-gradient-bar shrink-0" aria-hidden="true"></span>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest" style="color: var(--tertiary-text);">
+                            University of Waterloo — Honours Mathematics
+                        </p>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-5" style="color: var(--ink-primary);">
+                        <span translate="no">Alfie Kang</span>’s Design Portfolio
+                    </h1>
+                    <p class="text-base sm:text-lg font-normal leading-relaxed mb-8" style="color: var(--ink-secondary);">
+                        Propulsion team member at <span translate="no">UW&nbsp;Rocketry</span> focused on mechanical design, <span translate="no">SolidWorks</span> CAD &amp; <span translate="no">GD&amp;T</span>, fluid sealing systems, and hands-on precision machining.
                     </p>
+
+                    <!-- Contact Links with blurred outgoing icon swaps & semantic Explore link -->
+                    <div class="flex flex-wrap items-center gap-3 text-sm">
+                        <button type="button" onclick="copyPhone(this)" aria-label="Copy phone number 647-613-2089" class="surface-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[12px] font-mono tabular-nums text-xs sm:text-sm font-normal" style="color: var(--ink-primary);">
+                            <span class="icon-swap" style="color: var(--primary-text);" aria-hidden="true">
+                                <span class="icon-swap-slot" data-icon-default data-state="in">
+                                    <i data-lucide="phone" class="w-4 h-4 stroke-w-regular" aria-hidden="true"></i>
+                                </span>
+                                <span class="icon-swap-slot" data-icon-success data-state="out">
+                                    <i data-lucide="check" class="w-4 h-4 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
+                                </span>
+                            </span>
+                            <span translate="no">647-613-2089</span>
+                        </button>
+                        <button type="button" onclick="copyEmail(this)" aria-label="Copy email address a56kang@uwaterloo.ca" class="surface-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[12px] font-mono text-xs sm:text-sm font-normal" style="color: var(--ink-primary);">
+                            <span class="icon-swap" style="color: var(--primary-text);" aria-hidden="true">
+                                <span class="icon-swap-slot" data-icon-default data-state="in">
+                                    <i data-lucide="copy" class="w-4 h-4 stroke-w-regular" aria-hidden="true"></i>
+                                </span>
+                                <span class="icon-swap-slot" data-icon-success data-state="out">
+                                    <i data-lucide="check" class="w-4 h-4 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
+                                </span>
+                            </span>
+                            <span translate="no">a56kang@uwaterloo.ca</span>
+                        </button>
+                        <a href="#projects" onclick="event.preventDefault(); navigateToSection('projects');" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors hover:bg-[var(--primary-soft)]" style="color: var(--primary-text);">
+                            <span>Explore Projects</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 stroke-w-semibold" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-5" style="color: var(--ink-primary);">
-                    Alfie Kang’s Design Portfolio
+
+                <!-- Edge-Faded Engineering Focus Carousel with tap/keyboard controls -->
+                <div class="pt-10">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Core Engineering Focus</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="scrollCarousel('hero-carousel', -260)" aria-label="Scroll engineering focus left" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
+                                <i data-lucide="chevron-left" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" onclick="scrollCarousel('hero-carousel', 260)" aria-label="Scroll engineering focus right" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="hero-carousel" tabindex="0" role="region" aria-label="Core engineering focus areas" class="fade-carousel overflow-x-auto flex items-center gap-3 py-1 px-[12%] sm:px-[10%] rounded-[12px]">
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="compass" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);" aria-hidden="true"></i>
+                            <span translate="no">SolidWorks</span> CAD &amp; Assemblies
+                        </span>
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="ruler" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
+                            <span translate="no">ASME Y14.5 GD&amp;T</span>
+                        </span>
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="droplets" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
+                            O-Ring Gland &amp; Seal Design
+                        </span>
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono tabular-nums text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);" aria-hidden="true"></i>
+                            <span translate="no">DFMA</span> (~75% Stock Reduction)
+                        </span>
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);" aria-hidden="true"></i>
+                            Manual Lathe &amp; Mill
+                        </span>
+                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
+                            <i data-lucide="rocket" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);" aria-hidden="true"></i>
+                            <span translate="no">OpenRocket</span> Flight Simulation
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Preview Grid -->
+            <section id="projects" class="py-16 sm:py-20" style="border-bottom: 1px solid var(--border-default);">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Selected Projects</h2>
+                        <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
+                    </div>
+                    <span class="pill-teal tabular-nums self-start sm:self-auto px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">02 CASE STUDIES</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+                    <!-- PREVIEW CARD 1: UW Rocketry Chemical Circulation System -->
+                    <a href="#project/manifold" onclick="event.preventDefault(); navigateToProject('manifold');" class="project-card group overflow-hidden flex flex-col">
+                        <div id="thumb-manifold" class="card-media-shell">
+                            <div class="card-media-inner cad-paper-stage relative h-56 w-full flex items-center justify-center p-4">
+                                <img
+                                    src="./assets/manifold-assembly.png"
+                                    alt="Bolted Fluid Manifold SolidWorks Sectioned Assembly"
+                                    width="1016"
+                                    height="634"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px]" fill="none">
+                                    <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">SOLIDWORKS CAD • DFM • GD&amp;T</text>
+                                </svg>
+
+                                <!-- Featured Callout Badge -->
+                                <span translate="no" class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] font-mono text-[11px] font-medium backdrop-blur-md" style="background: oklch(0.223 0.045 253.8 / 0.90); color: oklch(0.983 0.008 278.6); border: 1px solid oklch(0.983 0.008 278.6 / 0.16);">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(0.75 0.15 55);" aria-hidden="true"></span>
+                                    UW&nbsp;Rocketry
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Preview Copy -->
+                        <div class="p-6 flex flex-col flex-1 justify-between min-w-0">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-medium" style="color: var(--tertiary-text);">PROPULSION • FLUID SYSTEMS</span>
+                                    <span class="font-mono tabular-nums text-xs" style="color: var(--ink-muted);">2026</span>
+                                </div>
+                                <h3 class="text-xl font-bold tracking-tight transition-colors mb-2.5 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
+                                    Chemical Circulation System &amp; Bolted Fluid Manifolds
+                                </h3>
+                                <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
+                                    Closed-loop chemical circulation system and DFM-optimized bolted manifolds to smooth internal cooling channels of a 3D-printed combustion chamber.
+                                </p>
+                            </div>
+
+                            <div>
+                                <!-- Metric & Tech Tags -->
+                                <div class="flex flex-wrap gap-1.5 mb-5">
+                                    <span class="pill-teal tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">~75% Less Stock</span>
+                                    <span translate="no" class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">SolidWorks</span>
+                                    <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">O-Ring Seals</span>
+                                    <span translate="no" class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">GD&amp;T</span>
+                                </div>
+
+                                <!-- View CTA in Precision Cobalt -->
+                                <div class="pt-4 flex items-center justify-between text-sm font-semibold transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
+                                    <span>View Project Details</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- PREVIEW CARD 2: Model Rocket Design Challenge -->
+                    <a href="#project/rocket" onclick="event.preventDefault(); navigateToProject('rocket');" class="project-card group overflow-hidden flex flex-col">
+                        <div id="thumb-rocket" class="card-media-shell">
+                            <div class="card-media-inner photo-stage relative h-56 w-full flex items-center justify-center">
+                                <img
+                                    src="./assets/rocket-main.jpg"
+                                    alt="Completed 28 cm, 29.5 g lightweight model rocket held horizontally"
+                                    width="1600"
+                                    height="1100"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                    class="w-full h-full object-cover object-[55%_center] transition-transform duration-500 group-hover:scale-105"
+                                    onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='./assets/completed-rocket.jpg';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}"
+                                >
+                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px] p-5" fill="none">
+                                    <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">OPENROCKET • 28 CM • 29.5 G • 1.4 CAL</text>
+                                </svg>
+
+                                <!-- Featured Callout Badge -->
+                                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] font-mono text-[11px] font-medium backdrop-blur-md" style="background: oklch(0.223 0.045 253.8 / 0.90); color: oklch(0.983 0.008 278.6); border: 1px solid oklch(0.983 0.008 278.6 / 0.16);">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(0.74 0.11 186.9);" aria-hidden="true"></span>
+                                    4-Person Team
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Preview Copy -->
+                        <div class="p-6 flex flex-col flex-1 justify-between min-w-0">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-medium" style="color: var(--tertiary-text);">AEROSPACE • FLIGHT TESTING</span>
+                                    <span class="font-mono tabular-nums text-xs" style="color: var(--ink-muted);">SEP 2026</span>
+                                </div>
+                                <h3 class="text-xl font-bold tracking-tight transition-colors mb-2.5 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
+                                    Model Rocket Design Challenge
+                                </h3>
+                                <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
+                                    Designed, simulated, and flight-tested a 28&nbsp;cm, 29.5&nbsp;g lightweight model rocket with an integrated parachute recovery system under strict time constraints.
+                                </p>
+                            </div>
+
+                            <div>
+                                <!-- Metric & Tech Tags -->
+                                <div class="flex flex-wrap gap-1.5 mb-5">
+                                    <span class="pill-teal tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">149&nbsp;m Apogee</span>
+                                    <span class="pill-teal tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">1.4&nbsp;cal Stability</span>
+                                    <span translate="no" class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">OpenRocket</span>
+                                    <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">Prototyping</span>
+                                </div>
+
+                                <!-- View CTA in Precision Cobalt -->
+                                <div class="pt-4 flex items-center justify-between text-sm font-semibold transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
+                                    <span>View Project Details</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Experience & Education Section -->
+            <section id="experience" class="py-16 sm:py-20" style="border-bottom: 1px solid var(--border-default);">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-10" style="color: var(--ink-primary);">Experience &amp; Education</h2>
+
+                <div class="space-y-6">
+                    <!-- Item 1 (Active role highlighted in Signal Teal) -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
+                        <div class="font-mono tabular-nums text-xs font-semibold pt-1" style="color: var(--secondary-text);">SEP 2026 – PRESENT</div>
+                        <div class="md:col-span-3 min-w-0">
+                            <h3 class="font-semibold" style="color: var(--ink-primary);">Propulsion Member — University of Waterloo Rocketry</h3>
+                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
+                                Fluid systems design, custom bolted fluid manifold modelling in <span translate="no">SolidWorks</span>, <span translate="no">GD&amp;T</span> manufacturing drawings, and manual lathe machining of fluid adapters and sealing glands.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
+                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">SEP 2026 – JUN 2031</div>
+                        <div class="md:col-span-3 min-w-0">
+                            <h3 class="font-semibold" style="color: var(--ink-primary);">University of Waterloo — Bachelor of Honours Mathematics</h3>
+                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
+                                Coursework includes Calculus 1 for Honours Mathematics and Algebra for Honours Mathematics.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
+                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">2024 – 2026</div>
+                        <div class="md:col-span-3 min-w-0">
+                            <h3 class="font-semibold" style="color: var(--ink-primary);">Volleyball Camp Coach — Toronto Thunderbolts Volleyball Club</h3>
+                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
+                                Coached 50+ youth athletes per summer across 3 consecutive seasons, organizing technical drills and adapting instruction for varying skill levels.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6">
+                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">SEP 2025 – JUN 2026</div>
+                        <div class="md:col-span-3 min-w-0">
+                            <h3 class="font-semibold" style="color: var(--ink-primary);">Drop-In Program Monitor — Rouge Woods Community Center</h3>
+                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
+                                Supervised recreational drop-in sessions of 20+ participants, enforcing facility safety protocols and managing fair game rotation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="py-16 sm:py-20">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8" style="color: var(--ink-primary);">Technical Skills</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                        <div class="px-2 pt-1.5 flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--primary-text);" aria-hidden="true"></i>
+                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary-text);">Software &amp; CAD</h3>
+                        </div>
+                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks Simulation</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">OpenRocket</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                        <div class="px-2 pt-1.5 flex items-center gap-2">
+                            <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--tertiary-text);" aria-hidden="true"></i>
+                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--tertiary-text);">Manufacturing</h3>
+                        </div>
+                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Lathe</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Mill</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Band Saw</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Hand Tools</span>
+                        </div>
+                    </div>
+
+                    <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
+                        <div class="px-2 pt-1.5 flex items-center gap-2">
+                            <i data-lucide="sliders" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--secondary-text);" aria-hidden="true"></i>
+                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--secondary-text);">Engineering</h3>
+                        </div>
+                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">DFMA</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">GD&amp;T</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Tolerance Analysis</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Seal Design</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Rapid Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: DEDICATED PROJECT DETAIL PAGE (OPENED WHEN CLICKING A CARD) -->
+        <article id="project-view" class="hidden max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14 min-h-[calc(100dvh-4.25rem)] animate-fade-up">
+            <!-- Back Navigation (Semantic <a> link) -->
+            <div class="flex items-center justify-between gap-4 mb-8">
+                <a href="#projects" onclick="event.preventDefault(); navigateHome();" class="inline-flex items-center gap-2 text-sm font-medium transition-colors group hover:text-[var(--primary-text)] rounded-md py-1" style="color: var(--ink-secondary);">
+                    <i data-lucide="arrow-left" class="w-4 h-4 stroke-w-medium transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
+                    <span>Back to Projects</span>
+                </a>
+                <span id="detail-org-badge" class="pill-amber px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">
+                    UW&nbsp;Rocketry
+                </span>
+            </div>
+
+            <!-- Project Header -->
+            <header class="pb-8 mb-10" style="border-bottom: 1px solid var(--border-default);">
+                <div id="detail-meta" class="font-mono tabular-nums text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--tertiary-text);">
+                    PROPULSION • SEP 2026 – PRESENT
+                </div>
+                <h1 id="detail-title" tabindex="-1" class="text-3xl sm:text-4xl font-bold tracking-tight mb-4" style="color: var(--ink-primary);">
+                    Project Title
                 </h1>
-                <p class="text-base sm:text-lg font-normal leading-relaxed mb-8" style="color: var(--ink-secondary);">
-                    Propulsion team member at UW Rocketry focused on mechanical design, SolidWorks CAD &amp; GD&amp;T, fluid sealing systems, and hands-on precision machining.
-                </p>
-
-                <!-- Contact Links with blurred outgoing icon swaps & Precision Cobalt icons -->
-                <div class="flex flex-wrap items-center gap-3 text-sm">
-                    <button onclick="copyPhone(this)" class="surface-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[12px] font-mono text-xs sm:text-sm font-normal" style="color: var(--ink-primary);">
-                        <span class="icon-swap" style="color: var(--primary-text);">
-                            <span class="icon-swap-slot" data-icon-default data-state="in">
-                                <i data-lucide="phone" class="w-4 h-4 stroke-w-regular"></i>
-                            </span>
-                            <span class="icon-swap-slot" data-icon-success data-state="out">
-                                <i data-lucide="check" class="w-4 h-4 stroke-w-medium" style="color: var(--secondary-text);"></i>
-                            </span>
-                        </span>
-                        <span>647-613-2089</span>
-                    </button>
-                    <button onclick="copyEmail(this)" class="surface-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[12px] font-mono text-xs sm:text-sm font-normal" style="color: var(--ink-primary);">
-                        <span class="icon-swap" style="color: var(--primary-text);">
-                            <span class="icon-swap-slot" data-icon-default data-state="in">
-                                <i data-lucide="copy" class="w-4 h-4 stroke-w-regular"></i>
-                            </span>
-                            <span class="icon-swap-slot" data-icon-success data-state="out">
-                                <i data-lucide="check" class="w-4 h-4 stroke-w-medium" style="color: var(--secondary-text);"></i>
-                            </span>
-                        </span>
-                        <span>a56kang@uwaterloo.ca</span>
-                    </button>
-                    <button onclick="navigateToSection('projects')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors" style="color: var(--primary-text);">
-                        <span>Explore Projects</span>
-                        <i data-lucide="arrow-down" class="w-4 h-4 stroke-w-semibold"></i>
-                    </button>
+                <div id="detail-tags" class="flex flex-wrap gap-2">
+                    <!-- Populated by JS -->
                 </div>
-            </div>
+            </header>
 
-            <!-- Edge-Faded Engineering Focus Carousel (mask: linear-gradient 15% 85%) -->
-            <div class="pt-10">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Core Engineering Focus</span>
-                    <span class="font-mono text-[11px]" style="color: var(--ink-muted);">Scroll →</span>
-                </div>
-                <div class="fade-carousel overflow-x-auto flex items-center gap-3 py-1 px-[12%] sm:px-[10%]">
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="compass" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);"></i>
-                        SolidWorks CAD &amp; Assemblies
-                    </span>
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="ruler" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);"></i>
-                        ASME Y14.5 GD&amp;T
-                    </span>
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="droplets" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);"></i>
-                        O-Ring Gland &amp; Seal Design
-                    </span>
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="layers" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);"></i>
-                        DFMA (~75% Stock Reduction)
-                    </span>
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);"></i>
-                        Manual Lathe &amp; Mill
-                    </span>
-                    <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                        <i data-lucide="rocket" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);"></i>
-                        OpenRocket Flight Simulation
-                    </span>
-                </div>
-            </div>
-        </section>
+            <!-- Engineering Breakdown -->
+            <section id="detail-sections" aria-label="Engineering Breakdown" class="space-y-8 mb-14">
+                <!-- Populated by JS -->
+            </section>
 
-        <!-- Projects Preview Grid -->
-        <section id="projects" class="py-16 sm:py-20" style="border-bottom: 1px solid var(--border-default);">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Selected Projects</h2>
-                    <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Click any project to open the full engineering breakdown, CAD details, and photos.</p>
-                </div>
-                <span class="pill-teal self-start sm:self-auto px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">02 CASE STUDIES</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-
-                <!-- PREVIEW CARD 1: UW Rocketry Chemical Circulation System -->
-                <a href="#project/manifold" onclick="event.preventDefault(); navigateToProject('manifold');" class="project-card group overflow-hidden flex flex-col">
-                    <div id="thumb-manifold" class="card-media-shell">
-                        <div class="card-media-inner cad-paper-stage relative h-56 w-full flex items-center justify-center p-4">
-                            <img
-                                src="./assets/manifold-assembly.png"
-                                alt="Bolted Fluid Manifold SolidWorks Assembly"
-                                class="cad-multiply w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                            >
-                            <svg viewBox="0 0 360 200" class="hidden w-full h-full max-w-[320px]" fill="none">
-                                <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">SOLIDWORKS CAD • DFM • GD&amp;T</text>
-                            </svg>
-
-                            <!-- Featured Callout Badge (Midnight Slate translucent + Warm Amber dot) -->
-                            <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] font-mono text-[11px] font-medium backdrop-blur-md" style="background: oklch(0.223 0.045 253.8 / 0.90); color: oklch(0.983 0.008 278.6); border: 1px solid oklch(0.983 0.008 278.6 / 0.16);">
-                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(0.75 0.15 55);"></span>
-                                UW Rocketry
-                            </span>
-                        </div>
+            <!-- Project Media & Figures Gallery -->
+            <section class="pt-10" style="border-top: 1px solid var(--border-default);">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <div>
+                        <h2 id="detail-gallery-heading" class="text-xl font-bold tracking-tight" style="color: var(--ink-primary);">CAD, Drawings &amp; Photos</h2>
+                        <p class="text-xs font-normal mt-1" style="color: var(--ink-muted);">Select any figure below or in the quick-strip to enlarge it.</p>
                     </div>
-
-                    <!-- Preview Copy -->
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="font-mono text-xs font-medium" style="color: var(--tertiary-text);">PROPULSION • FLUID SYSTEMS</span>
-                                <span class="font-mono text-xs" style="color: var(--ink-muted);">2026</span>
-                            </div>
-                            <h3 class="text-xl font-bold tracking-tight transition-colors mb-2.5 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
-                                Chemical Circulation System &amp; Bolted Fluid Manifolds
-                            </h3>
-                            <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
-                                Closed-loop chemical circulation system and DFM-optimized bolted manifolds to smooth internal cooling channels of a 3D-printed combustion chamber.
-                            </p>
-                        </div>
-
-                        <div>
-                            <!-- Metric & Tech Tags (Signal Teal for standout metric, Blueprint Tint for skills) -->
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="pill-teal px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">~75% Less Stock</span>
-                                <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">SolidWorks</span>
-                                <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">O-Ring Seals</span>
-                                <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">GD&amp;T</span>
-                            </div>
-
-                            <!-- View CTA in Precision Cobalt -->
-                            <div class="pt-4 flex items-center justify-between text-sm font-semibold transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
-                                <span>View Project Details</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1"></i>
-                            </div>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="scrollCarousel('detail-carousel', -260)" aria-label="Scroll figure strip left" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" onclick="scrollCarousel('detail-carousel', 260)" aria-label="Scroll figure strip right" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
+                        </button>
                     </div>
+                </div>
+
+                <!-- Edge-Faded Quick Figure Carousel -->
+                <div id="detail-carousel" tabindex="0" role="region" aria-label="Quick figure jump strip" class="fade-carousel overflow-x-auto flex items-center gap-3 pb-4 mb-6 px-[12%] rounded-[12px]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div id="detail-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Bottom Project Switcher -->
+            <div class="mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border-default);">
+                <a href="#projects" onclick="event.preventDefault(); navigateHome();" class="surface-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-medium" style="color: var(--ink-primary);">
+                    <i data-lucide="layout-grid" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
+                    <span>All Projects</span>
                 </a>
-
-                <!-- PREVIEW CARD 2: Model Rocket Design Challenge -->
-                <a href="#project/rocket" onclick="event.preventDefault(); navigateToProject('rocket');" class="project-card group overflow-hidden flex flex-col">
-                    <div id="thumb-rocket" class="card-media-shell">
-                        <div class="card-media-inner photo-stage relative h-56 w-full flex items-center justify-center">
-                            <img
-                                src="./assets/rocket-main.jpg"
-                                alt="Completed 28 cm, 29.5 g model rocket"
-                                class="w-full h-full object-cover object-[55%_center] transition-transform duration-500 group-hover:scale-105"
-                                onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='./assets/completed-rocket.jpg';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}"
-                            >
-                            <svg viewBox="0 0 360 200" class="hidden w-full h-full max-w-[320px] p-5" fill="none">
-                                <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">OPENROCKET • 28 CM • 29.5 G • 1.4 CAL</text>
-                            </svg>
-
-                            <!-- Featured Callout Badge -->
-                            <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] font-mono text-[11px] font-medium backdrop-blur-md" style="background: oklch(0.223 0.045 253.8 / 0.90); color: oklch(0.983 0.008 278.6); border: 1px solid oklch(0.983 0.008 278.6 / 0.16);">
-                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(0.74 0.11 186.9);"></span>
-                                4-Person Team
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Preview Copy -->
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="font-mono text-xs font-medium" style="color: var(--tertiary-text);">AEROSPACE • FLIGHT TESTING</span>
-                                <span class="font-mono text-xs" style="color: var(--ink-muted);">SEP 2026</span>
-                            </div>
-                            <h3 class="text-xl font-bold tracking-tight transition-colors mb-2.5 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
-                                Model Rocket Design Challenge
-                            </h3>
-                            <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
-                                Designed, simulated, and flight-tested a 28 cm, 29.5 g lightweight model rocket with an integrated parachute recovery system under strict time constraints.
-                            </p>
-                        </div>
-
-                        <div>
-                            <!-- Metric & Tech Tags -->
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="pill-teal px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">149 m Apogee</span>
-                                <span class="pill-teal px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">1.4 cal Stability</span>
-                                <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">OpenRocket</span>
-                                <span class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">Prototyping</span>
-                            </div>
-
-                            <!-- View CTA in Precision Cobalt -->
-                            <div class="pt-4 flex items-center justify-between text-sm font-semibold transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
-                                <span>View Project Details</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1"></i>
-                            </div>
-                        </div>
-                    </div>
+                <a id="next-project-btn" href="#project/rocket" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-semibold">
+                    <span id="next-project-label">Next Project</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold" aria-hidden="true"></i>
                 </a>
-
             </div>
-        </section>
-
-        <!-- Experience & Education Section -->
-        <section id="experience" class="py-16 sm:py-20" style="border-bottom: 1px solid var(--border-default);">
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-10" style="color: var(--ink-primary);">Experience &amp; Education</h2>
-
-            <div class="space-y-6">
-                <!-- Item 1 (Active role highlighted in Signal Teal) -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                    <div class="font-mono text-xs font-semibold pt-1" style="color: var(--secondary-text);">SEP 2026 – PRESENT</div>
-                    <div class="md:col-span-3">
-                        <h3 class="font-semibold" style="color: var(--ink-primary);">Propulsion Member — University of Waterloo Rocketry</h3>
-                        <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                            Fluid systems design, custom bolted fluid manifold modelling in SolidWorks, GD&amp;T manufacturing drawings, and manual lathe machining of fluid adapters and sealing glands.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                    <div class="font-mono text-xs pt-1" style="color: var(--ink-muted);">SEP 2026 – JUN 2031</div>
-                    <div class="md:col-span-3">
-                        <h3 class="font-semibold" style="color: var(--ink-primary);">University of Waterloo — Bachelor of Honours Mathematics</h3>
-                        <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                            Coursework includes Calculus 1 for Honours Mathematics and Algebra for Honours Mathematics.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                    <div class="font-mono text-xs pt-1" style="color: var(--ink-muted);">2024 – 2026</div>
-                    <div class="md:col-span-3">
-                        <h3 class="font-semibold" style="color: var(--ink-primary);">Volleyball Camp Coach — Toronto Thunderbolts Volleyball Club</h3>
-                        <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                            Coached 50+ youth athletes per summer across three consecutive seasons, organizing technical drills and adapting instruction for varying skill levels.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6">
-                    <div class="font-mono text-xs pt-1" style="color: var(--ink-muted);">SEP 2025 – JUN 2026</div>
-                    <div class="md:col-span-3">
-                        <h3 class="font-semibold" style="color: var(--ink-primary);">Drop-In Program Monitor — Rouge Woods Community Center</h3>
-                        <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                            Supervised recreational drop-in sessions of 20+ participants, enforcing facility safety protocols and managing fair game rotation.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section (Primary Cobalt, Tertiary Amber, Secondary Teal — clean 3-pillar mapping) -->
-        <section id="skills" class="py-16 sm:py-20">
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8" style="color: var(--ink-primary);">Technical Skills</h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
-                    <div class="px-2 pt-1.5 flex items-center gap-2">
-                        <i data-lucide="cpu" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--primary-text);"></i>
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary-text);">Software &amp; CAD</h3>
-                    </div>
-                    <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks Simulation</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">OpenRocket</span>
-                    </div>
-                </div>
-
-                <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
-                    <div class="px-2 pt-1.5 flex items-center gap-2">
-                        <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--tertiary-text);"></i>
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--tertiary-text);">Manufacturing</h3>
-                    </div>
-                    <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Lathe</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Mill</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Band Saw</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Hand Tools</span>
-                    </div>
-                </div>
-
-                <div class="surface-1 p-3 flex flex-col gap-3" style="border-radius: var(--skill-r);">
-                    <div class="px-2 pt-1.5 flex items-center gap-2">
-                        <i data-lucide="sliders" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--secondary-text);"></i>
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--secondary-text);">Engineering</h3>
-                    </div>
-                    <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">DFMA</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">GD&amp;T</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Tolerance Analysis</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Seal Design</span>
-                        <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Rapid Prototyping</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </article>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: DEDICATED PROJECT DETAIL PAGE (OPENED WHEN CLICKING A CARD)   -->
-    <!-- ===================================================================== -->
-    <div id="project-view" class="hidden max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14 min-h-[calc(100dvh-4.25rem)] animate-fade-up">
-        <!-- Back Navigation -->
-        <div class="flex items-center justify-between mb-8">
-            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-sm font-medium transition-colors group hover:text-[var(--primary-text)]" style="color: var(--ink-secondary);">
-                <i data-lucide="arrow-left" class="w-4 h-4 stroke-w-medium transition-transform group-hover:-translate-x-1"></i>
-                <span>Back to Projects</span>
-            </button>
-            <span id="detail-org-badge" class="pill-amber px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">
-                UW ROCKETRY
-            </span>
-        </div>
-
-        <!-- Project Header -->
-        <header class="pb-8 mb-10" style="border-bottom: 1px solid var(--border-default);">
-            <div id="detail-meta" class="font-mono text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--tertiary-text);">
-                PROPULSION • SEP 2026 – PRESENT
-            </div>
-            <h1 id="detail-title" tabindex="-1" class="text-3xl sm:text-4xl font-bold tracking-tight mb-4" style="color: var(--ink-primary);">
-                Project Title
-            </h1>
-            <div id="detail-tags" class="flex flex-wrap gap-2">
-                <!-- Populated by JS -->
-            </div>
-        </header>
-
-        <!-- Engineering Breakdown -->
-        <section id="detail-sections" class="space-y-8 mb-14">
-            <!-- Populated by JS -->
-        </section>
-
-        <!-- Project Media & Figures Gallery -->
-        <section class="pt-10" style="border-top: 1px solid var(--border-default);">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-                <div>
-                    <h2 id="detail-gallery-heading" class="text-xl font-bold tracking-tight" style="color: var(--ink-primary);">CAD, Drawings &amp; Photos</h2>
-                    <p class="text-xs font-normal mt-1" style="color: var(--ink-muted);">Select any figure below or in the quick-strip to enlarge it.</p>
-                </div>
-            </div>
-
-            <!-- Edge-Faded Quick Figure Carousel -->
-            <div id="detail-carousel" class="fade-carousel overflow-x-auto flex items-center gap-3 pb-4 mb-6 px-[12%]">
-                <!-- Populated by JS -->
-            </div>
-
-            <div id="detail-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!-- Populated by JS -->
-            </div>
-        </section>
-
-        <!-- Bottom Project Switcher -->
-        <div class="mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border-default);">
-            <button onclick="navigateHome()" class="surface-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-medium" style="color: var(--ink-primary);">
-                <i data-lucide="layout-grid" class="w-4 h-4 stroke-w-medium"></i>
-                <span>All Projects</span>
-            </button>
-            <a id="next-project-btn" href="#project/rocket" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-semibold">
-                <span id="next-project-label">Next Project</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold"></i>
-            </a>
-        </div>
-    </div>
-
     <!-- Footer -->
-    <footer class="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-top: 1px solid var(--border-default); color: var(--ink-muted);">
-        <div>© 2026 Alfie Kang • University of Waterloo</div>
-        <div class="flex items-center gap-4 font-mono">
-            <button onclick="copyEmail()" class="hover:text-[var(--primary-text)] transition-colors">a56kang@uwaterloo.ca</button>
-            <span>•</span>
-            <button onclick="copyPhone()" class="hover:text-[var(--primary-text)] transition-colors">647-613-2089</button>
+    <footer class="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-top: 1px solid var(--border-default); color: var(--ink-muted); padding-bottom: max(2.5rem, env(safe-area-inset-bottom));">
+        <div class="tabular-nums">© 2026 <span translate="no">Alfie Kang</span> • University of Waterloo</div>
+        <div class="flex items-center gap-4 font-mono tabular-nums">
+            <button type="button" translate="no" onclick="copyEmail()" class="hover:text-[var(--primary-text)] transition-colors rounded-sm">a56kang@uwaterloo.ca</button>
+            <span aria-hidden="true">•</span>
+            <button type="button" translate="no" onclick="copyPhone()" class="hover:text-[var(--primary-text)] transition-colors rounded-sm">647-613-2089</button>
         </div>
     </footer>
 
-    <!-- Fullscreen Image Lightbox Modal (Concentric radius: outer 24px, pad 16px -> inner 8px; 75dvh max) -->
+    <!-- Fullscreen Image Lightbox Modal (Concentric radius: outer 24px, pad 16px -> inner 8px; 75dvh max; overscroll-behavior: contain) -->
     <dialog id="lightbox" aria-labelledby="lightbox-caption" class="fixed inset-0 m-auto w-11/12 max-w-4xl p-0 overflow-hidden" onclick="if (event.target === this) this.close()">
         <div>
-            <div class="px-5 py-3.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
-                <span id="lightbox-caption" class="text-sm font-semibold" style="color: var(--ink-primary);">Figure Preview</span>
-                <button type="button" onclick="this.closest('dialog').close()" aria-label="Close figure preview" autofocus class="p-1.5 rounded-[8px] transition-colors hover:bg-[var(--surface-3)]" style="color: var(--ink-secondary);">
-                    <i data-lucide="x" class="w-5 h-5 stroke-w-medium"></i>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4" style="border-bottom: 1px solid var(--border-subtle);">
+                <span id="lightbox-caption" class="text-sm font-semibold truncate" style="color: var(--ink-primary);">Figure Preview</span>
+                <button type="button" onclick="this.closest('dialog').close()" aria-label="Close figure preview" class="p-1.5 rounded-[8px] shrink-0 transition-colors hover:bg-[var(--surface-3)]" style="color: var(--ink-secondary);">
+                    <i data-lucide="x" class="w-5 h-5 stroke-w-medium" aria-hidden="true"></i>
                 </button>
             </div>
             <div id="lightbox-content" class="p-4 flex items-center justify-center max-h-[75dvh] overflow-auto">
@@ -876,7 +995,7 @@
 
     <script>
         // =========================================================================
-        // PROJECT DATA STORE (Synced 100% with Alfie Kang Portfolio & Resume)
+        // PROJECT DATA STORE (Synced with Alfie Kang Portfolio & Resume)
         // =========================================================================
         const projectsData = {
             manifold: {
@@ -887,8 +1006,8 @@
                 galleryHeading: 'SolidWorks Models, Assembly & GD&T Drawings',
                 tags: [
                     { label: 'DFMA (~75% Stock Saved)', highlight: true },
-                    { label: 'SolidWorks' },
-                    { label: 'GD&T Drawings' },
+                    { label: 'SolidWorks', noTranslate: true },
+                    { label: 'GD&T Drawings', noTranslate: true },
                     { label: 'O-Ring Seal Design' },
                     { label: 'Waterjet' },
                     { label: 'Manual Lathe' }
@@ -906,7 +1025,7 @@
                         label: 'What',
                         icon: 'target',
                         color: 'var(--primary-text)',
-                        text: 'Designed a closed loop chemical circulation system to reduce internal surface roughness inside the cooling channels of a 3D-printed regeneratively cooled combustion chamber, improving propellant flow efficiency.'
+                        text: 'Designed a closed-loop chemical circulation system to reduce internal surface roughness inside the cooling channels of a 3D-printed regeneratively cooled combustion chamber, improving propellant flow efficiency.'
                     },
                     {
                         label: 'How',
@@ -934,10 +1053,11 @@
                         title: '3D-Printed Regen Combustion Chamber',
                         subtitle: 'Internal regenerative cooling channels exhibiting as-printed surface roughness targeted by chemical smoothing.',
                         src: './assets/regen-chamber.jpg',
+                        w: 1350, h: 1800,
                         whiteBg: false,
                         imgClass: 'w-full h-full object-contain',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">3D-PRINTED REGEN CHAMBER</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">3D-PRINTED REGEN CHAMBER</text></svg>`
                     },
                     {
                         id: 'fig-sw-lid',
@@ -945,8 +1065,9 @@
                         title: 'SolidWorks Model — Bolted Lid',
                         subtitle: 'Bolted manifold lid featuring 12-bolt waterjet pattern, center port, and static face O-ring groove.',
                         src: './assets/manifold-lid.png',
+                        w: 1244, h: 736,
                         whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">LID_MANIFOLD.SLDPRT // 27% FACE SEAL</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">LID_MANIFOLD.SLDPRT // 27% FACE SEAL</text></svg>`
                     },
                     {
                         id: 'fig-sw-piston',
@@ -954,8 +1075,9 @@
                         title: 'SolidWorks Model — Piston',
                         subtitle: 'DFM-optimized piston modelled around chamber port geometry with a 16% radial O-ring gland.',
                         src: './assets/manifold-piston.png',
+                        w: 1158, h: 250,
                         whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">PISTON_SEAL.SLDPRT // 16% RADIAL COMPRESSION</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">PISTON_SEAL.SLDPRT // 16% RADIAL COMPRESSION</text></svg>`
                     },
                     {
                         id: 'fig-sw-assembly',
@@ -963,8 +1085,9 @@
                         title: 'SolidWorks Sectioned Assembly',
                         subtitle: 'Section view showing the bolted lid, piston, fasteners, and compressed O-rings mated to the 3D-printed chamber.',
                         src: './assets/manifold-assembly.png',
+                        w: 1016, h: 634,
                         whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">MANIFOLD_SECTION.SLDASM // ~75% LESS STOCK</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">MANIFOLD_SECTION.SLDASM // ~75% LESS STOCK</text></svg>`
                     },
                     {
                         id: 'fig-sw-drawing-lid',
@@ -972,8 +1095,9 @@
                         title: 'SolidWorks Drawing — Lid',
                         subtitle: 'Shop drawing with ASME Y14.5 GD&T callouts, section view, O-ring face groove, and waterjet bolt hole notes.',
                         src: './assets/manifold-lid-drawing.png',
+                        w: 1592, h: 1226,
                         whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">SECTION A-A // WATERJET BOLT PATTERN</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">SECTION A-A // WATERJET BOLT PATTERN</text></svg>`
                     },
                     {
                         id: 'fig-sw-drawing-piston',
@@ -981,8 +1105,9 @@
                         title: 'SolidWorks Drawing — Piston',
                         subtitle: 'Manufacturing drawing detailing radial O-ring gland dimensions, datums, and manual lathe tolerances.',
                         src: './assets/manifold-piston-drawing.png',
+                        w: 1592, h: 1020,
                         whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">DETAIL B // LATHE GROOVING &amp; FACING</text></svg>`
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">DETAIL B // LATHE GROOVING &amp; FACING</text></svg>`
                     }
                 ]
             },
@@ -994,11 +1119,11 @@
                 title: 'Model Rocket Design Challenge',
                 galleryHeading: 'Simulation, Build & Launch Gallery',
                 tags: [
-                    { label: '149 m Apogee', highlight: true },
-                    { label: '1.4 cal Stability', highlight: true },
-                    { label: '69.1 m/s Peak Vel', highlight: true },
-                    { label: 'OpenRocket' },
-                    { label: '28 cm / 29.5 g' },
+                    { label: '149\u00A0m Apogee', highlight: true },
+                    { label: '1.4\u00A0cal Stability', highlight: true },
+                    { label: '69.1\u00A0m/s Peak Vel', highlight: true },
+                    { label: 'OpenRocket', noTranslate: true },
+                    { label: '28\u00A0cm / 29.5\u00A0g' },
                     { label: 'Parachute Recovery' }
                 ],
                 nextId: 'manifold',
@@ -1008,13 +1133,13 @@
                         label: 'What',
                         icon: 'target',
                         color: 'var(--primary-text)',
-                        text: 'Designed, simulated, and flight-tested a 28 cm, 29.5 g lightweight model rocket with an integrated parachute recovery system under strict time constraints.'
+                        text: 'Designed, simulated, and flight-tested a 28\u00A0cm, 29.5\u00A0g lightweight model rocket with an integrated parachute recovery system under strict time constraints.'
                     },
                     {
                         label: 'How',
                         icon: 'cpu',
                         color: 'var(--primary-text)',
-                        text: 'Modelled the airframe and fin geometry in OpenRocket to optimize mass distribution, achieving a simulated stability margin of 1.4 calibers, a predicted apogee of 149 m, and a maximum velocity of 69.1 m/s.'
+                        text: 'Modelled the airframe and fin geometry in OpenRocket to optimize mass distribution, achieving a simulated stability margin of 1.4\u00A0calibers, a predicted apogee of 149\u00A0m, and a maximum velocity of 69.1\u00A0m/s.'
                     },
                     {
                         label: 'Manufacturing',
@@ -1034,12 +1159,13 @@
                         id: 'fig-openrocket',
                         tag: 'FIG 2.1',
                         title: 'OpenRocket Simulation',
-                        subtitle: 'Hopes and Dreams II (A8-3 motor) — 1.4 cal stability, 149 m apogee, 69.1 m/s max velocity, and 332 m/s² max acceleration.',
+                        subtitle: 'Hopes and Dreams II (A8-3 motor) — 1.4\u00A0cal stability, 149\u00A0m apogee, 69.1\u00A0m/s max velocity, and 332\u00A0m/s² max acceleration.',
                         src: './assets/openrocket-simulation.png',
+                        w: 2930, h: 1826,
                         whiteBg: true,
                         imgClass: 'w-full h-full object-contain',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" class="w-full h-full" fill="none"><text x="18" y="166" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">APOGEE: 149m | MAX VEL: 69.1m/s | 1.4 CAL</text></svg>`
+                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="18" y="166" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">APOGEE: 149m | MAX VEL: 69.1m/s | 1.4 CAL</text></svg>`
                     },
                     {
                         id: 'fig-rocket-assembly',
@@ -1047,22 +1173,24 @@
                         title: 'Rocket Assembly',
                         subtitle: 'Lightweight airframe components, balsa fins, and nose cone assembled prior to painting (cropped to focus on airframe).',
                         src: './assets/rocket-assembly.jpg',
+                        w: 1012, h: 1800,
                         whiteBg: false,
                         imgClass: 'w-full h-full object-cover object-[50%_52%] scale-[1.06]',
                         lightboxClass: 'w-full aspect-[16/9] max-h-[70dvh] object-cover object-[50%_52%]',
-                        svg: `<svg viewBox="0 0 340 180" class="w-full h-full" fill="none"><text x="108" y="120" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8">AIRFRAME</text></svg>`
+                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="108" y="120" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8">AIRFRAME</text></svg>`
                     },
                     {
                         id: 'fig-completed-rocket',
                         tag: 'FIG 2.3',
-                        title: 'Completed 28 cm, 29.5 g Rocket',
-                        subtitle: 'Final painted 28 cm, 29.5 g flight vehicle weighed and balanced prior to launch.',
+                        title: 'Completed 28\u00A0cm, 29.5\u00A0g Rocket',
+                        subtitle: 'Final painted 28\u00A0cm, 29.5\u00A0g flight vehicle weighed and balanced prior to launch.',
                         src: './assets/completed-rocket.jpg',
                         fallbackSrc: './assets/rocket-main.jpg',
+                        w: 1350, h: 1800,
                         whiteBg: false,
                         imgClass: 'w-full h-full object-contain',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" class="w-full h-full" fill="none"><text x="122" y="152" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9.5">DRY MASS: 29.5 g</text></svg>`
+                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="122" y="152" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9.5">DRY MASS: 29.5 g</text></svg>`
                     },
                     {
                         id: 'fig-launch-rail',
@@ -1070,10 +1198,11 @@
                         title: 'Rocket on Launch Rail',
                         subtitle: 'Pre-ignition setup on the launch rail with igniter leads connected after field fin repair.',
                         src: './assets/launch-rail.jpg',
+                        w: 1350, h: 1800,
                         whiteBg: false,
                         imgClass: 'w-full h-full object-contain',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" class="w-full h-full" fill="none"><text x="175" y="55" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">1. STABLE RAIL BOOST</text></svg>`
+                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="175" y="55" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">1. STABLE RAIL BOOST</text></svg>`
                     }
                 ]
             }
@@ -1104,16 +1233,16 @@
             document.getElementById('detail-gallery-heading').textContent = project.galleryHeading || 'CAD, Drawings & Photos';
 
             document.getElementById('detail-tags').innerHTML = project.tags.map(tag => `
-                <span class="${tag.highlight ? 'pill-teal font-medium' : 'surface-2'} px-2.5 py-1 rounded-[7px] font-mono text-xs" ${tag.highlight ? '' : 'style="color: var(--ink-primary);"'}>${tag.label}</span>
+                <span ${tag.noTranslate ? 'translate="no"' : ''} class="${tag.highlight ? 'pill-teal font-medium' : 'surface-2'} tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-xs" ${tag.highlight ? '' : 'style="color: var(--ink-primary);"'}>${tag.label}</span>
             `).join('');
 
             document.getElementById('detail-sections').innerHTML = project.sections.map(sec => `
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8">
                     <div class="flex items-center md:items-start gap-2 pt-0.5">
-                        <i data-lucide="${sec.icon}" class="w-4 h-4 stroke-w-semibold shrink-0" style="color: ${sec.color};"></i>
+                        <i data-lucide="${sec.icon}" class="w-4 h-4 stroke-w-semibold shrink-0" style="color: ${sec.color};" aria-hidden="true"></i>
                         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">${sec.label}</h3>
                     </div>
-                    <div class="md:col-span-3">
+                    <div class="md:col-span-3 min-w-0">
                         <p class="text-sm sm:text-base font-normal leading-relaxed" style="color: var(--ink-secondary);">${sec.text}</p>
                     </div>
                 </div>
@@ -1123,32 +1252,31 @@
             document.getElementById('detail-carousel').innerHTML = project.gallery.map(item => `
                 <button type="button" onclick="openLightbox('${project.id}', '${item.id}')" class="surface-interactive shrink-0 flex items-center gap-2.5 p-1.5 pr-3.5 rounded-[12px] text-left">
                     <span class="w-10 h-10 rounded-[6px] overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border: 1px solid var(--border-subtle);">
-                        <img src="${item.src}" alt="" class="${item.whiteBg ? 'cad-multiply w-full h-full object-contain' : 'w-full h-full object-cover'}" />
+                        <img src="${item.src}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${item.whiteBg ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}" />
                     </span>
                     <span class="leading-tight">
-                        <span class="block font-mono text-[10px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
+                        <span class="block font-mono tabular-nums text-[10px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
                         <span class="block text-xs font-medium whitespace-nowrap" style="color: var(--ink-primary);">${item.title}</span>
                     </span>
                 </button>
             `).join('');
 
-            // Gallery Cards (Concentric radii: outer 20px, pad 12px -> inner 8px; multiply on white-bg CAD shots)
+            // Gallery Cards (Concentric radii + explicit image dimensions + solid opaque stage)
             document.getElementById('detail-gallery').innerHTML = project.gallery.map(item => {
                 const stageClass = item.whiteBg ? 'cad-paper-stage p-3' : 'photo-stage';
-                const blendClass = item.whiteBg ? 'cad-multiply' : '';
-                const imgClass = `${blendClass} ${item.imgClass || 'w-full h-full object-contain'}`.trim();
+                const imgClass = item.imgClass || 'w-full h-full object-contain';
                 const onErrorHandler = item.fallbackSrc
                     ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='${item.fallbackSrc}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}`
                     : `this.style.display='none'; this.nextElementSibling.classList.remove('hidden');`;
 
                 const visualHtml = item.src
-                    ? `<img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
+                    ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
                     : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`;
 
                 return `
-                    <div class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
+                    <figure class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
                         <div class="px-4 py-2.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="font-mono text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
+                            <span class="font-mono tabular-nums text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
                             <i data-lucide="zoom-in" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
                         </div>
                         <div class="card-media-shell">
@@ -1156,11 +1284,11 @@
                                 ${visualHtml}
                             </button>
                         </div>
-                        <div class="p-4">
+                        <figcaption class="p-4">
                             <div class="font-semibold text-sm" style="color: var(--ink-primary);">${item.title}</div>
                             <p class="text-xs font-normal mt-1 leading-relaxed" style="color: var(--ink-secondary);">${item.subtitle}</p>
-                        </div>
-                    </div>
+                        </figcaption>
+                    </figure>
                 `;
             }).join('');
 
@@ -1228,7 +1356,17 @@
         window.addEventListener('popstate', renderRoute);
 
         // =========================================================================
-        // LIGHTBOX ZOOM (Concentric inner radius: 24px - 16px = 8px; multiply for CAD)
+        // CAROUSEL BUTTON & KEYBOARD NAVIGATION
+        // =========================================================================
+        function scrollCarousel(id, delta) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollBy({ left: delta, behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+
+        // =========================================================================
+        // LIGHTBOX ZOOM (Concentric inner radius: 24px - 16px = 8px; explicit dimensions)
         // =========================================================================
         function findGalleryItem(projectId, figId) {
             const project = projectsData[projectId];
@@ -1250,11 +1388,11 @@
                 if (item.whiteBg) {
                     content.innerHTML = `
                         <div class="cad-paper-stage w-full flex items-center justify-center p-4" style="border-radius: var(--modal-inner-r); border: 1px solid var(--border-subtle);">
-                            <img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" class="cad-multiply ${lbClass}" />
+                            <img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" />
                         </div>
                     `;
                 } else {
-                    content.innerHTML = `<img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" class="${lbClass}" style="border-radius: var(--modal-inner-r);" />`;
+                    content.innerHTML = `<img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" style="border-radius: var(--modal-inner-r);" />`;
                 }
             } else {
                 content.innerHTML = `<div class="w-full max-w-2xl">${item.svg}</div>`;
@@ -1264,10 +1402,19 @@
         }
 
         // =========================================================================
-        // UTILITIES: THEME TOGGLE, BLURRED ICON SWAP, CLIPBOARD & TOAST
+        // UTILITIES: THEME TOGGLE (meta theme-color + aria-pressed), BLURRED SWAP, TOAST
         // =========================================================================
+        function syncThemeMeta() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', isDark ? '#0D192B' : '#F8F9FF');
+            const toggleBtn = document.getElementById('theme-toggle-btn');
+            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(isDark));
+        }
+
         function toggleTheme() {
             document.documentElement.classList.toggle('dark');
+            syncThemeMeta();
         }
 
         let toastTimer = null;
@@ -1301,7 +1448,7 @@
                 triggerIconSwap(buttonEl);
                 showToast(`${label} copied: ${text}`);
             } catch {
-                showToast(`Could not copy ${label}`);
+                showToast(`Could not copy ${label} — select ${text} manually.`);
             }
         }
 
@@ -1310,6 +1457,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             window.lucide?.createIcons();
+            syncThemeMeta();
             renderRoute();
         });
     </script>
