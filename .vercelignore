@@ -1,0 +1,7 @@
+# Exclude raw source photos, screenshots, and original backup HTML in root from deployment
+/*.jpg
+/*.JPG
+/*.png
+/alfie_kang_engineering_design_portfolio (1).html
+/alfie-portfolio-remote.zip
+.DS_Store

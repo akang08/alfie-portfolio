@@ -1,0 +1,12 @@
+.vercel
+.env*
+
+# Exclude raw source photos, screenshots, backup HTML, and zip archive
+/*.jpg
+/*.JPG
+/*.png
+/alfie_kang_engineering_design_portfolio (1).html
+/alfie-portfolio-remote.zip
+
+# macOS
+.DS_Store
