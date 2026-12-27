@@ -1024,7 +1024,7 @@
                 org: 'Personal Propulsion Project',
                 meta: 'PROPULSION • CFD, FEA & GAS DYNAMICS • DEC 2026',
                 title: 'Supersonic Combustion Chamber & Bell Nozzle',
-                galleryHeading: 'CFD & FEA Simulation & CAD Gallery',
+                galleryHeading: 'SolidWorks CAD Gallery',
                 tags: [
                     { label: '2\u00A0kN Thrust', highlight: true },
                     { label: 'Mach 2.74 Exit', highlight: true },
@@ -1068,8 +1068,7 @@
                     specs: [
                         { label: 'Chamber Pressure', value: '3.0 MPa' },
                         { label: 'Throat Diameter', value: '24.04 mm' },
-                        { label: 'Exit Diameter', value: '51.87 mm' },
-                        { label: 'Expansion Ratio (ε)', value: '4.66' }
+                        { label: 'Exit Diameter', value: '51.87 mm' }
                     ],
                     tables: [
                         {
@@ -1093,7 +1092,9 @@
                                     { text: '2.74', mono: true, align: 'right' },
                                     { text: '1.15%', mono: true, bold: true, align: 'right' }
                                 ]
-                            ]
+                            ],
+                            figureIds: ['fig-nozzle-pathlines', 'fig-nozzle-video'],
+                            figureCols: 'grid-cols-1 sm:grid-cols-2'
                         },
                         {
                             title: 'Static Structural FEA (3.0 MPa Uniform Internal Pressure, Structural Steel)',
@@ -1118,7 +1119,9 @@
                                     { text: '0.074 mm', mono: true, align: 'right' },
                                     { text: 'Unsupported exit lip (conservative 3.0 MPa uniform load)', muted: true }
                                 ]
-                            ]
+                            ],
+                            figureIds: ['fig-nozzle-fea-stress', 'fig-nozzle-fea-fos', 'fig-nozzle-fea-deformation'],
+                            figureCols: 'grid-cols-1 sm:grid-cols-3'
                         }
                     ],
                     assumptions: [
@@ -1153,28 +1156,8 @@
                         svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">FLOW ANIMATION</text></svg>`
                     },
                     {
-                        id: 'fig-nozzle-cad-chamber',
-                        tag: 'FIG 1.3',
-                        title: 'SolidWorks CAD — Chamber Inlet',
-                        subtitle: 'Revolved 3D chamber and converging section built from the MATLAB Rao bell coordinates (CR = 4.0).',
-                        src: './assets/nozzle-cad-chamber.png',
-                        w: 1183, h: 901,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // CHAMBER INLET</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-cad-exit',
-                        tag: 'FIG 1.4',
-                        title: 'SolidWorks CAD — Bell Exit',
-                        subtitle: 'Diverging Rao bell exit (41.55 mm length, 25.94 mm exit radius).',
-                        src: './assets/nozzle-cad-exit.png',
-                        w: 1345, h: 922,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // RAO BELL EXIT</text></svg>`
-                    },
-                    {
                         id: 'fig-nozzle-fea-stress',
-                        tag: 'FIG 1.5',
+                        tag: 'FIG 1.3',
                         title: 'Static Structural FEA — Equivalent Stress',
                         subtitle: 'Ansys Mechanical von Mises stress under 3.0 MPa internal pressure (146.9 MPa peak at the sharp inner 45° converging corner due to stress concentration and clamp bending).',
                         src: './assets/nozzle-fea-stress.png',
@@ -1186,7 +1169,7 @@
                     },
                     {
                         id: 'fig-nozzle-fea-fos',
-                        tag: 'FIG 1.6',
+                        tag: 'FIG 1.4',
                         title: 'Static Structural FEA — Safety Factor',
                         subtitle: 'Minimum Safety Factor of 1.70 against 250 MPa yield strength (Structural Steel baseline) under conservative 3.0 MPa uniform pressure.',
                         src: './assets/nozzle-fea-fos.png',
@@ -1198,7 +1181,7 @@
                     },
                     {
                         id: 'fig-nozzle-fea-deformation',
-                        tag: 'FIG 1.7',
+                        tag: 'FIG 1.5',
                         title: 'Static Structural FEA — Total Deformation',
                         subtitle: 'Max total deformation of 0.074 mm at the unsupported exit lip (largest diameter farthest from the fixed chamber inlet).',
                         src: './assets/nozzle-fea-deformation.png',
@@ -1207,6 +1190,26 @@
                         imgClass: 'w-full h-full object-cover object-center',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
                         svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 0.074 MM MAX</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-cad-chamber',
+                        tag: 'FIG 1.6',
+                        title: 'SolidWorks CAD — Chamber Inlet',
+                        subtitle: 'Revolved 3D chamber and converging section built from the MATLAB Rao bell coordinates (CR = 4.0).',
+                        src: './assets/nozzle-cad-chamber.png',
+                        w: 1183, h: 901,
+                        whiteBg: true,
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // CHAMBER INLET</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-cad-exit',
+                        tag: 'FIG 1.7',
+                        title: 'SolidWorks CAD — Bell Exit',
+                        subtitle: 'Diverging Rao bell exit (41.55 mm length, 25.94 mm exit radius).',
+                        src: './assets/nozzle-cad-exit.png',
+                        w: 1345, h: 922,
+                        whiteBg: true,
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // RAO BELL EXIT</text></svg>`
                     }
                 ]
             },
@@ -1461,10 +1464,46 @@
                 </div>
             `).join('');
 
+            const renderFigureCard = (item) => {
+                const stageClass = item.whiteBg ? 'cad-paper-stage p-3' : 'photo-stage';
+                const imgClass = item.imgClass || 'w-full h-full object-contain';
+                const onErrorHandler = item.fallbackSrc
+                    ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='${item.fallbackSrc}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}`
+                    : `this.style.display='none'; this.nextElementSibling.classList.remove('hidden');`;
+
+                const visualHtml = item.isVideo
+                    ? `<video src="${item.src}" poster="${item.poster || ''}" autoplay loop muted playsinline class="w-full h-full object-cover object-center"></video>`
+                    : (item.src
+                        ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
+                        : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`);
+
+                return `
+                    <figure class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
+                        <div class="px-4 py-2.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
+                            <span class="font-mono tabular-nums text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
+                            <i data-lucide="${item.isVideo ? 'play-circle' : 'zoom-in'}" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-media-shell">
+                            <button type="button" id="media-${item.id}" onclick="openLightbox('${project.id}', '${item.id}')" aria-label="Enlarge ${item.title}" class="card-media-inner ${stageClass} cursor-zoom-in h-52 w-full flex items-center justify-center">
+                                ${visualHtml}
+                            </button>
+                        </div>
+                        <figcaption class="p-4">
+                            <div class="font-semibold text-sm" style="color: var(--ink-primary);">${item.title}</div>
+                            <p class="text-xs font-normal mt-1 leading-relaxed" style="color: var(--ink-secondary);">${item.subtitle}</p>
+                        </figcaption>
+                    </figure>
+                `;
+            };
+
+            const inlineFigIds = new Set();
             const summaryEl = document.getElementById('detail-summary');
             if (project.summary) {
+                const specCols = (project.summary.specs && project.summary.specs.length === 3)
+                    ? 'grid-cols-1 sm:grid-cols-3'
+                    : 'grid-cols-2 sm:grid-cols-4';
                 const specsHtml = project.summary.specs ? `
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="grid ${specCols} gap-3">
                         ${project.summary.specs.map(s => `
                             <div class="surface-1 p-3.5" style="border-radius: 12px;">
                                 <div class="text-xs" style="color: var(--ink-muted);">${s.label}</div>
@@ -1474,31 +1513,45 @@
                     </div>
                 ` : '';
 
-                const tablesHtml = (project.summary.tables || []).map(tbl => `
-                    <div class="space-y-2">
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">${tbl.title}</h3>
-                        <div class="overflow-x-auto surface-1" style="border-radius: 12px;">
-                            <table class="w-full text-xs sm:text-sm text-left border-collapse">
-                                <thead>
-                                    <tr style="background: var(--primary); color: var(--ink-on-accent);">
-                                        ${tbl.headers.map(h => `
-                                            <th class="px-3.5 py-2.5 font-semibold ${h.align === 'right' ? 'text-right' : 'text-left'}">${h.text}</th>
-                                        `).join('')}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${tbl.rows.map((row, rIdx) => `
-                                        <tr style="${rIdx > 0 ? 'border-top: 1px solid var(--border-subtle);' : ''}">
-                                            ${row.map(cell => `
-                                                <td class="px-3.5 py-2.5 ${cell.align === 'right' ? 'text-right' : 'text-left'} ${cell.mono ? 'font-mono tabular-nums' : ''} ${cell.bold ? 'font-semibold' : ''}" style="color: ${cell.muted ? 'var(--ink-secondary)' : 'var(--ink-primary)'};">${cell.text}</td>
+                const tablesHtml = (project.summary.tables || []).map(tbl => {
+                    const matchedFigs = (tbl.figureIds || [])
+                        .map(id => project.gallery.find(g => g.id === id))
+                        .filter(Boolean);
+                    matchedFigs.forEach(f => inlineFigIds.add(f.id));
+
+                    const figsHtml = matchedFigs.length ? `
+                        <div class="grid ${tbl.figureCols || 'grid-cols-1 sm:grid-cols-2'} gap-5 pt-2">
+                            ${matchedFigs.map(renderFigureCard).join('')}
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="space-y-3">
+                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">${tbl.title}</h3>
+                            <div class="overflow-x-auto surface-1" style="border-radius: 12px;">
+                                <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                                    <thead>
+                                        <tr style="background: var(--primary); color: var(--ink-on-accent);">
+                                            ${tbl.headers.map(h => `
+                                                <th class="px-3.5 py-2.5 font-semibold ${h.align === 'right' ? 'text-right' : 'text-left'}">${h.text}</th>
                                             `).join('')}
                                         </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        ${tbl.rows.map((row, rIdx) => `
+                                            <tr style="${rIdx > 0 ? 'border-top: 1px solid var(--border-subtle);' : ''}">
+                                                ${row.map(cell => `
+                                                    <td class="px-3.5 py-2.5 ${cell.align === 'right' ? 'text-right' : 'text-left'} ${cell.mono ? 'font-mono tabular-nums' : ''} ${cell.bold ? 'font-semibold' : ''}" style="color: ${cell.muted ? 'var(--ink-secondary)' : 'var(--ink-primary)'};">${cell.text}</td>
+                                                `).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                            ${figsHtml}
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
 
                 const assumptionsHtml = project.summary.assumptions ? `
                     <div class="surface-1 p-4 sm:p-5 space-y-2" style="border-radius: 12px;">
@@ -1530,38 +1583,9 @@
                 </button>
             `).join('');
 
-            // Gallery Cards (Concentric radii + explicit image dimensions + solid opaque stage)
-            document.getElementById('detail-gallery').innerHTML = project.gallery.map(item => {
-                const stageClass = item.whiteBg ? 'cad-paper-stage p-3' : 'photo-stage';
-                const imgClass = item.imgClass || 'w-full h-full object-contain';
-                const onErrorHandler = item.fallbackSrc
-                    ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='${item.fallbackSrc}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}`
-                    : `this.style.display='none'; this.nextElementSibling.classList.remove('hidden');`;
-
-                const visualHtml = item.isVideo
-                    ? `<video src="${item.src}" poster="${item.poster || ''}" autoplay loop muted playsinline class="w-full h-full object-cover object-center"></video>`
-                    : (item.src
-                        ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
-                        : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`);
-
-                return `
-                    <figure class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
-                        <div class="px-4 py-2.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="font-mono tabular-nums text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
-                            <i data-lucide="${item.isVideo ? 'play-circle' : 'zoom-in'}" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
-                        </div>
-                        <div class="card-media-shell">
-                            <button type="button" id="media-${item.id}" onclick="openLightbox('${project.id}', '${item.id}')" aria-label="Enlarge ${item.title}" class="card-media-inner ${stageClass} cursor-zoom-in h-52 w-full flex items-center justify-center">
-                                ${visualHtml}
-                            </button>
-                        </div>
-                        <figcaption class="p-4">
-                            <div class="font-semibold text-sm" style="color: var(--ink-primary);">${item.title}</div>
-                            <p class="text-xs font-normal mt-1 leading-relaxed" style="color: var(--ink-secondary);">${item.subtitle}</p>
-                        </figcaption>
-                    </figure>
-                `;
-            }).join('');
+            // Gallery Cards (remaining figures not already paired under tables)
+            const remainingGallery = project.gallery.filter(item => !inlineFigIds.has(item.id));
+            document.getElementById('detail-gallery').innerHTML = remainingGallery.map(renderFigureCard).join('');
 
             const nextBtn = document.getElementById('next-project-btn');
             document.getElementById('next-project-label').textContent = project.nextLabel;
