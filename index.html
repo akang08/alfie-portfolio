@@ -245,6 +245,7 @@
     .carousel-card {
       display: flex;
       flex-direction: column;
+      cursor: pointer;
     }
     .carousel-card-media {
       width: 100%;
@@ -819,33 +820,33 @@
     <!-- Featured Projects Showcase (3 Distinct Projects) -->
     <section class="carousel-section" aria-label="Featured Projects">
       <div id="home-carousel" class="carousel-track">
-        <article class="carousel-card">
+        <article class="carousel-card" onclick="openProject('nozzle')">
           <div class="carousel-card-media">
             <img src="assets/nozzle-mach-pathlines.png" alt="Supersonic Rao Bell Nozzle CFD" />
           </div>
           <h2 class="carousel-card-title">Rao Bell Nozzle</h2>
           <div class="carousel-card-action">
-            <button class="btn-leaf" onclick="openProject('nozzle')">LEARN MORE</button>
+            <button class="btn-leaf" type="button">LEARN MORE</button>
           </div>
         </article>
 
-        <article class="carousel-card">
+        <article class="carousel-card" onclick="openProject('manifold')">
           <div class="carousel-card-media light-stage">
             <img src="assets/manifold-assembly.png" alt="UW Rocketry Chemical Circulation System" />
           </div>
           <h2 class="carousel-card-title">Chemical Circulation System</h2>
           <div class="carousel-card-action">
-            <button class="btn-leaf" onclick="openProject('manifold')">LEARN MORE</button>
+            <button class="btn-leaf" type="button">LEARN MORE</button>
           </div>
         </article>
 
-        <article class="carousel-card">
+        <article class="carousel-card" onclick="openProject('rocket')">
           <div class="carousel-card-media">
             <img src="assets/rocket-main.jpg" alt="Model Rocket Design Challenge" />
           </div>
           <h2 class="carousel-card-title">Model Rocket Challenge</h2>
           <div class="carousel-card-action">
-            <button class="btn-leaf" onclick="openProject('rocket')">LEARN MORE</button>
+            <button class="btn-leaf" type="button">LEARN MORE</button>
           </div>
         </article>
       </div>
