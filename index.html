@@ -642,7 +642,7 @@
                     <!-- PREVIEW CARD 01: Supersonic Combustion Chamber & Bell Nozzle -->
                     <a href="#project/nozzle" onclick="event.preventDefault(); navigateToProject('nozzle');" class="project-card group overflow-hidden flex flex-col">
                         <div class="px-4 py-2.5 flex items-center justify-between font-mono text-[11px]" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="uppercase tracking-wider font-medium" style="color: var(--primary-text);">Propulsion &bull; CFD</span>
+                            <span class="uppercase tracking-wider font-medium" style="color: var(--primary-text);">Propulsion &bull; CFD &amp; FEA</span>
                             <span class="tabular-nums" style="color: var(--ink-muted);">01</span>
                         </div>
                         <div id="thumb-nozzle" class="card-media-shell">
@@ -671,7 +671,7 @@
                                     Supersonic Combustion Chamber &amp; Bell Nozzle
                                 </h3>
                                 <p class="text-sm font-normal leading-relaxed mb-4" style="color: var(--ink-secondary);">
-                                    Sized a 2&nbsp;kN combustion chamber and bell nozzle in <span translate="no">MATLAB</span>, built the 3D contour in <span translate="no">SolidWorks</span>, and checked the flow in <span translate="no">Ansys&nbsp;Fluent</span>.
+                                    Sized a 2&nbsp;kN combustion chamber and bell nozzle in <span translate="no">MATLAB</span>, built the 3D contour in <span translate="no">SolidWorks</span>, and validated flow and wall stress in <span translate="no">Ansys&nbsp;Fluent</span> &amp; <span translate="no">Mechanical</span>.
                                 </p>
                             </div>
 
@@ -680,8 +680,9 @@
                                 <div class="flex flex-wrap gap-1.5 mb-4">
                                     <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">Mach 2.74</span>
                                     <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">0.48% CFD Error</span>
+                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">1.70 FoS</span>
                                     <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">Ansys Fluent</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">MATLAB</span>
+                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">Ansys Mechanical</span>
                                 </div>
 
                                 <!-- View CTA -->
@@ -869,6 +870,7 @@
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks Simulation</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Ansys Fluent</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Ansys Mechanical</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">MATLAB</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">OpenRocket</span>
                         </div>
@@ -1015,15 +1017,17 @@
             nozzle: {
                 id: 'nozzle',
                 org: 'Personal Propulsion Project',
-                meta: 'PROPULSION • CFD & GAS DYNAMICS • DEC 2026',
+                meta: 'PROPULSION • CFD, FEA & GAS DYNAMICS • DEC 2026',
                 title: 'Supersonic Combustion Chamber & Bell Nozzle',
-                galleryHeading: 'CFD Simulation, MATLAB Sizing & CAD Gallery',
+                galleryHeading: 'CFD & FEA Simulation, MATLAB Sizing & CAD Gallery',
                 tags: [
                     { label: '2\u00A0kN Thrust', highlight: true },
                     { label: 'Mach 2.74 Exit', highlight: true },
                     { label: '0.764\u00A0kg/s Flow', highlight: true },
                     { label: '0.48% CFD Error', highlight: true },
+                    { label: '1.70 Min FoS', highlight: true },
                     { label: 'Ansys Fluent', noTranslate: true },
+                    { label: 'Ansys Mechanical', noTranslate: true },
                     { label: 'MATLAB', noTranslate: true },
                     { label: 'SolidWorks', noTranslate: true }
                 ],
@@ -1043,16 +1047,16 @@
                         text: 'Used 1D isentropic flow formulas in MATLAB (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to solve for the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the contour curve to SolidWorks.'
                     },
                     {
-                        label: 'CAD & CFD',
+                        label: 'CAD, CFD & FEA',
                         icon: 'layers',
                         color: 'var(--tertiary-text)',
-                        text: 'Imported the coordinate curve into SolidWorks to revolve the 3D nozzle geometry and ran a steady compressible flow simulation in Ansys Fluent to compare against the hand calculations.'
+                        text: 'Imported the coordinate curve into SolidWorks to revolve both the fluid domain and solid nozzle wall, ran compressible flow CFD in Ansys Fluent, and performed Static Structural FEA in Ansys Mechanical under a conservative 3.0\u00A0MPa uniform internal pressure (Structural Steel baseline, fixed chamber inlet).'
                     },
                     {
                         label: 'Results',
                         icon: 'check-circle-2',
                         color: 'var(--secondary-text)',
-                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off the MATLAB calculation) and an average exit Mach number of 2.74 (1.15% off the 2.77 estimate), reaching a peak local Mach of 3.05.'
+                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off MATLAB) and an average exit Mach of 2.74 (1.15% off 2.77), reaching Mach 3.05 locally. Static Structural FEA showed 146.9\u00A0MPa peak von Mises stress at the sharp inner 45\u00B0 converging corner (1.70 min FoS vs. 250\u00A0MPa yield) and 0.074\u00A0mm max deformation at the unsupported exit lip.'
                     }
                 ],
                 gallery: [
@@ -1111,6 +1115,42 @@
                         imgClass: 'w-full h-full object-cover object-left-top',
                         lightboxClass: 'max-h-[70dvh] w-auto object-contain',
                         svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">MATLAB // ROCKET_NOZZLE.M</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-fea-stress',
+                        tag: 'FIG 1.6',
+                        title: 'Static Structural FEA — Equivalent Stress',
+                        subtitle: 'Ansys Mechanical von Mises stress under 3.0 MPa internal pressure (146.9 MPa peak at the sharp inner 45° converging corner due to stress concentration and clamp bending).',
+                        src: './assets/nozzle-fea-stress.png',
+                        w: 1414, h: 1006,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-cover object-center',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 146.9 MPA MAX</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-fea-fos',
+                        tag: 'FIG 1.7',
+                        title: 'Static Structural FEA — Safety Factor',
+                        subtitle: 'Minimum Safety Factor of 1.70 against 250 MPa yield strength (Structural Steel baseline) under conservative 3.0 MPa uniform pressure.',
+                        src: './assets/nozzle-fea-fos.png',
+                        w: 1377, h: 994,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-cover object-center',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 1.70 MIN FOS</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-fea-deformation',
+                        tag: 'FIG 1.8',
+                        title: 'Static Structural FEA — Total Deformation',
+                        subtitle: 'Max total deformation of 0.074 mm at the unsupported exit lip (largest diameter farthest from the fixed chamber inlet).',
+                        src: './assets/nozzle-fea-deformation.png',
+                        w: 1312, h: 1066,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-cover object-center',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 0.074 MM MAX</text></svg>`
                     }
                 ]
             },
