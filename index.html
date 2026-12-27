@@ -35,7 +35,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    button { font-family: inherit; color: inherit; cursor: pointer; border: none; background: none; }
     img, video { display: block; max-width: 100%; }
 
     /* ========== HEADER / 3-ZONE NAV ========== */
@@ -52,15 +52,29 @@
       padding: 0 32px;
       background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
       transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
     .site-header.overlay-dark {
-      background: transparent;
+      background: linear-gradient(to bottom, rgba(16, 22, 34, 0.68), rgba(16, 22, 34, 0));
+      color: #ffffff;
+      border-bottom-color: transparent;
+    }
+    .site-header.overlay-dark .nav-link,
+    .site-header.overlay-dark .nav-brand,
+    .site-header.overlay-dark .icon-link {
       color: #ffffff;
     }
     .site-header.overlay-dark.scrolled {
-      background: rgba(22, 31, 46, 0.9);
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-bottom-color: var(--border);
       backdrop-filter: blur(8px);
+    }
+    .site-header.overlay-dark.scrolled .nav-link,
+    .site-header.overlay-dark.scrolled .nav-brand,
+    .site-header.overlay-dark.scrolled .icon-link {
+      color: var(--ink);
     }
 
     .nav-left {
@@ -651,6 +665,77 @@
       line-height: 1;
     }
 
+    /* ========== PROJECT DETAIL PAGER & TOP BACK BAR ========== */
+    .detail-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--navy);
+      padding: 6px 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .back-link-btn:hover { opacity: 0.72; transform: translateX(-2px); }
+
+    .project-pager {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pager-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 14px 0 14px 0;
+      padding: 11px 22px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .pager-btn-outline:hover {
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+    .pager-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 14px 0 14px 0;
+      padding: 12px 24px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pager-btn-primary:hover {
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
     /* ========== RESPONSIVE ========== */
     @media (max-width: 900px) {
       .site-header { padding: 0 18px; }
@@ -661,6 +746,8 @@
       .collage-grid { grid-template-columns: 1fr; gap: 40px; }
       .collage-item.offset-down { margin-top: 0; }
       .pillars-grid, .spec-strip, .paired-figs.cols-2, .paired-figs.cols-3, .carousel-track { grid-template-columns: 1fr; }
+      .project-pager { flex-direction: column; align-items: stretch; }
+      .pager-btn-outline, .pager-btn-primary { width: 100%; }
     }
   </style>
 </head>
@@ -714,7 +801,7 @@
           <line x1="48" y1="56" x2="72" y2="56"/>
         </svg>
 
-        <h1 class="hero-headline">I'm Alfie Kang, an<br/>Aspiring Aerospace<br/>Engineer.</h1>
+        <h1 class="hero-headline">I'm Alfie Kang, an<br/>Aspiring Aerospace<br/>Engineer</h1>
         <p class="hero-bio">
           I'm a first-year Honours Mathematics student at the University of Waterloo and a propulsion member on <strong>Waterloo Rocketry</strong>. I love turning physics and math into real hardware—designing, simulating, and machining parts that push me closer to building rockets.
         </p>
@@ -821,7 +908,7 @@
     <div class="resume-page">
       <div class="resume-header-row">
         <div>
-          <h1 style="font-size:38px; font-weight:700; letter-spacing:-0.02em;">Resume.</h1>
+          <h1 style="font-size:38px; font-weight:700; letter-spacing:-0.02em;">Resume</h1>
           <p style="color:var(--muted); font-size:14.5px;">Alfie Kang &bull; University of Waterloo &bull; Honours Mathematics &amp; UW Rocketry</p>
         </div>
         <a class="btn-leaf" href="assets/Alfie-Kang-Resume.pdf" target="_blank" rel="noopener">DOWNLOAD PDF</a>
@@ -895,7 +982,7 @@
 
     window.addEventListener('scroll', () => {
       if (header.classList.contains('overlay-dark')) {
-        header.classList.toggle('scrolled', window.scrollY > 40);
+        header.classList.toggle('scrolled', window.scrollY > 220);
       }
     });
 
@@ -917,17 +1004,56 @@
     }
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
+    const PROJECT_ORDER = [
+      { id: 'nozzle', title: 'Rao Bell Nozzle' },
+      { id: 'manifold', title: 'Chemical Circulation System' },
+      { id: 'rocket', title: 'Model Rocket Challenge' }
+    ];
+
+    function buildProjectNav(id) {
+      const idx = PROJECT_ORDER.findIndex(p => p.id === id);
+      const prev = idx > 0 ? PROJECT_ORDER[idx - 1] : null;
+      const next = idx < PROJECT_ORDER.length - 1 ? PROJECT_ORDER[idx + 1] : null;
+
+      const topNav = `
+        <div class="detail-top-nav">
+          <button class="back-link-btn" onclick="showView('projects')">&larr; Back to All Projects</button>
+          <span style="font-size:12.5px; color:var(--muted); font-weight:500;">Project ${idx + 1} of ${PROJECT_ORDER.length}</span>
+        </div>
+      `;
+
+      const leftBtn = prev
+        ? `<button class="pager-btn-outline" onclick="openProject('${prev.id}')">&larr; Previous: ${prev.title}</button>`
+        : `<button class="pager-btn-outline" onclick="showView('home')">&larr; Return to Homepage</button>`;
+
+      const rightBtn = next
+        ? `<button class="pager-btn-primary" onclick="openProject('${next.id}')">Next: ${next.title} &rarr;</button>`
+        : `<button class="pager-btn-primary" onclick="showView('home')">Return to Homepage &rarr;</button>`;
+
+      const bottomPager = `
+        <div class="project-pager">
+          ${leftBtn}
+          ${rightBtn}
+        </div>
+      `;
+
+      return { topNav, bottomPager };
+    }
+
     function openProject(id) {
       const heroImg = document.getElementById('detail-hero-img');
       const heroTitle = document.getElementById('detail-hero-title');
       const heroSpec = document.getElementById('detail-hero-spec');
       const body = document.getElementById('detail-body');
+      const { topNav, bottomPager } = buildProjectNav(id);
+
+      let contentHtml = '';
 
       if (id === 'nozzle') {
         heroImg.src = 'assets/nozzle-mach-pathlines.png';
         heroTitle.textContent = 'Rao Bell Nozzle';
-        heroSpec.textContent = '2.0 kN Methalox Engine | 3.0 MPa Chamber | Mach 2.74 Exit | 1.70 Min FoS |';
-        body.innerHTML = `
+        heroSpec.textContent = '2.0 kN Methalox Engine | 3.0 MPa Chamber | Mach 2.74 Exit | 1.70 Min FoS';
+        contentHtml = `
           <div class="spec-strip">
             <div class="spec-box"><div class="spec-box-label">Chamber Pressure</div><div class="spec-box-val">3.0 MPa</div></div>
             <div class="spec-box"><div class="spec-box-label">Throat Diameter</div><div class="spec-box-val">24.04 mm</div></div>
@@ -935,7 +1061,7 @@
           </div>
 
           <div class="analysis-block">
-            <h2 class="section-h2">Compressible CFD Validation.</h2>
+            <h2 class="section-h2">Compressible CFD Validation</h2>
             <div class="data-table-wrap">
               <table class="eng-table">
                 <thead>
@@ -960,7 +1086,7 @@
           </div>
 
           <div class="analysis-block">
-            <h2 class="section-h2">Static Structural FEA.</h2>
+            <h2 class="section-h2">Static Structural FEA</h2>
             <div class="data-table-wrap">
               <table class="eng-table">
                 <thead>
@@ -990,7 +1116,7 @@
           </div>
 
           <div class="analysis-block">
-            <h2 class="section-h2">SolidWorks CAD.</h2>
+            <h2 class="section-h2">SolidWorks CAD</h2>
             <div class="paired-figs cols-2">
               <div class="fig-card" onclick="openLightbox('assets/nozzle-cad-chamber.png', 'SolidWorks CAD — Chamber Inlet')">
                 <div class="fig-card-media light"><img src="assets/nozzle-cad-chamber.png" alt="Chamber Inlet CAD"/></div>
@@ -1004,7 +1130,7 @@
           </div>
 
           <div class="narrative-block">
-            <h2>Key Assumptions.</h2>
+            <h2>Key Assumptions</h2>
             <ul>
               <li><strong>No Active Cooling:</strong> Adiabatic wall CFD and pressure-only FEA; real 3,350 K hot-fire hardware requires regenerative cooling or refractory/ablative liners.</li>
               <li><strong>Constant-γ Ideal Gas:</strong> Exhaust modeled with constant γ = 1.22, whereas real combustion gas properties shift slightly as temperature drops down the bell.</li>
@@ -1015,22 +1141,22 @@
       } else if (id === 'manifold') {
         heroImg.src = 'assets/regen-chamber.jpg';
         heroTitle.textContent = 'Chemical Circulation System';
-        heroSpec.textContent = 'UW Rocketry Propulsion | DFMA (~80% Stock Saved) | GD&T & O-Ring Sealing |';
-        body.innerHTML = `
+        heroSpec.textContent = 'UW Rocketry Propulsion | DFMA (~80% Stock Saved) | GD&T & O-Ring Sealing';
+        contentHtml = `
           <div class="pillars-grid">
             <div>
               <div class="pillar-img contain" onclick="openLightbox('assets/manifold-assembly.png', 'Bolted Fluid Manifold Assembly')"><img src="assets/manifold-assembly.png" alt="Manifold Assembly"/></div>
-              <h2 class="pillar-title">DFMA Optimization.</h2>
+              <h2 class="pillar-title">DFMA Optimization</h2>
               <p class="pillar-text">Modeled two custom bolted fluid manifold attachments in SolidWorks around the 3D-printed regeneratively cooled chamber port geometry, cutting raw stock usage by ~80% while keeping full structural and bolt-clamping support.</p>
             </div>
             <div>
               <div class="pillar-img contain" onclick="openLightbox('assets/manifold-lid-drawing.png', 'ASME GD&T Manufacturing Drawing')"><img src="assets/manifold-lid-drawing.png" alt="GD&T Drawing"/></div>
-              <h2 class="pillar-title">Sealing &amp; GD&amp;T.</h2>
+              <h2 class="pillar-title">Sealing &amp; GD&amp;T</h2>
               <p class="pillar-text">Sized custom O-ring glands for 27% static face seal compression and 16% radial seal compression to stay leak-tight under pumping pressure, documented with full ASME GD&amp;T drawings (datums, flatness, position).</p>
             </div>
             <div>
               <div class="pillar-img contain" onclick="openLightbox('assets/manifold-piston.png', 'Manifold Piston & Lathe Operations')"><img src="assets/manifold-piston.png" alt="Manifold Piston"/></div>
-              <h2 class="pillar-title">Manufacturing.</h2>
+              <h2 class="pillar-title">Manufacturing</h2>
               <p class="pillar-text">Planned waterjet cutting for bolt-hole accuracy followed by manual lathe turning and O-ring grooving, alongside hands-on lathe machining of a female NPT adapter directly from shop drawings.</p>
             </div>
           </div>
@@ -1046,35 +1172,36 @@
           </div>
 
           <div class="narrative-block">
-            <h2>Problem &amp; Purpose.</h2>
+            <h2>Problem &amp; Purpose</h2>
             <p>Because the 3D-printed regeneratively cooled combustion chamber retains rough internal cooling channel surfaces, wall friction increases pressure drop and restricts coolant flow. This closed-loop chemical circulation system smooths those internal channels cleanly before hot-fire testing.</p>
           </div>
         `;
       } else {
         heroImg.src = 'assets/launch-rail.jpg';
         heroTitle.textContent = 'Model Rocket Challenge';
-        heroSpec.textContent = 'OpenRocket | 28 cm / 29.5 g Airframe | 149 m Apogee | 1.4 Calibers Stability |';
-        body.innerHTML = `
+        heroSpec.textContent = 'OpenRocket | 28 cm / 29.5 g Airframe | 149 m Apogee | 1.4 Calibers Stability';
+        contentHtml = `
           <div class="pillars-grid">
             <div>
               <div class="pillar-img contain" onclick="openLightbox('assets/openrocket-simulation.png', 'OpenRocket Flight Simulation')"><img src="assets/openrocket-simulation.png" alt="OpenRocket Simulation"/></div>
-              <h2 class="pillar-title">Simulation.</h2>
+              <h2 class="pillar-title">Simulation</h2>
               <p class="pillar-text">Collaborated in a team of four under tight time constraints to design a 28 cm, 29.5 g rocket in OpenRocket, targeting a 1.4-caliber stability margin, 149 m predicted apogee, and 69.1 m/s peak velocity.</p>
             </div>
             <div>
               <div class="pillar-img" onclick="openLightbox('assets/rocket-assembly.jpg', 'Lightweight Airframe Assembly')"><img src="assets/rocket-assembly.jpg" alt="Rocket Assembly"/></div>
-              <h2 class="pillar-title">Prototyping.</h2>
+              <h2 class="pillar-title">Prototyping</h2>
               <p class="pillar-text">Manufactured lightweight airframe and fin hardware and integrated a compact parachute recovery system built for rapid field assembly.</p>
             </div>
             <div>
               <div class="pillar-img" onclick="openLightbox('assets/completed-rocket.jpg', 'Flight-Ready Rocket')"><img src="assets/completed-rocket.jpg" alt="Completed Rocket"/></div>
-              <h2 class="pillar-title">Adaptability.</h2>
+              <h2 class="pillar-title">Adaptability</h2>
               <p class="pillar-text">When pre-launch fin damage occurred at the pad, we quickly adjusted nose counterweights to rebalance the center of gravity, achieving a stable launch and intact parachute recovery.</p>
             </div>
           </div>
         `;
       }
 
+      body.innerHTML = topNav + contentHtml + bottomPager;
       showView('detail');
     }
   </script>
