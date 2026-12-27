@@ -635,62 +635,77 @@
                         </a>
                     </div>
                 </div>
-
-                <!-- Edge-Faded Engineering Focus Carousel with tap/keyboard controls -->
-                <div class="mt-8">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Core Engineering Focus</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="scrollCarousel('hero-carousel', -260)" aria-label="Scroll engineering focus left" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
-                                <i data-lucide="chevron-left" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
-                            </button>
-                            <button type="button" onclick="scrollCarousel('hero-carousel', 260)" aria-label="Scroll engineering focus right" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div id="hero-carousel" tabindex="0" role="region" aria-label="Core engineering focus areas" class="fade-carousel overflow-x-auto flex items-center gap-3 py-1 px-[12%] sm:px-[10%] rounded-[12px]">
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="compass" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);" aria-hidden="true"></i>
-                            <span translate="no">SolidWorks</span> CAD &amp; Assemblies
-                        </span>
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="ruler" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
-                            <span translate="no">ASME Y14.5 GD&amp;T</span>
-                        </span>
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="droplets" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
-                            O-Ring Gland &amp; Seal Design
-                        </span>
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono tabular-nums text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="layers" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);" aria-hidden="true"></i>
-                            <span translate="no">DFMA</span> (~75% Stock Reduction)
-                        </span>
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--tertiary-text);" aria-hidden="true"></i>
-                            Manual Lathe &amp; Mill
-                        </span>
-                        <span class="surface-1 shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <i data-lucide="rocket" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--primary-text);" aria-hidden="true"></i>
-                            <span translate="no">OpenRocket</span> Flight Simulation
-                        </span>
-                    </div>
-                </div>
             </section>
 
             <!-- Projects Preview Grid -->
             <section id="projects" class="pt-10 pb-16 sm:pt-12 sm:pb-20" style="border-bottom: 1px solid var(--border-default);">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Selected Projects</h2>
-                        <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
-                    </div>
-                    <span class="pill-teal tabular-nums self-start sm:self-auto px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">02 CASE STUDIES</span>
+                <div class="mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Projects</h2>
+                    <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
 
-                    <!-- PREVIEW CARD 1: UW Rocketry Chemical Circulation System -->
+                    <!-- PREVIEW CARD 1: Supersonic Combustion Chamber & Bell Nozzle -->
+                    <a href="#project/nozzle" onclick="event.preventDefault(); navigateToProject('nozzle');" class="project-card group overflow-hidden flex flex-col">
+                        <div id="thumb-nozzle" class="card-media-shell">
+                            <div class="card-media-inner photo-stage relative h-56 w-full flex items-center justify-center">
+                                <img
+                                    src="./assets/nozzle-mach-pathlines.png"
+                                    alt="Ansys Fluent 3D compressible CFD Mach number pathlines through supersonic rocket nozzle"
+                                    width="1644"
+                                    height="844"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px] p-5" fill="none">
+                                    <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">ANSYS FLUENT CFD • MACH 2.74 • 2 KN</text>
+                                </svg>
+
+                                <!-- Featured Callout Badge -->
+                                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] font-mono text-[11px] font-medium backdrop-blur-md" style="background: oklch(0.223 0.045 253.8 / 0.90); color: oklch(0.983 0.008 278.6); border: 1px solid oklch(0.983 0.008 278.6 / 0.16);">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(0.68 0.14 252);" aria-hidden="true"></span>
+                                    Propulsion • CFD
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Preview Copy -->
+                        <div class="p-6 flex flex-col flex-1 justify-between min-w-0">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-medium" style="color: var(--tertiary-text);">PROPULSION • CFD &amp; GAS DYNAMICS</span>
+                                    <span class="font-mono tabular-nums text-xs" style="color: var(--ink-muted);">DEC 2026</span>
+                                </div>
+                                <h3 class="text-xl font-bold tracking-tight transition-colors mb-2.5 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
+                                    Supersonic Combustion Chamber &amp; Bell Nozzle
+                                </h3>
+                                <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
+                                    Sized a 2&nbsp;kN combustion chamber and bell nozzle in <span translate="no">MATLAB</span>, built the 3D contour in <span translate="no">SolidWorks</span>, and checked the flow in <span translate="no">Ansys&nbsp;Fluent</span>.
+                                </p>
+                            </div>
+
+                            <div>
+                                <!-- Metric & Tech Tags -->
+                                <div class="flex flex-wrap gap-1.5 mb-5">
+                                    <span class="pill-teal tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">Mach 2.74 Exit</span>
+                                    <span class="pill-teal tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-[11px] font-medium">0.48% CFD Error</span>
+                                    <span translate="no" class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">Ansys Fluent</span>
+                                    <span translate="no" class="surface-2 px-2.5 py-1 rounded-[7px] font-mono text-[11px]" style="color: var(--ink-primary);">MATLAB</span>
+                                </div>
+
+                                <!-- View CTA in Precision Cobalt -->
+                                <div class="pt-4 flex items-center justify-between text-sm font-semibold transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
+                                    <span>View Project Details</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- PREVIEW CARD 2: UW Rocketry Chemical Circulation System -->
                     <a href="#project/manifold" onclick="event.preventDefault(); navigateToProject('manifold');" class="project-card group overflow-hidden flex flex-col">
                         <div id="thumb-manifold" class="card-media-shell">
                             <div class="card-media-inner cad-paper-stage relative h-56 w-full flex items-center justify-center p-4">
@@ -749,7 +764,7 @@
                         </div>
                     </a>
 
-                    <!-- PREVIEW CARD 2: Model Rocket Design Challenge -->
+                    <!-- PREVIEW CARD 3: Model Rocket Design Challenge -->
                     <a href="#project/rocket" onclick="event.preventDefault(); navigateToProject('rocket');" class="project-card group overflow-hidden flex flex-col">
                         <div id="thumb-rocket" class="card-media-shell">
                             <div class="card-media-inner photo-stage relative h-56 w-full flex items-center justify-center">
@@ -875,6 +890,8 @@
                         <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks Simulation</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Ansys Fluent</span>
+                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">MATLAB</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">OpenRocket</span>
                         </div>
                     </div>
@@ -900,6 +917,7 @@
                         <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">DFMA</span>
                             <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">GD&amp;T</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Compressible CFD</span>
                             <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Tolerance Analysis</span>
                             <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Seal Design</span>
                             <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Rapid Prototyping</span>
@@ -1016,6 +1034,133 @@
         // PROJECT DATA STORE (Synced with Alfie Kang Portfolio & Resume)
         // =========================================================================
         const projectsData = {
+            nozzle: {
+                id: 'nozzle',
+                org: 'Personal Propulsion Project',
+                meta: 'PROPULSION • CFD & GAS DYNAMICS • DEC 2026',
+                title: 'Supersonic Combustion Chamber & Bell Nozzle',
+                galleryHeading: 'CFD Simulation, MATLAB Sizing & CAD Gallery',
+                tags: [
+                    { label: '2\u00A0kN Thrust', highlight: true },
+                    { label: 'Mach 2.74 Exit', highlight: true },
+                    { label: '0.764\u00A0kg/s Flow', highlight: true },
+                    { label: '0.48% CFD Error', highlight: true },
+                    { label: 'Ansys Fluent', noTranslate: true },
+                    { label: 'MATLAB', noTranslate: true },
+                    { label: 'SolidWorks', noTranslate: true }
+                ],
+                nextId: 'manifold',
+                nextLabel: 'Next: Chemical Circulation System & Manifolds',
+                sections: [
+                    {
+                        label: 'What',
+                        icon: 'target',
+                        color: 'var(--primary-text)',
+                        text: 'Designed and simulated a 2\u00A0kN converging-diverging combustion chamber and Rao bell nozzle to choke the flow at Mach\u00A01 at the throat and expand it to supersonic exit velocity.'
+                    },
+                    {
+                        label: 'Sizing',
+                        icon: 'cpu',
+                        color: 'var(--primary-text)',
+                        text: 'Used 1D isentropic flow formulas in MATLAB (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to solve for the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the contour curve to SolidWorks.'
+                    },
+                    {
+                        label: 'CAD & CFD',
+                        icon: 'layers',
+                        color: 'var(--tertiary-text)',
+                        text: 'Imported the coordinate curve into SolidWorks to revolve the 3D nozzle geometry and ran a steady compressible flow simulation in Ansys Fluent to compare against the hand calculations.'
+                    },
+                    {
+                        label: 'Results',
+                        icon: 'check-circle-2',
+                        color: 'var(--secondary-text)',
+                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off the MATLAB calculation) and an average exit Mach number of 2.74 (1.15% off the 2.77 estimate), reaching a peak local Mach of 3.05.'
+                    }
+                ],
+                gallery: [
+                    {
+                        id: 'fig-nozzle-pathlines',
+                        tag: 'FIG 1.1',
+                        title: 'Mach Number Pathlines',
+                        subtitle: 'Flow pathlines in Ansys Fluent accelerating from Mach 0.04 in the chamber through the throat up to Mach 3.05 at the exit.',
+                        src: './assets/nozzle-mach-pathlines.png',
+                        w: 1644, h: 844,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-cover object-center',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS FLUENT // MACH 0.04 TO 3.05</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-video',
+                        tag: 'FIG 1.2',
+                        title: 'Animated Flow Path',
+                        subtitle: 'Looping Ansys Fluent pathline animation showing the flow accelerating through the throat and expanding down the bell.',
+                        src: './assets/nozzle-flow-animation.mp4',
+                        poster: './assets/nozzle-mach-pathlines.png',
+                        isVideo: true,
+                        w: 1644, h: 844,
+                        whiteBg: false,
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">FLOW ANIMATION</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-cad-chamber',
+                        tag: 'FIG 1.3',
+                        title: 'SolidWorks CAD — Chamber Inlet',
+                        subtitle: 'Revolved 3D chamber and converging section built from the MATLAB Rao bell coordinates (CR = 4.0).',
+                        src: './assets/nozzle-cad-chamber.png',
+                        w: 1183, h: 901,
+                        whiteBg: true,
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // CHAMBER INLET</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-cad-exit',
+                        tag: 'FIG 1.4',
+                        title: 'SolidWorks CAD — Bell Exit',
+                        subtitle: 'Diverging Rao bell exit (41.55 mm length, 25.94 mm exit radius).',
+                        src: './assets/nozzle-cad-exit.png',
+                        w: 1345, h: 922,
+                        whiteBg: true,
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // RAO BELL EXIT</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-matlab',
+                        tag: 'FIG 1.5',
+                        title: 'MATLAB Sizing Calculations',
+                        subtitle: '1D isentropic sizing calculations in MATLAB (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.77) used to export the Rao bell curve (rao_bell_sw.txt).',
+                        src: './assets/nozzle-matlab-sizing.png',
+                        w: 2176, h: 1381,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-cover object-left-top',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">MATLAB // ROCKET_NOZZLE.M</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-flux',
+                        tag: 'FIG 1.6',
+                        title: 'Fluent Mass Flow Report',
+                        subtitle: 'Inlet and outlet mass flow rate of 0.7638 kg/s (0.48% from the MATLAB calculation).',
+                        src: './assets/nozzle-cfd-flux-report.png',
+                        w: 1098, h: 742,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-contain',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">FLUX REPORT // 0.7638 KG/S</text></svg>`
+                    },
+                    {
+                        id: 'fig-nozzle-mach-avg',
+                        tag: 'FIG 1.7',
+                        title: 'Fluent Outlet Mach Report',
+                        subtitle: 'Area-weighted average outlet Mach number of 2.74 (1.15% from the 2.77 analytical value).',
+                        src: './assets/nozzle-cfd-mach-integral.png',
+                        w: 1081, h: 706,
+                        whiteBg: false,
+                        imgClass: 'w-full h-full object-contain',
+                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
+                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">OUTLET MACH // 2.735</text></svg>`
+                    }
+                ]
+            },
+
             manifold: {
                 id: 'manifold',
                 org: 'UW Rocketry',
@@ -1144,8 +1289,8 @@
                     { label: '28\u00A0cm / 29.5\u00A0g' },
                     { label: 'Parachute Recovery' }
                 ],
-                nextId: 'manifold',
-                nextLabel: 'Next: Chemical Circulation System & Manifolds',
+                nextId: 'nozzle',
+                nextLabel: 'Next: Supersonic Combustion Chamber & Bell Nozzle',
                 sections: [
                     {
                         label: 'What',
@@ -1269,8 +1414,9 @@
             // Quick-Jump Edge-Faded Figure Carousel
             document.getElementById('detail-carousel').innerHTML = project.gallery.map(item => `
                 <button type="button" onclick="openLightbox('${project.id}', '${item.id}')" class="surface-interactive shrink-0 flex items-center gap-2.5 pr-3.5 text-left" style="padding: var(--thumb-pad); padding-right: 0.875rem; border-radius: var(--thumb-r);">
-                    <span class="w-10 h-10 overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border-radius: var(--thumb-inner-r); border: 1px solid var(--border-subtle);">
-                        <img src="${item.src}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${item.whiteBg ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}" />
+                    <span class="relative w-10 h-10 overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border-radius: var(--thumb-inner-r); border: 1px solid var(--border-subtle);">
+                        <img src="${item.isVideo ? (item.poster || '') : item.src}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${item.whiteBg ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}" />
+                        ${item.isVideo ? '<span class="absolute inset-0 flex items-center justify-center bg-black/35"><i data-lucide="play" class="w-3.5 h-3.5 text-white fill-white" aria-hidden="true"></i></span>' : ''}
                     </span>
                     <span class="leading-tight">
                         <span class="block font-mono tabular-nums text-[10px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
@@ -1287,15 +1433,17 @@
                     ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='${item.fallbackSrc}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}`
                     : `this.style.display='none'; this.nextElementSibling.classList.remove('hidden');`;
 
-                const visualHtml = item.src
-                    ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
-                    : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`;
+                const visualHtml = item.isVideo
+                    ? `<video src="${item.src}" poster="${item.poster || ''}" autoplay loop muted playsinline class="w-full h-full object-cover object-center"></video>`
+                    : (item.src
+                        ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
+                        : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`);
 
                 return `
                     <figure class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
                         <div class="px-4 py-2.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
                             <span class="font-mono tabular-nums text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
-                            <i data-lucide="zoom-in" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
+                            <i data-lucide="${item.isVideo ? 'play-circle' : 'zoom-in'}" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
                         </div>
                         <div class="card-media-shell">
                             <button type="button" id="media-${item.id}" onclick="openLightbox('${project.id}', '${item.id}')" aria-label="Enlarge ${item.title}" class="card-media-inner ${stageClass} cursor-zoom-in h-52 w-full flex items-center justify-center">
@@ -1400,23 +1548,29 @@
             document.getElementById('lightbox-caption').textContent = item.title;
             const content = document.getElementById('lightbox-content');
 
-            const activeImg = mediaEl.querySelector('img');
-            if (activeImg && activeImg.style.display !== 'none') {
-                const lbClass = item.lightboxClass || 'max-h-[68dvh] w-auto object-contain';
-                if (item.whiteBg) {
-                    content.innerHTML = `
-                        <div class="cad-paper-stage w-full flex items-center justify-center p-4" style="border-radius: var(--modal-inner-r); border: 1px solid var(--border-subtle);">
-                            <img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" />
-                        </div>
-                    `;
-                } else {
-                    content.innerHTML = `<img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" style="border-radius: var(--modal-inner-r);" />`;
-                }
+            if (item.isVideo) {
+                content.innerHTML = `<video src="${item.src}" poster="${item.poster || ''}" controls autoplay loop muted playsinline class="max-h-[70dvh] w-auto max-w-full" style="border-radius: var(--modal-inner-r);"></video>`;
             } else {
-                content.innerHTML = `<div class="w-full max-w-2xl">${item.svg}</div>`;
+                const activeImg = mediaEl.querySelector('img');
+                if (activeImg && activeImg.style.display !== 'none') {
+                    const lbClass = item.lightboxClass || 'max-h-[68dvh] w-auto object-contain';
+                    if (item.whiteBg) {
+                        content.innerHTML = `
+                            <div class="cad-paper-stage w-full flex items-center justify-center p-4" style="border-radius: var(--modal-inner-r); border: 1px solid var(--border-subtle);">
+                                <img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" />
+                            </div>
+                        `;
+                    } else {
+                        content.innerHTML = `<img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" style="border-radius: var(--modal-inner-r);" />`;
+                    }
+                } else {
+                    content.innerHTML = `<div class="w-full max-w-2xl">${item.svg}</div>`;
+                }
             }
 
-            document.getElementById('lightbox').showModal();
+            const dialog = document.getElementById('lightbox');
+            dialog.onclose = () => { content.innerHTML = ''; };
+            dialog.showModal();
         }
 
         // =========================================================================
