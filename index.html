@@ -639,12 +639,9 @@
 
             <!-- Projects Preview Grid -->
             <section id="projects" class="pt-10 pb-16 sm:pt-12 sm:pb-20" style="border-bottom: 1px solid var(--border-default);">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Selected Projects</h2>
-                        <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
-                    </div>
-                    <span class="pill-teal tabular-nums self-start sm:self-auto px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">03 CASE STUDIES</span>
+                <div class="mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Projects</h2>
+                    <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
@@ -686,7 +683,7 @@
                                     Supersonic Combustion Chamber &amp; Bell Nozzle
                                 </h3>
                                 <p class="text-sm font-normal leading-relaxed mb-5" style="color: var(--ink-secondary);">
-                                    Sized a 2&nbsp;kN convergent-divergent combustion chamber and Rao parabolic bell nozzle in <span translate="no">MATLAB</span>, modelled the 3D contour in <span translate="no">SolidWorks</span>, and validated Mach&nbsp;2.74 supersonic flow in <span translate="no">Ansys&nbsp;Fluent</span>.
+                                    Sized a 2&nbsp;kN combustion chamber and bell nozzle in <span translate="no">MATLAB</span>, built the 3D contour in <span translate="no">SolidWorks</span>, and checked the flow in <span translate="no">Ansys&nbsp;Fluent</span>.
                                 </p>
                             </div>
 
@@ -1059,33 +1056,33 @@
                         label: 'What',
                         icon: 'target',
                         color: 'var(--primary-text)',
-                        text: 'Designed, analytically sized, and numerically verified a 2,000\u00A0N (2\u00A0kN) convergent-divergent combustion chamber and Rao parabolic bell nozzle engineered for choked sonic flow at the throat and optimal supersonic expansion to ambient pressure.'
+                        text: 'Designed and simulated a 2\u00A0kN converging-diverging combustion chamber and Rao bell nozzle to choke the flow at Mach\u00A01 at the throat and expand it to supersonic exit velocity.'
                     },
                     {
-                        label: 'Analytical Sizing',
+                        label: 'Sizing',
                         icon: 'cpu',
                         color: 'var(--primary-text)',
-                        text: 'Authored a 1D isentropic gas dynamics and Rao bell contour script in MATLAB (γ\u00A0=\u00A01.22, contraction ratio CR\u00A0=\u00A04.0) to size throat area (4.54\u00A0×\u00A010⁻⁴\u00A0m², Rt\u00A0=\u00A012.0\u00A0mm), exit area (2.11\u00A0×\u00A010⁻³\u00A0m², Re\u00A0=\u00A025.9\u00A0mm), bell length (41.55\u00A0mm), specific impulse (265.7\u00A0s), mass flow rate (0.7675\u00A0kg/s), and exit Mach number (2.767), exporting the contour directly as an XYZ curve for SolidWorks.'
+                        text: 'Wrote a MATLAB script using 1D isentropic equations (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to calculate the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the coordinates to SolidWorks.'
                     },
                     {
-                        label: 'CAD & CFD Setup',
+                        label: 'CAD & CFD',
                         icon: 'layers',
                         color: 'var(--tertiary-text)',
-                        text: 'Imported the MATLAB-generated Rao parabolic bell coordinates into SolidWorks to revolve the 3D chamber and nozzle geometry (STEP), then ran 3D steady compressible flow CFD in Ansys Fluent to verify sonic choking, shock-free supersonic acceleration, and mass conservation.'
+                        text: 'Imported the coordinate curve into SolidWorks to revolve the 3D nozzle geometry and ran a steady compressible flow simulation in Ansys Fluent to compare against the hand calculations.'
                     },
                     {
-                        label: 'Verification',
+                        label: 'Results',
                         icon: 'check-circle-2',
                         color: 'var(--secondary-text)',
-                        text: 'Ansys Fluent 3D CFD converged with tight mass conservation (net flux imbalance −1.13\u00A0×\u00A010⁻⁶\u00A0kg/s), achieving 0.7638\u00A0kg/s mass flow (0.48% deviation from 1D theory) and an area-weighted outlet Mach number of 2.735 (1.15% deviation from 2.767), with smooth pathline acceleration from Mach\u00A00.04 in the chamber to peak local Mach\u00A03.05 at the exit.'
+                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off the MATLAB calculation, with a net imbalance of −1.13\u00A0×\u00A010⁻⁶\u00A0kg/s) and an average exit Mach number of 2.74 (1.15% off the 2.77 estimate), reaching a peak local Mach of 3.05.'
                     }
                 ],
                 gallery: [
                     {
                         id: 'fig-nozzle-pathlines',
                         tag: 'FIG 1.1',
-                        title: 'Ansys Fluent — Mach Number Pathlines',
-                        subtitle: '3D compressible flow pathlines colored by Mach number, accelerating smoothly from subsonic Mach 0.04 in the chamber through the choked throat to peak Mach 3.05.',
+                        title: 'Mach Number Pathlines',
+                        subtitle: 'Flow pathlines in Ansys Fluent accelerating from Mach 0.04 in the chamber through the throat up to Mach 3.05 at the exit.',
                         src: './assets/nozzle-mach-pathlines.png',
                         w: 1644, h: 844,
                         whiteBg: false,
@@ -1096,8 +1093,8 @@
                     {
                         id: 'fig-nozzle-video',
                         tag: 'FIG 1.2',
-                        title: 'Animated Supersonic Flow Path',
-                        subtitle: 'Looping Ansys Fluent pathline animation visualizing compressible acceleration through the converging chamber, choked throat, and diverging Rao bell.',
+                        title: 'Animated Flow Path',
+                        subtitle: 'Looping Ansys Fluent pathline animation showing the flow accelerating through the throat and expanding down the bell.',
                         src: './assets/nozzle-flow-animation.mp4',
                         poster: './assets/nozzle-mach-pathlines.png',
                         isVideo: true,
@@ -1108,8 +1105,8 @@
                     {
                         id: 'fig-nozzle-cad-chamber',
                         tag: 'FIG 1.3',
-                        title: 'SolidWorks 3D CAD — Chamber Inlet',
-                        subtitle: 'Revolved 3D combustion chamber and converging throat generated directly from the MATLAB Rao bell XYZ curve (contraction ratio CR = 4.0).',
+                        title: 'SolidWorks CAD — Chamber Inlet',
+                        subtitle: 'Revolved 3D chamber and converging section built from the MATLAB Rao bell coordinates (CR = 4.0).',
                         src: './assets/nozzle-cad-chamber.png',
                         w: 1183, h: 901,
                         whiteBg: true,
@@ -1118,8 +1115,8 @@
                     {
                         id: 'fig-nozzle-cad-exit',
                         tag: 'FIG 1.4',
-                        title: 'SolidWorks 3D CAD — Rao Bell Exit',
-                        subtitle: 'Diverging Rao parabolic bell profile (L = 41.55 mm, Re = 25.94 mm) contoured to minimize divergence losses relative to a conical nozzle.',
+                        title: 'SolidWorks CAD — Bell Exit',
+                        subtitle: 'Diverging Rao bell exit (41.55 mm length, 25.94 mm exit radius).',
                         src: './assets/nozzle-cad-exit.png',
                         w: 1345, h: 922,
                         whiteBg: true,
@@ -1128,8 +1125,8 @@
                     {
                         id: 'fig-nozzle-matlab',
                         tag: 'FIG 1.5',
-                        title: 'MATLAB 1D Gas Dynamics & Rao Script',
-                        subtitle: 'Rocket_Nozzle.m solving 1D isentropic relations (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.767, ṁ = 0.7675 kg/s) and exporting rao_bell_sw.txt.',
+                        title: 'MATLAB Sizing Script',
+                        subtitle: 'Rocket_Nozzle.m script calculating the 1D isentropic sizing (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.77) and exporting rao_bell_sw.txt.',
                         src: './assets/nozzle-matlab-sizing.png',
                         w: 2176, h: 1381,
                         whiteBg: false,
@@ -1140,8 +1137,8 @@
                     {
                         id: 'fig-nozzle-flux',
                         tag: 'FIG 1.6',
-                        title: 'Ansys Fluent — Mass Flow Verification',
-                        subtitle: 'Flux report confirming 0.7638 kg/s mass flow (0.48% vs. MATLAB 0.7675 kg/s) with net inlet-to-outlet imbalance of −1.13 × 10⁻⁶ kg/s.',
+                        title: 'Fluent Mass Flow Report',
+                        subtitle: 'Inlet and outlet mass flow rate of 0.7638 kg/s (0.48% from MATLAB) with a −1.13 × 10⁻⁶ kg/s net imbalance.',
                         src: './assets/nozzle-cfd-flux-report.png',
                         w: 1098, h: 742,
                         whiteBg: false,
@@ -1152,8 +1149,8 @@
                     {
                         id: 'fig-nozzle-mach-avg',
                         tag: 'FIG 1.7',
-                        title: 'Ansys Fluent — Outlet Mach Integral',
-                        subtitle: 'Area-weighted average Mach number at the nozzle exit of 2.735 (1.15% deviation from analytical 1D prediction of 2.767).',
+                        title: 'Fluent Outlet Mach Report',
+                        subtitle: 'Area-weighted average outlet Mach number of 2.74 (1.15% from the 2.77 analytical value).',
                         src: './assets/nozzle-cfd-mach-integral.png',
                         w: 1081, h: 706,
                         whiteBg: false,
