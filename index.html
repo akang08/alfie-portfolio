@@ -1,1766 +1,1082 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#090C12" id="meta-theme-color">
-    <title>Alfie Kang — Engineering Design Portfolio</title>
-    <meta name="description" content="Alfie Kang’s portfolio of mechanical design, precision machining, CFD, and UW Rocketry projects at the University of Waterloo.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Alfie Kang — Engineering Design Portfolio">
-    <meta property="og:title" content="Alfie Kang — Engineering Design Portfolio">
-    <meta property="og:description" content="Alfie Kang’s portfolio of mechanical design, precision machining, CFD, and UW Rocketry projects at the University of Waterloo.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfie Kang's Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Alfie Kang — University of Waterloo Mathematics & Waterloo Rocketry Propulsion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #222222;
+      --body: #3d3d3d;
+      --muted: #666666;
+      --navy: #283b5a;
+      --navy-hover: #1d2c44;
+      --stone: #e4e4df;
+      --border: #e6e6e2;
+      --surface: #f7f7f5;
+      --font: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-    <!-- Preconnect to external asset/CDN origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono (display=swap) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img, video { display: block; max-width: 100%; }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    /* ========== HEADER / 3-ZONE NAV ========== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 32px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .site-header.overlay-dark {
+      background: transparent;
+      color: #ffffff;
+    }
+    .site-header.overlay-dark.scrolled {
+      background: rgba(22, 31, 46, 0.9);
+      backdrop-filter: blur(8px);
+    }
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14.5px;
+      font-weight: 400;
+    }
+    .nav-link {
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .nav-link:hover { opacity: 0.7; }
+    .nav-link.active { border-bottom-color: currentColor; }
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    .nav-brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-align: center;
+      white-space: nowrap;
+    }
 
-    <style>
-        /* =====================================================================
-           1. DARK AEROSPACE TELEMETRY PALETTE IN OKLCH + LIGHT MODE FALLBACK
-           ===================================================================== */
-        :root {
-            color-scheme: light;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.88;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .icon-link:hover { opacity: 1; transform: translateY(-1px); }
 
-            /* Light mode (Optional toggle): Blueprint Paper canvas + crisp elevated sheets */
-            --surface-0: oklch(0.983 0.008 278.6);
-            --surface-1: oklch(0.998 0.002 278.6);
-            --surface-2: oklch(0.954 0.014 270.0);
-            --surface-3: oklch(0.924 0.020 266.0);
-            --surface-paper: #ffffff;
-            --surface-photo: oklch(0.940 0.014 268.0);
-            --surface-glass: oklch(0.983 0.008 278.6 / 0.88);
+    /* ========== DIAGONAL-PILL ("LEAF") BUTTON ========== */
+    .btn-leaf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: 14px 0 14px 0;
+      padding: 9px 26px;
+      min-width: 156px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-leaf:hover {
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+    .btn-leaf.hero-btn {
+      width: 196px;
+      padding: 8px 20px;
+    }
 
-            /* Typography: Midnight Slate hierarchy */
-            --ink-primary: oklch(0.223 0.045 253.8);
-            --ink-secondary: oklch(0.405 0.030 255.0);
-            --ink-muted: oklch(0.515 0.024 256.0);
-            --ink-on-accent: oklch(0.988 0.005 278.6);
+    /* ========== VIEWS ========== */
+    .view { display: none; }
+    .view.active { display: block; }
 
-            /* Alpha borders */
-            --border-subtle: oklch(0.223 0.045 253.8 / 0.08);
-            --border-default: oklch(0.223 0.045 253.8 / 0.14);
-            --border-strong: oklch(0.223 0.045 253.8 / 0.25);
+    /* ========== HOME HERO ========== */
+    .home-hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 96px 48px 56px;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      gap: 44px;
+      align-items: center;
+      min-height: 700px;
+    }
 
-            /* Core Accent Roles in OKLCH */
-            --primary: oklch(0.450 0.205 262.7);
-            --primary-2: oklch(0.530 0.180 245.0);
-            --primary-text: oklch(0.420 0.198 262.7);
-            --primary-soft: oklch(0.450 0.205 262.7 / 0.09);
-            --primary-border: oklch(0.450 0.205 262.7 / 0.28);
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1.03;
+      border-radius: 40px;
+      overflow: hidden;
+      background: #1a1f29;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-            --secondary-text: oklch(0.472 0.082 186.9);
-            --secondary-soft: oklch(0.472 0.082 186.9 / 0.10);
-            --secondary-border: oklch(0.472 0.082 186.9 / 0.28);
+    .hero-copy-wrap {
+      position: relative;
+      padding: 40px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-            --tertiary-text: oklch(0.500 0.140 52.0);
-            --tertiary-soft: oklch(0.500 0.140 52.0 / 0.10);
-            --tertiary-border: oklch(0.500 0.140 52.0 / 0.30);
+    /* Subtle monochrome CAD wireframe line art around hero copy */
+    .wireframe-art {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.14;
+      color: var(--ink);
+    }
+    .wf-top-right { top: -18px; right: -8px; width: 140px; }
+    .wf-bottom-left { bottom: -10px; left: -12px; width: 130px; }
+    .wf-bottom-right { bottom: -16px; right: 0; width: 135px; }
 
-            --rose-text: oklch(0.480 0.165 18.0);
+    .hero-headline {
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 540px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-bio {
+      font-size: 15.5px;
+      color: var(--body);
+      max-width: 470px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-cta-note {
+      font-size: 15px;
+      color: var(--body);
+      max-width: 440px;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      z-index: 1;
+    }
 
-            --card-shadow: 0 1px 2px oklch(0.223 0.045 253.8 / 0.05), 0 8px 24px oklch(0.223 0.045 253.8 / 0.05);
-            --card-shadow-hover: 0 12px 32px oklch(0.402 0.198 262.7 / 0.11);
-            --surface-top-sheen: inset 0 1px 0 rgb(255 255 255 / 0.85);
+    /* ========== HOMEPAGE HORIZONTAL PROJECT CAROUSEL ========== */
+    .carousel-section {
+      position: relative;
+      padding: 20px 0 72px;
+      width: 100%;
+    }
+    .carousel-track {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 0 36px;
+    }
 
-            --grid-line: oklch(0.402 0.198 262.7 / 0.048);
+    .carousel-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .carousel-card-media {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #141922;
+      border-radius: 0;
+    }
+    .carousel-card-media.light-stage {
+      background: #f3f3f0;
+    }
+    .carousel-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .carousel-card:hover .carousel-card-media img {
+      transform: scale(1.03);
+    }
+    .carousel-card-title {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 16px 0 18px;
+      line-height: 1.2;
+    }
+    .carousel-card-action {
+      display: flex;
+      justify-content: center;
+    }
 
-            /* Crisp aerospace geometry radii */
-            --card-r: 14px;
-            --card-pad: 8px;
-            --card-inner-r: max(calc(var(--card-r) - var(--card-pad)), calc(var(--card-r) / 2));
+    .carousel-arrow {
+      position: absolute;
+      top: 135px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(40, 59, 90, 0.75);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background 0.2s ease;
+    }
+    .carousel-arrow:hover { background: rgba(40, 59, 90, 0.95); }
+    .carousel-arrow.left { left: 16px; }
+    .carousel-arrow.right { right: 16px; }
 
-            --skill-r: 14px;
-            --skill-pad: 8px;
-            --skill-inner-r: max(calc(var(--skill-r) - var(--skill-pad)), calc(var(--skill-r) / 2));
+    /* ========== PROJECTS COLLAGE PAGE (/projects) ========== */
+    .projects-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 104px 36px 96px;
+    }
+    .page-title-center {
+      text-align: center;
+      font-size: clamp(36px, 4.5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 64px;
+    }
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px 48px;
+      align-items: start;
+    }
+    .collage-item {
+      position: relative;
+      cursor: pointer;
+    }
+    .collage-item.offset-down {
+      margin-top: 72px;
+    }
+    .collage-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #141922;
+    }
+    .collage-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .collage-item:hover .collage-img-wrap img {
+      transform: scale(1.03);
+    }
+    .collage-label {
+      position: relative;
+      margin-top: -42px;
+      margin-left: 24px;
+      max-width: 78%;
+      background: var(--stone);
+      padding: 20px 24px;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+    .collage-item:hover .collage-label {
+      transform: translateY(-4px);
+    }
+    .collage-label h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .collage-label p {
+      font-size: 13px;
+      color: var(--body);
+    }
 
-            --modal-r: 18px;
-            --modal-pad: 12px;
-            --modal-inner-r: max(calc(var(--modal-r) - var(--modal-pad)), calc(var(--modal-r) / 2));
+    /* ========== PROJECT DETAIL PAGE ========== */
+    .detail-hero {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      overflow: hidden;
+      background: #121720;
+      display: flex;
+      align-items: flex-end;
+    }
+    .detail-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.52);
+    }
+    .detail-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16,22,34,0.55) 0%, rgba(16,22,34,0.22) 45%, rgba(16,22,34,0.78) 100%);
+    }
+    .detail-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 36px 56px;
+      color: #ffffff;
+    }
+    .detail-hero-inner h1 {
+      font-size: clamp(36px, 4.6vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .detail-hero-spec {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.01em;
+    }
 
-            --thumb-r: 10px;
-            --thumb-pad: 5px;
-            --thumb-inner-r: max(calc(var(--thumb-r) - var(--thumb-pad)), calc(var(--thumb-r) / 2));
-        }
+    .detail-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 36px 96px;
+    }
 
-        .dark {
-            color-scheme: dark;
+    /* 3-Column Engineering Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+    .pillar-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #f3f3f0;
+      cursor: zoom-in;
+    }
+    .pillar-img img, .pillar-img video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pillar-img.contain img { object-fit: contain; padding: 12px; background: #ffffff; border: 1px solid var(--border); }
+    .pillar-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 16px 0 10px;
+    }
+    .pillar-text {
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.65;
+    }
 
-            /* Dark Aerospace Telemetry: Obsidian Carbon elevation ladder */
-            --surface-0: #090C12;                     /* Deep obsidian canvas */
-            --surface-1: #0F141E;                     /* Razor-bordered telemetry cards */
-            --surface-2: #161D2B;                     /* Chips, hover surfaces, trays */
-            --surface-3: #1E2738;                     /* Active hover & pills */
-            --surface-paper: #f8fafc;                 /* Clean light CAD stage for drawings */
-            --surface-photo: #0B0F17;                 /* Recessed dark media frame */
-            --surface-glass: rgb(9 12 18 / 0.86);
+    /* Clean Spec Strip + Technical Tables (for Nozzle) */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+    }
+    .spec-box-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .spec-box-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-            /* High-contrast crisp aerospace typography */
-            --ink-primary: #F3F6FC;
-            --ink-secondary: #9AA7BE;
-            --ink-muted: #6E7E98;
-            --ink-on-accent: #F8FAFF;
+    .analysis-block {
+      margin-bottom: 56px;
+    }
+    .section-h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    table.eng-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    table.eng-table thead tr {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    table.eng-table th {
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    table.eng-table td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--ink);
+    }
+    table.eng-table td.num, table.eng-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+    table.eng-table td.note { color: var(--body); }
 
-            /* Razor-thin hairline borders */
-            --border-subtle: rgb(255 255 255 / 0.06);
-            --border-default: rgb(255 255 255 / 0.10);
-            --border-strong: rgb(255 255 255 / 0.20);
+    .paired-figs {
+      display: grid;
+      gap: 20px;
+    }
+    .paired-figs.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .paired-figs.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .fig-card {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+    .fig-card-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #141922;
+    }
+    .fig-card-media.light { background: #ffffff; }
+    .fig-card-media img, .fig-card-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fig-card-media.light img { object-fit: contain; padding: 10px; }
+    .fig-card-cap {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .fig-card-cap strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .fig-card-cap span { font-size: 12.5px; color: var(--muted); }
 
-            /* Aerospace Cobalt, Signal Cyan-Teal & Telemetry Amber */
-            --primary: #2E6BFF;
-            --primary-2: #4D8BFF;
-            --primary-text: #5E97FF;
-            --primary-soft: rgb(46 107 255 / 0.16);
-            --primary-border: rgb(94 151 255 / 0.38);
+    /* Edge-to-Edge Horizontal Photo Strip (Davis Ryan signature) */
+    .edge-strip-wrap {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-bottom: 64px;
+      overflow: hidden;
+    }
+    .edge-strip {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .edge-strip::-webkit-scrollbar { display: none; }
+    .edge-strip img {
+      height: 300px;
+      width: auto;
+      object-fit: cover;
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
 
-            --secondary-text: #2DD4BF;
-            --secondary-soft: rgb(45 212 191 / 0.13);
-            --secondary-border: rgb(45 212 191 / 0.34);
+    .narrative-block {
+      max-width: 900px;
+      margin-top: 24px;
+    }
+    .narrative-block h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .narrative-block p, .narrative-block li {
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.7;
+    }
+    .narrative-block ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-            --tertiary-text: #F59E0B;
-            --tertiary-soft: rgb(245 158 11 / 0.13);
-            --tertiary-border: rgb(245 158 11 / 0.36);
+    /* ========== RESUME VIEW ========== */
+    .resume-page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 104px 36px 96px;
+    }
+    .resume-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .resume-section {
+      margin-bottom: 32px;
+    }
+    .resume-section h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .resume-item-title {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .resume-item-date { font-weight: 400; color: var(--muted); font-size: 14px; }
+    .resume-list { padding-left: 18px; color: var(--body); font-size: 14.5px; }
+    .resume-list li { margin-bottom: 6px; }
 
-            --rose-text: #FB7185;
+    /* ========== LIGHTBOX ========== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 16, 24, 0.9);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box {
+      max-width: 1000px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-box img, .lightbox-box video {
+      max-height: 80vh;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .lightbox-caption { color: #ffffff; font-size: 14px; text-align: center; opacity: 0.9; }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 26px;
+      color: #ffffff;
+      font-size: 32px;
+      line-height: 1;
+    }
 
-            --card-shadow: 0 1px 0 rgb(255 255 255 / 0.04);
-            --card-shadow-hover: 0 0 0 1px rgb(94 151 255 / 0.35), 0 16px 40px rgb(0 0 0 / 0.45);
-            --surface-top-sheen: inset 0 1px 0 rgb(255 255 255 / 0.07);
-
-            --grid-line: rgb(148 163 184 / 0.055);
-        }
-
-        /* =====================================================================
-           2. CANVAS, TOUCH, TYPOGRAPHY & SAFE-AREA DEFAULTS
-           ===================================================================== */
-        html {
-            scroll-padding-top: 5.5rem;
-            -webkit-tap-highlight-color: oklch(0.402 0.198 262.7 / 0.14);
-        }
-
-        @media (pointer: fine) {
-            html {
-                overscroll-behavior: none;
-            }
-        }
-
-        body {
-            background-color: var(--surface-0);
-            color: var(--ink-primary);
-            overflow-x: clip;
-            background-image:
-                radial-gradient(58% 42% at 14% 0% in oklch, oklch(0.402 0.198 262.7 / 0.07), transparent 70%),
-                radial-gradient(45% 35% at 88% 8% in oklch, oklch(0.472 0.082 186.9 / 0.055), transparent 68%),
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
-        }
-        .dark body {
-            background-image:
-                radial-gradient(60% 38% at 18% 0%, rgb(46 107 255 / 0.14), transparent 70%),
-                radial-gradient(42% 32% at 86% 6%, rgb(245 158 11 / 0.06), transparent 68%),
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        }
-
-        button, a {
-            touch-action: manipulation;
-        }
-
-        h1, h2, h3 {
-            text-wrap: balance;
-        }
-
-        p {
-            text-wrap: pretty;
-        }
-
-        section[id] {
-            scroll-margin-top: 5.5rem;
-        }
-
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
-        }
-
-        ::selection {
-            background: oklch(0.402 0.198 262.7 / 0.18);
-            color: var(--primary-text);
-        }
-
-        /* Skip to main content link (accessible keyboard navigation) */
-        .skip-link {
-            position: fixed;
-            top: 0.75rem;
-            left: 0.75rem;
-            z-index: 60;
-            padding: 0.625rem 1rem;
-            border-radius: 10px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            background: var(--primary);
-            color: var(--ink-on-accent);
-            transform: translateY(-200%);
-            transition: transform 0.2s ease;
-        }
-        .skip-link:focus-visible {
-            transform: translateY(0);
-        }
-
-        .bg-header-glass {
-            background-color: var(--surface-glass);
-            border-bottom: 1px solid var(--border-default);
-        }
-
-        /* Precision Cobalt OKLCH Gradient CTA & Top Hairline */
-        .btn-primary {
-            background: linear-gradient(125deg in oklch, var(--primary), var(--primary-2));
-            color: var(--ink-on-accent);
-            border: 1px solid rgb(255 255 255 / 0.16);
-            box-shadow: 0 1px 2px oklch(0.223 0.045 253.8 / 0.16);
-            transition: filter 0.2s ease, transform 0.2s ease;
-        }
-        .btn-primary:hover {
-            filter: brightness(1.08);
-        }
-        .dark .btn-primary {
-            box-shadow: var(--surface-top-sheen);
-        }
-
-        .accent-gradient-bar {
-            background: linear-gradient(90deg in oklch, var(--primary), var(--secondary-text));
-        }
-
-        .tertiary-gradient-bar {
-            background: linear-gradient(90deg in oklch, var(--tertiary-text), var(--primary));
-        }
-
-        /* Focus ring in Precision Cobalt (:focus-visible only) */
-        :focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-
-        /* Surface elevation classes */
-        .surface-1 {
-            background-color: var(--surface-1);
-            border: 1px solid var(--border-default);
-            box-shadow: var(--surface-top-sheen), var(--card-shadow);
-        }
-
-        .surface-2 {
-            background-color: var(--surface-2);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .surface-interactive {
-            background-color: var(--surface-1);
-            border: 1px solid var(--border-default);
-            box-shadow: var(--surface-top-sheen);
-            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-        .surface-interactive:hover {
-            background-color: var(--surface-2);
-            border-color: var(--primary-border);
-        }
-
-        /* Metric / status pill in Signal Teal */
-        .pill-teal {
-            background-color: var(--secondary-soft);
-            color: var(--secondary-text);
-            border: 1px solid var(--secondary-border);
-        }
-
-        /* Featured callout pill in Warm Amber */
-        .pill-amber {
-            background-color: var(--tertiary-soft);
-            color: var(--tertiary-text);
-            border: 1px solid var(--tertiary-border);
-        }
-
-        /* Card hover elevation: light mode lifts cool shadow; dark mode lightens surface */
-        .project-card {
-            border-radius: var(--card-r);
-            background-color: var(--surface-1);
-            border: 1px solid var(--border-default);
-            box-shadow: var(--surface-top-sheen), var(--card-shadow);
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                        background-color 0.25s ease,
-                        box-shadow 0.25s ease,
-                        border-color 0.25s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-border);
-            box-shadow: var(--surface-top-sheen), var(--card-shadow-hover);
-        }
-        .dark .project-card:hover {
-            background-color: var(--surface-2);
-        }
-
-        /* Explicit toast transition (never transition: all) */
-        .toast-wrap {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-            bottom: max(1.5rem, env(safe-area-inset-bottom));
-            right: max(1.5rem, env(safe-area-inset-right));
-        }
-
-        /* =====================================================================
-           3. NESTED CONCENTRIC CORNERS & SOLID OPAQUE CAD STAGE
-           ===================================================================== */
-        .card-media-shell {
-            padding: var(--card-pad);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .card-media-inner {
-            border-radius: var(--card-inner-r);
-            border: 1px solid var(--border-subtle);
-            overflow: hidden;
-        }
-
-        /* Solid crisp matte stage for CAD models & drawings (no dots or transparency) */
-        .cad-paper-stage {
-            background-color: var(--surface-paper);
-        }
-
-        .photo-stage {
-            background-color: var(--surface-photo);
-        }
-
-        /* =====================================================================
-           4. EDGE-FADED CAROUSELS (mask: linear-gradient 15% 85%)
-           ===================================================================== */
-        .fade-carousel {
-            -webkit-mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-            mask: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .fade-carousel::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* =====================================================================
-           5. ICON SWAPS WITH BLURRED OUTGOING TRANSITION (filter: blur(4px))
-           ===================================================================== */
-        .icon-swap {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 1rem;
-            height: 1rem;
-            flex-shrink: 0;
-        }
-        .icon-swap-slot {
-            position: absolute;
-            inset: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transform-origin: center;
-            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .icon-swap-slot[data-state="out"] {
-            opacity: 0;
-            filter: blur(4px);
-            transform: scale(0.75);
-            pointer-events: none;
-        }
-        .icon-swap-slot[data-state="in"] {
-            opacity: 1;
-            filter: blur(0px);
-            transform: scale(1);
-        }
-
-        /* Theme toggle icon swap */
-        .theme-icon-moon {
-            opacity: 1;
-            filter: blur(0px);
-            transform: scale(1) rotate(0deg);
-        }
-        .theme-icon-sun {
-            opacity: 0;
-            filter: blur(4px);
-            transform: scale(0.72) rotate(-35deg);
-            pointer-events: none;
-        }
-        .dark .theme-icon-moon {
-            opacity: 0;
-            filter: blur(4px);
-            transform: scale(0.72) rotate(35deg);
-            pointer-events: none;
-        }
-        .dark .theme-icon-sun {
-            opacity: 1;
-            filter: blur(0px);
-            transform: scale(1) rotate(0deg);
-            pointer-events: auto;
-        }
-
-        /* =====================================================================
-           6. ICON STROKE WEIGHT MATCHED TO ADJACENT TEXT WEIGHT
-           ===================================================================== */
-        svg.lucide.stroke-w-regular  { stroke-width: 1.5; }
-        svg.lucide.stroke-w-medium   { stroke-width: 1.75; }
-        svg.lucide.stroke-w-semibold { stroke-width: 2.15; }
-
-        /* =====================================================================
-           7. ANIMATIONS, LIGHTBOX & REDUCED MOTION
-           ===================================================================== */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-fade-up {
-            animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        dialog#lightbox {
-            border-radius: var(--modal-r);
-            background-color: var(--surface-1);
-            color: var(--ink-primary);
-            border: 1px solid var(--border-default);
-            overscroll-behavior: contain;
-            box-shadow: var(--surface-top-sheen), 0 24px 64px oklch(0.223 0.045 253.8 / 0.25);
-        }
-        .dark dialog#lightbox {
-            background-color: var(--surface-2);
-            box-shadow: var(--surface-top-sheen);
-        }
-        dialog#lightbox::backdrop {
-            background: oklch(0.14 0.032 253.8 / 0.78);
-            backdrop-filter: blur(6px);
-        }
-        #lightbox-content {
-            overscroll-behavior: contain;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            .animate-fade-up {
-                animation: none;
-            }
-            .project-card,
-            .project-card:hover,
-            .icon-swap-slot,
-            .toast-wrap,
-            .btn-primary,
-            .surface-interactive {
-                transition: none !important;
-                transform: none !important;
-                filter: none !important;
-            }
-            img {
-                transition: none !important;
-                transform: none !important;
-            }
-        }
-    </style>
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .site-header { padding: 0 18px; }
+      .nav-brand { font-size: 15px; }
+      .nav-left { gap: 14px; font-size: 13.5px; }
+      .home-hero { grid-template-columns: 1fr; padding: 88px 24px 40px; min-height: auto; }
+      .hero-photo-wrap { margin: 0 auto; max-width: 380px; }
+      .collage-grid { grid-template-columns: 1fr; gap: 40px; }
+      .collage-item.offset-down { margin-top: 0; }
+      .pillars-grid, .spec-strip, .paired-figs.cols-2, .paired-figs.cols-3, .carousel-track { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="antialiased transition-colors duration-200 min-h-[100dvh]">
+<body>
 
-    <!-- Skip Link for Keyboard / Screen Reader Navigation -->
-    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+  <!-- 3-ZONE HEADER -->
+  <header id="site-header" class="site-header">
+    <nav class="nav-left" aria-label="Primary Navigation">
+      <button class="nav-link active" data-nav="home" onclick="showView('home')">Home</button>
+      <button class="nav-link" data-nav="resume" onclick="showView('resume')">Resume</button>
+      <button class="nav-link" data-nav="projects" onclick="showView('projects')">Projects</button>
+    </nav>
 
-    <!-- Toast Notification (aria-live polite, explicit transform/opacity transitions) -->
-    <div id="toast" aria-live="polite" aria-atomic="true" class="toast-wrap fixed z-50 translate-y-20 opacity-0 pointer-events-none">
-        <div class="p-2 pr-4 rounded-[16px] flex items-center gap-2.5 text-sm font-medium" style="background: var(--surface-1); color: var(--ink-primary); border: 1px solid var(--secondary-border); box-shadow: var(--surface-top-sheen), 0 12px 30px oklch(0.223 0.045 253.8 / 0.16);">
-            <span class="w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0" style="background: var(--secondary-soft); color: var(--secondary-text);">
-                <i data-lucide="check" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
-            </span>
-            <span id="toast-message" role="status"></span>
-        </div>
+    <button class="nav-brand" onclick="showView('home')">Alfie Kang's Portfolio</button>
+
+    <div class="nav-right">
+      <a class="icon-link" href="mailto:alfiekang21@gmail.com" title="Email Alfie" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
     </div>
+  </header>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-header-glass backdrop-blur-md">
-        <div class="h-[2px] w-full accent-gradient-bar" aria-hidden="true"></div>
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Brand / Home Link -->
-            <a href="#top" onclick="event.preventDefault(); navigateHome();" class="flex items-center gap-2.5 text-left group rounded-[8px] min-w-0">
-                <span translate="no" class="w-8 h-8 rounded-[8px] flex items-center justify-center font-mono text-xs font-semibold shrink-0 group-hover:scale-105 transition-transform" style="background: var(--primary-soft); color: var(--primary-text); border: 1px solid var(--primary-border);">
-                    AK
-                </span>
-                <div class="min-w-0">
-                    <div translate="no" class="font-display text-sm font-bold tracking-wide uppercase leading-none truncate" style="color: var(--ink-primary);">Alfie Kang</div>
-                    <div translate="no" class="text-[10px] font-mono uppercase tracking-wider mt-1 truncate" style="color: var(--ink-muted);">Propulsion &amp; Mechanical Design</div>
-                </div>
-            </a>
+  <!-- ==================== VIEW 1: HOME ==================== -->
+  <main id="view-home" class="view active">
+    <section class="home-hero">
+      <div class="hero-photo-wrap">
+        <img src="assets/regen-chamber.jpg" alt="Alfie Kang — Regeneratively cooled rocket chamber hardware" />
+      </div>
 
-            <!-- Navigation Links -->
-            <div class="flex items-center gap-2 sm:gap-5 shrink-0">
-                <nav aria-label="Primary" class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider" style="color: var(--ink-secondary);">
-                    <a href="#projects" onclick="event.preventDefault(); navigateToSection('projects');" class="transition-colors hover:text-[var(--ink-primary)] rounded-md py-1">Projects</a>
-                    <a href="#experience" onclick="event.preventDefault(); navigateToSection('experience');" class="transition-colors hover:text-[var(--ink-primary)] rounded-md py-1">Experience</a>
-                    <a href="#skills" onclick="event.preventDefault(); navigateToSection('skills');" class="transition-colors hover:text-[var(--ink-primary)] rounded-md py-1">Skills</a>
-                </nav>
+      <div class="hero-copy-wrap">
+        <!-- Subtle monochrome CAD line-art accents matching davisryan.tech -->
+        <svg class="wireframe-art wf-top-right" viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 22 L42 22 L62 36 L128 18 M12 68 L42 68 L62 54 L128 72"/>
+          <ellipse cx="12" cy="45" rx="5" ry="23"/>
+          <ellipse cx="62" cy="45" rx="4" ry="9" stroke-dasharray="3 3"/>
+          <ellipse cx="128" cy="45" rx="6" ry="27"/>
+          <line x1="4" y1="45" x2="136" y2="45" stroke-dasharray="5 4"/>
+        </svg>
 
-                <!-- Theme Toggle -->
-                <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="p-2 rounded-[8px] surface-interactive" style="color: var(--ink-secondary);" aria-label="Toggle light or dark mode" aria-pressed="true" title="Switch Theme">
-                    <span class="icon-swap" aria-hidden="true">
-                        <span class="icon-swap-slot theme-icon-moon">
-                            <i data-lucide="moon" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
-                        </span>
-                        <span class="icon-swap-slot theme-icon-sun">
-                            <i data-lucide="sun" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
-                        </span>
-                    </span>
-                </button>
+        <svg class="wireframe-art wf-bottom-left" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="18" y="16" width="84" height="48" rx="4"/>
+          <circle cx="60" cy="40" r="14"/>
+          <circle cx="30" cy="28" r="3"/><circle cx="90" cy="28" r="3"/>
+          <circle cx="30" cy="52" r="3"/><circle cx="90" cy="52" r="3"/>
+          <line x1="60" y1="10" x2="60" y2="70" stroke-dasharray="4 3"/>
+        </svg>
 
-                <!-- Resume Telemetry Button -->
-                <a href="./assets/Alfie-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Alfie Kang Resume PDF in a new tab" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] font-mono text-xs font-semibold uppercase tracking-wider transition-colors" style="background: var(--tertiary-soft); color: var(--tertiary-text); border: 1px solid var(--tertiary-border);">
-                    <span>Resume</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 stroke-w-semibold" aria-hidden="true"></i>
-                </a>
+        <svg class="wireframe-art wf-bottom-right" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M60 8 L72 32 L72 68 L84 82 L72 78 L60 84 L48 78 L36 82 L48 68 L48 32 Z"/>
+          <circle cx="60" cy="40" r="5"/>
+          <line x1="48" y1="56" x2="72" y2="56"/>
+        </svg>
 
-                <!-- Primary CTA -->
-                <button id="btn-header-email" type="button" onclick="copyEmail(this)" aria-label="Copy email address alfiekang21@gmail.com" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] text-xs font-semibold">
-                    <span class="icon-swap w-3.5 h-3.5" aria-hidden="true">
-                        <span class="icon-swap-slot" data-icon-default data-state="in">
-                            <i data-lucide="mail" class="w-3.5 h-3.5 stroke-w-semibold" aria-hidden="true"></i>
-                        </span>
-                        <span class="icon-swap-slot" data-icon-success data-state="out">
-                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-w-semibold" aria-hidden="true"></i>
-                        </span>
-                    </span>
-                    <span translate="no" class="hidden lg:inline font-mono">alfiekang21@gmail.com</span>
-                    <span class="lg:hidden">Email</span>
-                </button>
-            </div>
+        <h1 class="hero-headline">I'm Alfie Kang, an<br/>Aspiring Aerospace<br/>Engineer.</h1>
+        <p class="hero-bio">
+          I'm a first-year Honours Mathematics student at the University of Waterloo and a propulsion member on <strong>Waterloo Rocketry</strong>. I love turning physics and math into real hardware—designing, simulating, and machining parts that push me closer to building rockets.
+        </p>
+        <p class="hero-cta-note">
+          Scroll below to see what I've been designing and building!
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn-leaf hero-btn" onclick="showView('projects')">PROJECTS</button>
+          <button class="btn-leaf hero-btn" onclick="showView('resume')">RESUME</button>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- ===================================================================== -->
-    <!-- MAIN LANDMARK WRAPPING BOTH VIEWS                                     -->
-    <!-- ===================================================================== -->
-    <main id="main-content">
-
-        <!-- VIEW 1: MAIN PORTFOLIO LANDING PAGE -->
-        <div id="home-view" class="max-w-6xl mx-auto px-5 sm:px-8 animate-fade-up">
-
-            <!-- Compact Aerospace Telemetry Hero -->
-            <section class="pt-7 pb-7 sm:pt-9 sm:pb-8" style="border-bottom: 1px solid var(--border-default);">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <div class="max-w-3xl">
-                        <div class="inline-flex items-center gap-2.5 mb-3">
-                            <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--tertiary-text);" aria-hidden="true"></span>
-                            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em]" style="color: var(--ink-muted);">
-                                University of Waterloo — Honours Mathematics &bull; <span translate="no" style="color: var(--tertiary-text);">UW Rocketry Propulsion</span>
-                            </p>
-                        </div>
-                        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] mb-3" style="color: var(--ink-primary);">
-                            <span translate="no">Alfie Kang</span>’s <span style="color: var(--primary-text);">Design Portfolio</span>
-                        </h1>
-                        <p class="text-sm sm:text-base font-normal leading-relaxed max-w-2xl" style="color: var(--ink-secondary);">
-                            Mechanical design, <span translate="no">SolidWorks</span> CAD &amp; <span translate="no">GD&amp;T</span>, <span translate="no">Ansys&nbsp;Fluent</span> CFD, fluid sealing systems, and hands-on precision machining.
-                        </p>
-                    </div>
-
-                    <!-- Compact Action Cluster -->
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button type="button" onclick="copyPhone(this)" aria-label="Copy phone number 647-613-2089" class="surface-interactive inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] font-mono tabular-nums text-xs font-medium" style="color: var(--ink-primary);">
-                            <span class="icon-swap" style="color: var(--primary-text);" aria-hidden="true">
-                                <span class="icon-swap-slot" data-icon-default data-state="in">
-                                    <i data-lucide="phone" class="w-3.5 h-3.5 stroke-w-regular" aria-hidden="true"></i>
-                                </span>
-                                <span class="icon-swap-slot" data-icon-success data-state="out">
-                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
-                                </span>
-                            </span>
-                            <span translate="no">647-613-2089</span>
-                        </button>
-                        <button type="button" onclick="copyEmail(this)" aria-label="Copy email address alfiekang21@gmail.com" class="surface-interactive inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] font-mono text-xs font-medium" style="color: var(--ink-primary);">
-                            <span class="icon-swap" style="color: var(--primary-text);" aria-hidden="true">
-                                <span class="icon-swap-slot" data-icon-default data-state="in">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5 stroke-w-regular" aria-hidden="true"></i>
-                                </span>
-                                <span class="icon-swap-slot" data-icon-success data-state="out">
-                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-w-medium" style="color: var(--secondary-text);" aria-hidden="true"></i>
-                                </span>
-                            </span>
-                            <span translate="no">alfiekang21@gmail.com</span>
-                        </button>
-                        <a href="./assets/Alfie-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Alfie Kang Resume PDF in a new tab" class="sm:hidden surface-interactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] font-mono text-xs font-medium" style="color: var(--tertiary-text); border-color: var(--tertiary-border);">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
-                            <span>Resume</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Projects 3-Column Aerospace Grid -->
-            <section id="projects" class="pt-8 pb-16 sm:pt-10 sm:pb-20" style="border-bottom: 1px solid var(--border-default);">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-                    <div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);">Projects</h2>
-                        <p class="text-sm font-normal mt-1" style="color: var(--ink-secondary);">Select any project to open the full engineering breakdown, CAD details, and photos.</p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                    <!-- PREVIEW CARD 01: Supersonic Combustion Chamber & Bell Nozzle -->
-                    <a href="#project/nozzle" onclick="event.preventDefault(); navigateToProject('nozzle');" class="project-card group overflow-hidden flex flex-col">
-                        <div class="px-4 py-2.5 flex items-center justify-between font-mono text-[11px]" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="uppercase tracking-wider font-medium" style="color: var(--primary-text);">Propulsion &bull; CFD &amp; FEA</span>
-                            <span class="tabular-nums" style="color: var(--ink-muted);">01</span>
-                        </div>
-                        <div id="thumb-nozzle" class="card-media-shell">
-                            <div class="card-media-inner photo-stage relative h-48 w-full flex items-center justify-center">
-                                <img
-                                    src="./assets/nozzle-mach-pathlines.png"
-                                    alt="Ansys Fluent 3D compressible CFD Mach number pathlines through supersonic rocket nozzle"
-                                    width="1644"
-                                    height="844"
-                                    fetchpriority="high"
-                                    decoding="async"
-                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                >
-                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px] p-5" fill="none">
-                                    <text x="16" y="188" fill="#9AA7BE" font-family="JetBrains Mono, monospace" font-size="9">ANSYS FLUENT CFD • MACH 2.74 • 2 KN</text>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Preview Copy -->
-                        <div class="p-5 flex flex-col flex-1 justify-between min-w-0">
-                            <div>
-                                <div class="font-mono tabular-nums text-[11px] uppercase tracking-wider mb-1.5" style="color: var(--ink-muted);">DEC 2026</div>
-                                <h3 class="font-display text-lg font-bold tracking-tight leading-snug transition-colors mb-2 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
-                                    Supersonic Combustion Chamber &amp; Bell Nozzle
-                                </h3>
-                                <p class="text-sm font-normal leading-relaxed mb-4" style="color: var(--ink-secondary);">
-                                    Sized a 2&nbsp;kN combustion chamber and bell nozzle in <span translate="no">MATLAB</span>, built the 3D contour in <span translate="no">SolidWorks</span>, and validated flow and wall stress in <span translate="no">Ansys&nbsp;Fluent</span> &amp; <span translate="no">Mechanical</span>.
-                                </p>
-                            </div>
-
-                            <div>
-                                <!-- Metric & Tech Tags -->
-                                <div class="flex flex-wrap gap-1.5 mb-4">
-                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">Mach 2.74</span>
-                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">0.48% CFD Error</span>
-                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">1.70 FoS</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">Ansys Fluent</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">Ansys Mechanical</span>
-                                </div>
-
-                                <!-- View CTA -->
-                                <div class="pt-3.5 flex items-center justify-between font-mono text-xs font-semibold uppercase tracking-wider transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
-                                    <span>View Project</span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- PREVIEW CARD 02: UW Rocketry Chemical Circulation System -->
-                    <a href="#project/manifold" onclick="event.preventDefault(); navigateToProject('manifold');" class="project-card group overflow-hidden flex flex-col">
-                        <div class="px-4 py-2.5 flex items-center justify-between font-mono text-[11px]" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="uppercase tracking-wider font-medium" style="color: var(--tertiary-text);">UW Rocketry &bull; Fluid Systems</span>
-                            <span class="tabular-nums" style="color: var(--ink-muted);">02</span>
-                        </div>
-                        <div id="thumb-manifold" class="card-media-shell">
-                            <div class="card-media-inner cad-paper-stage relative h-48 w-full flex items-center justify-center p-3">
-                                <img
-                                    src="./assets/manifold-assembly.png"
-                                    alt="Bolted Fluid Manifold SolidWorks Sectioned Assembly"
-                                    width="1016"
-                                    height="634"
-                                    fetchpriority="high"
-                                    decoding="async"
-                                    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                >
-                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px]" fill="none">
-                                    <text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">SOLIDWORKS CAD • DFM • GD&amp;T</text>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Preview Copy -->
-                        <div class="p-5 flex flex-col flex-1 justify-between min-w-0">
-                            <div>
-                                <div class="font-mono tabular-nums text-[11px] uppercase tracking-wider mb-1.5" style="color: var(--ink-muted);">2026</div>
-                                <h3 class="font-display text-lg font-bold tracking-tight leading-snug transition-colors mb-2 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
-                                    Chemical Circulation System &amp; Bolted Fluid Manifolds
-                                </h3>
-                                <p class="text-sm font-normal leading-relaxed mb-4" style="color: var(--ink-secondary);">
-                                    Closed-loop chemical circulation system and DFM-optimized bolted manifolds to smooth internal cooling channels of a 3D-printed combustion chamber.
-                                </p>
-                            </div>
-
-                            <div>
-                                <!-- Metric & Tech Tags -->
-                                <div class="flex flex-wrap gap-1.5 mb-4">
-                                    <span class="pill-amber tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">~75% Less Stock</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">SolidWorks</span>
-                                    <span class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">O-Ring Seals</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">GD&amp;T</span>
-                                </div>
-
-                                <!-- View CTA -->
-                                <div class="pt-3.5 flex items-center justify-between font-mono text-xs font-semibold uppercase tracking-wider transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
-                                    <span>View Project</span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- PREVIEW CARD 03: Model Rocket Design Challenge -->
-                    <a href="#project/rocket" onclick="event.preventDefault(); navigateToProject('rocket');" class="project-card group overflow-hidden flex flex-col">
-                        <div class="px-4 py-2.5 flex items-center justify-between font-mono text-[11px]" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="uppercase tracking-wider font-medium" style="color: var(--secondary-text);">Aerospace &bull; Flight Testing</span>
-                            <span class="tabular-nums" style="color: var(--ink-muted);">03</span>
-                        </div>
-                        <div id="thumb-rocket" class="card-media-shell">
-                            <div class="card-media-inner photo-stage relative h-48 w-full flex items-center justify-center">
-                                <img
-                                    src="./assets/rocket-main.jpg"
-                                    alt="Completed 28 cm, 29.5 g lightweight model rocket held horizontally"
-                                    width="1600"
-                                    height="1100"
-                                    fetchpriority="high"
-                                    decoding="async"
-                                    class="w-full h-full object-cover object-[55%_center] transition-transform duration-500 group-hover:scale-105"
-                                    onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='./assets/completed-rocket.jpg';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}"
-                                >
-                                <svg viewBox="0 0 360 200" aria-hidden="true" class="hidden w-full h-full max-w-[320px] p-5" fill="none">
-                                    <text x="16" y="188" fill="#9AA7BE" font-family="JetBrains Mono, monospace" font-size="9">OPENROCKET • 28 CM • 29.5 G • 1.4 CAL</text>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Preview Copy -->
-                        <div class="p-5 flex flex-col flex-1 justify-between min-w-0">
-                            <div>
-                                <div class="font-mono tabular-nums text-[11px] uppercase tracking-wider mb-1.5" style="color: var(--ink-muted);">SEP 2026 &bull; 4-PERSON TEAM</div>
-                                <h3 class="font-display text-lg font-bold tracking-tight leading-snug transition-colors mb-2 group-hover:text-[var(--primary-text)]" style="color: var(--ink-primary);">
-                                    Model Rocket Design Challenge
-                                </h3>
-                                <p class="text-sm font-normal leading-relaxed mb-4" style="color: var(--ink-secondary);">
-                                    Designed, simulated, and flight-tested a 28&nbsp;cm, 29.5&nbsp;g lightweight model rocket with an integrated parachute recovery system under strict time constraints.
-                                </p>
-                            </div>
-
-                            <div>
-                                <!-- Metric & Tech Tags -->
-                                <div class="flex flex-wrap gap-1.5 mb-4">
-                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">149&nbsp;m Apogee</span>
-                                    <span class="pill-teal tabular-nums px-2 py-0.5 rounded-[6px] font-mono text-[11px] font-medium">1.4&nbsp;cal Stability</span>
-                                    <span translate="no" class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">OpenRocket</span>
-                                    <span class="surface-2 px-2 py-0.5 rounded-[6px] font-mono text-[11px]" style="color: var(--ink-primary);">Prototyping</span>
-                                </div>
-
-                                <!-- View CTA -->
-                                <div class="pt-3.5 flex items-center justify-between font-mono text-xs font-semibold uppercase tracking-wider transition-colors group-hover:text-[var(--primary-text)]" style="border-top: 1px solid var(--border-subtle); color: var(--primary-text);">
-                                    <span>View Project</span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-
-                </div>
-            </section>
-
-            <!-- Experience & Education Section -->
-            <section id="experience" class="py-16 sm:py-20" style="border-bottom: 1px solid var(--border-default);">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-10" style="color: var(--ink-primary);">Experience &amp; Education</h2>
-
-                <div class="space-y-6">
-                    <!-- Item 1 (Active role highlighted in Signal Teal) -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                        <div class="font-mono tabular-nums text-xs font-semibold pt-1" style="color: var(--secondary-text);">SEP 2026 – PRESENT</div>
-                        <div class="md:col-span-3 min-w-0">
-                            <h3 class="font-semibold" style="color: var(--ink-primary);">Propulsion Member — University of Waterloo Rocketry</h3>
-                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                                Fluid systems design, custom bolted fluid manifold modelling in <span translate="no">SolidWorks</span>, <span translate="no">GD&amp;T</span> manufacturing drawings, and manual lathe machining of fluid adapters and sealing glands.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item 2 -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">SEP 2026 – JUN 2031</div>
-                        <div class="md:col-span-3 min-w-0">
-                            <h3 class="font-semibold" style="color: var(--ink-primary);">University of Waterloo — Bachelor of Honours Mathematics</h3>
-                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                                Coursework includes Calculus 1 for Honours Mathematics and Algebra for Honours Mathematics.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item 3 -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 pb-6" style="border-bottom: 1px solid var(--border-subtle);">
-                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">2024 – 2026</div>
-                        <div class="md:col-span-3 min-w-0">
-                            <h3 class="font-semibold" style="color: var(--ink-primary);">Volleyball Camp Coach — Toronto Thunderbolts Volleyball Club</h3>
-                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                                Coached 50+ youth athletes per summer across 3 consecutive seasons, organizing technical drills and adapting instruction for varying skill levels.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item 4 -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6">
-                        <div class="font-mono tabular-nums text-xs pt-1" style="color: var(--ink-muted);">SEP 2025 – JUN 2026</div>
-                        <div class="md:col-span-3 min-w-0">
-                            <h3 class="font-semibold" style="color: var(--ink-primary);">Drop-In Program Monitor — Rouge Woods Community Center</h3>
-                            <p class="text-sm font-normal mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">
-                                Supervised recreational drop-in sessions of 20+ participants, enforcing facility safety protocols and managing fair game rotation.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Skills Section -->
-            <section id="skills" class="py-16 sm:py-20">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8" style="color: var(--ink-primary);">Technical Skills</h2>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
-                        <div class="px-2 pt-1.5 flex items-center gap-2">
-                            <i data-lucide="cpu" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--primary-text);" aria-hidden="true"></i>
-                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary-text);">Software &amp; CAD</h3>
-                        </div>
-                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">SolidWorks Simulation</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Ansys Fluent</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Ansys Mechanical</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">MATLAB</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">OpenRocket</span>
-                        </div>
-                    </div>
-
-                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
-                        <div class="px-2 pt-1.5 flex items-center gap-2">
-                            <i data-lucide="wrench" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--tertiary-text);" aria-hidden="true"></i>
-                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--tertiary-text);">Manufacturing</h3>
-                        </div>
-                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Lathe</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Manual Mill</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Band Saw</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Hand Tools</span>
-                        </div>
-                    </div>
-
-                    <div class="surface-1 flex flex-col gap-3" style="padding: var(--skill-pad); border-radius: var(--skill-r);">
-                        <div class="px-2 pt-1.5 flex items-center gap-2">
-                            <i data-lucide="sliders" class="w-3.5 h-3.5 stroke-w-semibold" style="color: var(--secondary-text);" aria-hidden="true"></i>
-                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--secondary-text);">Engineering</h3>
-                        </div>
-                        <div class="surface-2 p-3 flex flex-wrap gap-2 flex-1 content-start" style="border-radius: var(--skill-inner-r);">
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">DFMA</span>
-                            <span translate="no" class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">GD&amp;T</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Compressible CFD</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Tolerance Analysis</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Seal Design</span>
-                            <span class="px-2.5 py-1 rounded-[6px] text-xs font-medium" style="background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--ink-primary);">Rapid Prototyping</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- VIEW 2: DEDICATED PROJECT DETAIL PAGE (OPENED WHEN CLICKING A CARD) -->
-        <article id="project-view" class="hidden max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14 min-h-[calc(100dvh-4.25rem)] animate-fade-up">
-            <!-- Back Navigation (Semantic <a> link) -->
-            <div class="flex items-center justify-between gap-4 mb-8">
-                <a href="#projects" onclick="event.preventDefault(); navigateHome();" class="inline-flex items-center gap-2 text-sm font-medium transition-colors group hover:text-[var(--primary-text)] rounded-md py-1" style="color: var(--ink-secondary);">
-                    <i data-lucide="arrow-left" class="w-4 h-4 stroke-w-medium transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
-                    <span>Back to Projects</span>
-                </a>
-                <span id="detail-org-badge" class="pill-amber px-2.5 py-1 rounded-[7px] font-mono text-xs font-medium">
-                    UW&nbsp;Rocketry
-                </span>
-            </div>
-
-            <!-- Project Header -->
-            <header class="pb-8 mb-10" style="border-bottom: 1px solid var(--border-default);">
-                <div id="detail-meta" class="font-mono tabular-nums text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--tertiary-text);">
-                    PROPULSION • SEP 2026 – PRESENT
-                </div>
-                <h1 id="detail-title" tabindex="-1" class="text-3xl sm:text-4xl font-bold tracking-tight mb-4" style="color: var(--ink-primary);">
-                    Project Title
-                </h1>
-                <div id="detail-tags" class="flex flex-wrap gap-2">
-                    <!-- Populated by JS -->
-                </div>
-            </header>
-
-            <!-- Engineering Breakdown -->
-            <section id="detail-sections" aria-label="Engineering Breakdown" class="space-y-8 mb-14">
-                <!-- Populated by JS -->
-            </section>
-
-            <!-- Structured Specs, Validation Tables & Assumptions -->
-            <section id="detail-summary" aria-label="Sizing, Validation & FEA Summary" class="hidden space-y-6 mb-14">
-                <!-- Populated by JS -->
-            </section>
-
-            <!-- Project Media & Figures Gallery -->
-            <section class="pt-10" style="border-top: 1px solid var(--border-default);">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-                    <div>
-                        <h2 id="detail-gallery-heading" class="text-xl font-bold tracking-tight" style="color: var(--ink-primary);">CAD, Drawings &amp; Photos</h2>
-                        <p class="text-xs font-normal mt-1" style="color: var(--ink-muted);">Select any figure below or in the quick-strip to enlarge it.</p>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="scrollCarousel('detail-carousel', -260)" aria-label="Scroll figure strip left" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
-                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
-                        </button>
-                        <button type="button" onclick="scrollCarousel('detail-carousel', 260)" aria-label="Scroll figure strip right" class="surface-interactive p-1.5 rounded-[8px]" style="color: var(--ink-secondary);">
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-w-medium" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Edge-Faded Quick Figure Carousel -->
-                <div id="detail-carousel" tabindex="0" role="region" aria-label="Quick figure jump strip" class="fade-carousel overflow-x-auto flex items-center gap-3 pb-4 mb-6 px-[12%] rounded-[12px]">
-                    <!-- Populated by JS -->
-                </div>
-
-                <div id="detail-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <!-- Populated by JS -->
-                </div>
-            </section>
-
-            <!-- Bottom Project Switcher -->
-            <div class="mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border-default);">
-                <a href="#projects" onclick="event.preventDefault(); navigateHome();" class="surface-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-medium" style="color: var(--ink-primary);">
-                    <i data-lucide="layout-grid" class="w-4 h-4 stroke-w-medium" aria-hidden="true"></i>
-                    <span>All Projects</span>
-                </a>
-                <a id="next-project-btn" href="#project/rocket" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] text-sm font-semibold">
-                    <span id="next-project-label">Next Project</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-w-semibold" aria-hidden="true"></i>
-                </a>
-            </div>
+    <!-- Featured Projects Showcase (3 Distinct Projects) -->
+    <section class="carousel-section" aria-label="Featured Projects">
+      <div id="home-carousel" class="carousel-track">
+        <article class="carousel-card">
+          <div class="carousel-card-media">
+            <img src="assets/nozzle-mach-pathlines.png" alt="Supersonic Rao Bell Nozzle CFD" />
+          </div>
+          <h2 class="carousel-card-title">Rao Bell Nozzle</h2>
+          <div class="carousel-card-action">
+            <button class="btn-leaf" onclick="openProject('nozzle')">LEARN MORE</button>
+          </div>
         </article>
-    </main>
 
-    <!-- Footer -->
-    <footer class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-top: 1px solid var(--border-default); color: var(--ink-muted); padding-bottom: max(2.5rem, env(safe-area-inset-bottom));">
-        <div class="tabular-nums">© 2026 <span translate="no">Alfie Kang</span> • University of Waterloo</div>
-        <div class="flex items-center gap-4 font-mono tabular-nums">
-            <button type="button" translate="no" onclick="copyEmail()" class="hover:text-[var(--primary-text)] transition-colors rounded-sm">alfiekang21@gmail.com</button>
-            <span aria-hidden="true">•</span>
-            <button type="button" translate="no" onclick="copyPhone()" class="hover:text-[var(--primary-text)] transition-colors rounded-sm">647-613-2089</button>
-            <span aria-hidden="true">•</span>
-            <a href="./assets/Alfie-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[var(--primary-text)] transition-colors rounded-sm">
-                <span>Resume</span>
-                <i data-lucide="arrow-up-right" class="w-3 h-3 stroke-w-regular" aria-hidden="true"></i>
-            </a>
+        <article class="carousel-card">
+          <div class="carousel-card-media light-stage">
+            <img src="assets/manifold-assembly.png" alt="UW Rocketry Chemical Circulation System" />
+          </div>
+          <h2 class="carousel-card-title">Chemical Circulation System</h2>
+          <div class="carousel-card-action">
+            <button class="btn-leaf" onclick="openProject('manifold')">LEARN MORE</button>
+          </div>
+        </article>
+
+        <article class="carousel-card">
+          <div class="carousel-card-media">
+            <img src="assets/rocket-main.jpg" alt="Model Rocket Design Challenge" />
+          </div>
+          <h2 class="carousel-card-title">Model Rocket Challenge</h2>
+          <div class="carousel-card-action">
+            <button class="btn-leaf" onclick="openProject('rocket')">LEARN MORE</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: PROJECTS COLLAGE ==================== -->
+  <section id="view-projects" class="view">
+    <div class="projects-page">
+      <h1 class="page-title-center">Projects</h1>
+      <div class="collage-grid">
+        <div class="collage-item" onclick="openProject('nozzle')">
+          <div class="collage-img-wrap">
+            <img src="assets/nozzle-mach-pathlines.png" alt="Rao Bell Nozzle" />
+          </div>
+          <div class="collage-label">
+            <h3>Rao Bell Nozzle</h3>
+            <p>2.0 kN Methalox | MATLAB, SolidWorks, Ansys Fluent &amp; Mechanical</p>
+          </div>
         </div>
-    </footer>
 
-    <!-- Fullscreen Image Lightbox Modal (Concentric radius: outer 24px, pad 16px -> inner 8px; 75dvh max; overscroll-behavior: contain) -->
-    <dialog id="lightbox" aria-labelledby="lightbox-caption" class="fixed inset-0 m-auto w-11/12 max-w-4xl p-0 overflow-hidden" onclick="if (event.target === this) this.close()">
+        <div class="collage-item offset-down" onclick="openProject('manifold')">
+          <div class="collage-img-wrap" style="background:#f3f3f0;">
+            <img src="assets/manifold-assembly.png" alt="Chemical Circulation System" />
+          </div>
+          <div class="collage-label">
+            <h3>Chemical Circulation System</h3>
+            <p>UW Rocketry Propulsion | DFMA, GD&amp;T Drawings, O-Ring Sealing</p>
+          </div>
+        </div>
+
+        <div class="collage-item" onclick="openProject('rocket')">
+          <div class="collage-img-wrap">
+            <img src="assets/rocket-main.jpg" alt="Model Rocket Design Challenge" />
+          </div>
+          <div class="collage-label">
+            <h3>Model Rocket Challenge</h3>
+            <p>OpenRocket, Rapid Prototyping &amp; Flight Testing | 149 m Apogee</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: PROJECT DETAIL ==================== -->
+  <section id="view-detail" class="view">
+    <div class="detail-hero">
+      <img id="detail-hero-img" class="detail-hero-bg" src="" alt="" />
+      <div class="detail-hero-scrim"></div>
+      <div class="detail-hero-inner">
+        <h1 id="detail-hero-title"></h1>
+        <p id="detail-hero-spec" class="detail-hero-spec"></p>
+      </div>
+    </div>
+    <div id="detail-body" class="detail-body"></div>
+  </section>
+
+  <!-- ==================== VIEW 4: RESUME ==================== -->
+  <section id="view-resume" class="view">
+    <div class="resume-page">
+      <div class="resume-header-row">
         <div>
-            <div class="px-5 py-3.5 flex items-center justify-between gap-4" style="border-bottom: 1px solid var(--border-subtle);">
-                <span id="lightbox-caption" class="text-sm font-semibold truncate" style="color: var(--ink-primary);">Figure Preview</span>
-                <button type="button" onclick="this.closest('dialog').close()" aria-label="Close figure preview" class="p-1.5 rounded-[8px] shrink-0 transition-colors hover:bg-[var(--surface-3)]" style="color: var(--ink-secondary);">
-                    <i data-lucide="x" class="w-5 h-5 stroke-w-medium" aria-hidden="true"></i>
-                </button>
-            </div>
-            <div id="lightbox-content" class="flex items-center justify-center max-h-[75dvh] overflow-auto" style="padding: var(--modal-pad);">
-                <!-- Populated dynamically -->
-            </div>
+          <h1 style="font-size:38px; font-weight:700; letter-spacing:-0.02em;">Resume.</h1>
+          <p style="color:var(--muted); font-size:14.5px;">Alfie Kang &bull; University of Waterloo &bull; Honours Mathematics &amp; UW Rocketry</p>
         </div>
-    </dialog>
+        <a class="btn-leaf" href="assets/Alfie-Kang-Resume.pdf" target="_blank" rel="noopener">DOWNLOAD PDF</a>
+      </div>
 
-    <script>
-        // =========================================================================
-        // PROJECT DATA STORE (Synced with Alfie Kang Portfolio & Resume)
-        // =========================================================================
-        const projectsData = {
-            nozzle: {
-                id: 'nozzle',
-                org: 'Personal Propulsion Project',
-                meta: 'PROPULSION • CFD, FEA & GAS DYNAMICS • DEC 2026',
-                title: 'Supersonic Combustion Chamber & Bell Nozzle',
-                galleryHeading: 'SolidWorks CAD Gallery',
-                tags: [
-                    { label: '2\u00A0kN Thrust', highlight: true },
-                    { label: 'Mach 2.74 Exit', highlight: true },
-                    { label: '0.764\u00A0kg/s Flow', highlight: true },
-                    { label: '0.48% CFD Error', highlight: true },
-                    { label: '1.70 Min FoS', highlight: true },
-                    { label: 'Ansys Fluent', noTranslate: true },
-                    { label: 'Ansys Mechanical', noTranslate: true },
-                    { label: 'MATLAB', noTranslate: true },
-                    { label: 'SolidWorks', noTranslate: true }
-                ],
-                nextId: 'manifold',
-                nextLabel: 'Next: Chemical Circulation System & Manifolds',
-                sections: [
-                    {
-                        label: 'What',
-                        icon: 'target',
-                        color: 'var(--primary-text)',
-                        text: 'Designed and simulated a 2\u00A0kN converging-diverging combustion chamber and Rao bell nozzle to choke the flow at Mach\u00A01 at the throat and expand it to supersonic exit velocity.'
-                    },
-                    {
-                        label: 'Sizing',
-                        icon: 'cpu',
-                        color: 'var(--primary-text)',
-                        text: 'Used 1D isentropic flow formulas in MATLAB (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to solve for the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the contour curve to SolidWorks.'
-                    },
-                    {
-                        label: 'CAD, CFD & FEA',
-                        icon: 'layers',
-                        color: 'var(--tertiary-text)',
-                        text: 'Imported the coordinate curve into SolidWorks to revolve both the fluid domain and solid nozzle wall, ran compressible flow CFD in Ansys Fluent, and performed Static Structural FEA in Ansys Mechanical under a conservative 3.0\u00A0MPa uniform internal pressure (Structural Steel baseline, fixed chamber inlet).'
-                    },
-                    {
-                        label: 'Results',
-                        icon: 'check-circle-2',
-                        color: 'var(--secondary-text)',
-                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off MATLAB) and an average exit Mach of 2.74 (1.15% off 2.77), reaching Mach 3.05 locally. Static Structural FEA showed 146.9\u00A0MPa peak von Mises stress at the sharp inner 45\u00B0 converging corner (1.70 min FoS vs. 250\u00A0MPa yield) and 0.074\u00A0mm max deformation at the unsupported exit lip.'
-                    }
-                ],
-                summary: {
-                    specs: [
-                        { label: 'Chamber Pressure', value: '3.0 MPa' },
-                        { label: 'Throat Diameter', value: '24.04 mm' },
-                        { label: 'Exit Diameter', value: '51.87 mm' }
-                    ],
-                    tables: [
-                        {
-                            title: '1D Isentropic vs. 3D CFD Validation (Ansys Fluent)',
-                            headers: [
-                                { text: 'Parameter', align: 'left' },
-                                { text: '1D MATLAB', align: 'right' },
-                                { text: 'Fluent 3D', align: 'right' },
-                                { text: '% Diff', align: 'right' }
-                            ],
-                            rows: [
-                                [
-                                    { text: 'Mass Flow Rate (ṁ)', bold: true },
-                                    { text: '0.7675 kg/s', mono: true, align: 'right' },
-                                    { text: '0.7638 kg/s', mono: true, align: 'right' },
-                                    { text: '0.48%', mono: true, bold: true, align: 'right' }
-                                ],
-                                [
-                                    { text: 'Exit Mach Number (Me)', bold: true },
-                                    { text: '2.77', mono: true, align: 'right' },
-                                    { text: '2.74', mono: true, align: 'right' },
-                                    { text: '1.15%', mono: true, bold: true, align: 'right' }
-                                ]
-                            ],
-                            figureIds: ['fig-nozzle-pathlines', 'fig-nozzle-video'],
-                            figureCols: 'grid-cols-1 sm:grid-cols-2'
-                        },
-                        {
-                            title: 'Static Structural FEA (3.0 MPa Uniform Internal Pressure, Structural Steel)',
-                            headers: [
-                                { text: 'Metric', align: 'left' },
-                                { text: 'FEA Result', align: 'right' },
-                                { text: 'Location & Engineering Note', align: 'left' }
-                            ],
-                            rows: [
-                                [
-                                    { text: 'Max von Mises Stress', bold: true },
-                                    { text: '146.9 MPa', mono: true, align: 'right' },
-                                    { text: 'Inner 45° converging corner (stress concentration + clamp bending)', muted: true }
-                                ],
-                                [
-                                    { text: 'Min Factor of Safety', bold: true },
-                                    { text: '1.70', mono: true, bold: true, align: 'right' },
-                                    { text: 'vs. 250 MPa yield strength (Structural Steel baseline)', muted: true }
-                                ],
-                                [
-                                    { text: 'Max Total Deformation', bold: true },
-                                    { text: '0.074 mm', mono: true, align: 'right' },
-                                    { text: 'Unsupported exit lip (conservative 3.0 MPa uniform load)', muted: true }
-                                ]
-                            ],
-                            figureIds: ['fig-nozzle-fea-stress', 'fig-nozzle-fea-fos', 'fig-nozzle-fea-deformation'],
-                            figureCols: 'grid-cols-1 sm:grid-cols-3'
-                        }
-                    ],
-                    assumptions: [
-                        '<strong>No Active Cooling:</strong> Adiabatic wall CFD and pressure-only FEA; real 3,350 K hot-fire hardware requires regenerative cooling or refractory/ablative liners.',
-                        '<strong>Constant-γ Ideal Gas:</strong> Exhaust modeled with constant γ = 1.22, whereas real combustion gas properties shift slightly as temperature drops down the bell.',
-                        '<strong>Internal Domain Only:</strong> Fluid domain ends at the exit plane (101.3 kPa), so external atmospheric shock diamonds are not captured.'
-                    ]
-                },
-                gallery: [
-                    {
-                        id: 'fig-nozzle-pathlines',
-                        tag: 'FIG 1.1',
-                        title: 'Mach Number Pathlines',
-                        subtitle: 'Flow pathlines in Ansys Fluent accelerating from Mach 0.04 in the chamber through the throat up to Mach 3.05 at the exit.',
-                        src: './assets/nozzle-mach-pathlines.png',
-                        w: 1644, h: 844,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-center',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS FLUENT // MACH 0.04 TO 3.05</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-video',
-                        tag: 'FIG 1.2',
-                        title: 'Animated Flow Path',
-                        subtitle: 'Looping Ansys Fluent pathline animation showing the flow accelerating through the throat and expanding down the bell.',
-                        src: './assets/nozzle-flow-animation.mp4',
-                        poster: './assets/nozzle-mach-pathlines.png',
-                        isVideo: true,
-                        w: 1644, h: 844,
-                        whiteBg: false,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">FLOW ANIMATION</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-fea-stress',
-                        tag: 'FIG 1.3',
-                        title: 'Static Structural FEA — Equivalent Stress',
-                        subtitle: 'Ansys Mechanical von Mises stress under 3.0 MPa internal pressure (146.9 MPa peak at the sharp inner 45° converging corner due to stress concentration and clamp bending).',
-                        src: './assets/nozzle-fea-stress.png',
-                        w: 1414, h: 1006,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-center',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 146.9 MPA MAX</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-fea-fos',
-                        tag: 'FIG 1.4',
-                        title: 'Static Structural FEA — Safety Factor',
-                        subtitle: 'Minimum Safety Factor of 1.70 against 250 MPa yield strength (Structural Steel baseline) under conservative 3.0 MPa uniform pressure.',
-                        src: './assets/nozzle-fea-fos.png',
-                        w: 1377, h: 994,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-center',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 1.70 MIN FOS</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-fea-deformation',
-                        tag: 'FIG 1.5',
-                        title: 'Static Structural FEA — Total Deformation',
-                        subtitle: 'Max total deformation of 0.074 mm at the unsupported exit lip (largest diameter farthest from the fixed chamber inlet).',
-                        src: './assets/nozzle-fea-deformation.png',
-                        w: 1312, h: 1066,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-center',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">ANSYS MECHANICAL // 0.074 MM MAX</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-cad-chamber',
-                        tag: 'FIG 1.6',
-                        title: 'SolidWorks CAD — Chamber Inlet',
-                        subtitle: 'Revolved 3D chamber and converging section built from the MATLAB Rao bell coordinates (CR = 4.0).',
-                        src: './assets/nozzle-cad-chamber.png',
-                        w: 1183, h: 901,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // CHAMBER INLET</text></svg>`
-                    },
-                    {
-                        id: 'fig-nozzle-cad-exit',
-                        tag: 'FIG 1.7',
-                        title: 'SolidWorks CAD — Bell Exit',
-                        subtitle: 'Diverging Rao bell exit (41.55 mm length, 25.94 mm exit radius).',
-                        src: './assets/nozzle-cad-exit.png',
-                        w: 1345, h: 922,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // RAO BELL EXIT</text></svg>`
-                    }
-                ]
-            },
+      <div class="resume-section">
+        <h3>Engineering Experience</h3>
+        <div class="resume-item-title">
+          <span>University of Waterloo Rocketry — Propulsion Member</span>
+          <span class="resume-item-date">Sept. 2026 – Present</span>
+        </div>
+        <ul class="resume-list">
+          <li>Designed a chemical circulation system for a 3D-printed regeneratively cooled combustion chamber to reduce internal cooling-channel surface roughness and improve fuel flow.</li>
+          <li>Optimized two bolted fluid manifold attachments in SolidWorks using DFMA principles, cutting raw material usage by 80% while maintaining sealing integrity.</li>
+          <li>Produced GD&amp;T manufacturing drawings in SolidWorks and sized O-ring glands for 27% static face and 16% radial compression under pumping pressure.</li>
+          <li>Machined a female NPT adapter on a manual lathe directly from GD&amp;T engineering drawings.</li>
+        </ul>
+      </div>
 
-            manifold: {
-                id: 'manifold',
-                org: 'UW Rocketry',
-                meta: 'UW ROCKETRY • PROPULSION • SEP 2026 – PRESENT',
-                title: 'Chemical Circulation System & Bolted Fluid Manifolds',
-                galleryHeading: 'SolidWorks Models, Assembly & GD&T Drawings',
-                tags: [
-                    { label: 'DFMA (~75% Stock Saved)', highlight: true },
-                    { label: 'SolidWorks', noTranslate: true },
-                    { label: 'GD&T Drawings', noTranslate: true },
-                    { label: 'O-Ring Seal Design' },
-                    { label: 'Waterjet' },
-                    { label: 'Manual Lathe' }
-                ],
-                nextId: 'rocket',
-                nextLabel: 'Next: Model Rocket Design Challenge',
-                sections: [
-                    {
-                        label: 'Problem',
-                        icon: 'alert-triangle',
-                        color: 'var(--rose-text)',
-                        text: 'Because the regeneratively cooled combustion chamber is 3D-printed, its internal cooling channels retain rough surface finishes that increase wall friction, causing pressure drop and restricting propellant flow.'
-                    },
-                    {
-                        label: 'What',
-                        icon: 'target',
-                        color: 'var(--primary-text)',
-                        text: 'Designed a closed-loop chemical circulation system to reduce internal surface roughness inside the cooling channels of a 3D-printed regeneratively cooled combustion chamber, improving propellant flow efficiency.'
-                    },
-                    {
-                        label: 'How',
-                        icon: 'cpu',
-                        color: 'var(--primary-text)',
-                        text: 'Modelled both bolted attachments in SolidWorks around the chamber port geometry, applying DFM principles to reduce raw material usage by roughly 75% while keeping full structural support for the bolts and leak-tight sealing faces. Sized custom O-ring glands for 27% static face seal compression and 16% radial seal compression to prevent leaks under pumping pressure, and produced detailed manufacturing drawings with GD&T callouts.'
-                    },
-                    {
-                        label: 'Manufacturing',
-                        icon: 'wrench',
-                        color: 'var(--tertiary-text)',
-                        text: 'Planned waterjet cutting for bolt-hole precision, followed by manual lathe turning and O-ring grooving; assembly pending recent changes in project requirements.'
-                    },
-                    {
-                        label: 'Status',
-                        icon: 'check-circle-2',
-                        color: 'var(--secondary-text)',
-                        text: 'CAD and GD&T drawings finalized; currently sourcing cost-effective, chemically resistant stock prior to machining and assembly.'
-                    }
-                ],
-                gallery: [
-                    {
-                        id: 'fig-regen-chamber',
-                        tag: 'FIG 1.1',
-                        title: '3D-Printed Regen Combustion Chamber',
-                        subtitle: 'Internal regenerative cooling channels exhibiting as-printed surface roughness targeted by chemical smoothing.',
-                        src: './assets/regen-chamber.jpg',
-                        w: 1350, h: 1800,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-contain',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">3D-PRINTED REGEN CHAMBER</text></svg>`
-                    },
-                    {
-                        id: 'fig-sw-lid',
-                        tag: 'FIG 1.2',
-                        title: 'SolidWorks Model — Bolted Lid',
-                        subtitle: 'Bolted manifold lid featuring 12-bolt waterjet pattern, center port, and static face O-ring groove.',
-                        src: './assets/manifold-lid.png',
-                        w: 1244, h: 736,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">LID_MANIFOLD.SLDPRT // 27% FACE SEAL</text></svg>`
-                    },
-                    {
-                        id: 'fig-sw-piston',
-                        tag: 'FIG 1.3',
-                        title: 'SolidWorks Model — Piston',
-                        subtitle: 'DFM-optimized piston modelled around chamber port geometry with a 16% radial O-ring gland.',
-                        src: './assets/manifold-piston.png',
-                        w: 1158, h: 250,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">PISTON_SEAL.SLDPRT // 16% RADIAL COMPRESSION</text></svg>`
-                    },
-                    {
-                        id: 'fig-sw-assembly',
-                        tag: 'FIG 1.4',
-                        title: 'SolidWorks Sectioned Assembly',
-                        subtitle: 'Section view showing the bolted lid, piston, fasteners, and compressed O-rings mated to the 3D-printed chamber.',
-                        src: './assets/manifold-assembly.png',
-                        w: 1016, h: 634,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="16" y="188" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9">MANIFOLD_SECTION.SLDASM // ~75% LESS STOCK</text></svg>`
-                    },
-                    {
-                        id: 'fig-sw-drawing-lid',
-                        tag: 'FIG 1.5',
-                        title: 'SolidWorks Drawing — Lid',
-                        subtitle: 'Shop drawing with ASME Y14.5 GD&T callouts, section view, O-ring face groove, and waterjet bolt hole notes.',
-                        src: './assets/manifold-lid-drawing.png',
-                        w: 1592, h: 1226,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">SECTION A-A // WATERJET BOLT PATTERN</text></svg>`
-                    },
-                    {
-                        id: 'fig-sw-drawing-piston',
-                        tag: 'FIG 1.6',
-                        title: 'SolidWorks Drawing — Piston',
-                        subtitle: 'Manufacturing drawing detailing radial O-ring gland dimensions, datums, and manual lathe tolerances.',
-                        src: './assets/manifold-piston-drawing.png',
-                        w: 1592, h: 1020,
-                        whiteBg: true,
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="20" y="26" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">DETAIL B // LATHE GROOVING &amp; FACING</text></svg>`
-                    }
-                ]
-            },
+      <div class="resume-section">
+        <h3>Projects</h3>
+        <div class="resume-item-title">
+          <span>Rao Bell Nozzle — SolidWorks &amp; CFD/FEA</span>
+          <span class="resume-item-date">Dec. 2026</span>
+        </div>
+        <ul class="resume-list">
+          <li>Sized an 80% Rao parabolic bell nozzle in MATLAB from 1D isentropic thrust equations and exported curve coordinates for SolidWorks modeling.</li>
+          <li>Modeled internal fluid domain and solid nozzle wall in SolidWorks and ran 3D CFD in Ansys Fluent (Ideal Gas), validating mass flow (0.764 kg/s, 0.48% error) and exit Mach (2.74 vs. 2.77, 1.15% error).</li>
+          <li>Performed Static Structural FEA in Ansys Mechanical under 3.0 MPa internal pressure (146.9 MPa peak von Mises stress at inner converging corner, 1.70 min FoS, 0.074 mm max exit deformation).</li>
+        </ul>
+      </div>
 
-            rocket: {
-                id: 'rocket',
-                org: '4-Person Design Team',
-                meta: 'AEROSPACE DESIGN CHALLENGE • SEP 2026',
-                title: 'Model Rocket Design Challenge',
-                galleryHeading: 'Simulation, Build & Launch Gallery',
-                tags: [
-                    { label: '149\u00A0m Apogee', highlight: true },
-                    { label: '1.4\u00A0cal Stability', highlight: true },
-                    { label: '69.1\u00A0m/s Peak Vel', highlight: true },
-                    { label: 'OpenRocket', noTranslate: true },
-                    { label: '28\u00A0cm / 29.5\u00A0g' },
-                    { label: 'Parachute Recovery' }
-                ],
-                nextId: 'nozzle',
-                nextLabel: 'Next: Supersonic Combustion Chamber & Bell Nozzle',
-                sections: [
-                    {
-                        label: 'What',
-                        icon: 'target',
-                        color: 'var(--primary-text)',
-                        text: 'Designed, simulated, and flight-tested a 28\u00A0cm, 29.5\u00A0g lightweight model rocket with an integrated parachute recovery system under strict time constraints.'
-                    },
-                    {
-                        label: 'How',
-                        icon: 'cpu',
-                        color: 'var(--primary-text)',
-                        text: 'Modelled the airframe and fin geometry in OpenRocket to optimize mass distribution, achieving a simulated stability margin of 1.4\u00A0calibers, a predicted apogee of 149\u00A0m, and a maximum velocity of 69.1\u00A0m/s.'
-                    },
-                    {
-                        label: 'Manufacturing',
-                        icon: 'wrench',
-                        color: 'var(--tertiary-text)',
-                        text: 'Fabricated lightweight airframe components and assembled the internal parachute recovery system; performed an emergency pre-launch field repair using tape to secure damaged fin geometry and adjust balance prior to ignition.'
-                    },
-                    {
-                        label: 'Result',
-                        icon: 'activity',
-                        color: 'var(--secondary-text)',
-                        text: 'Achieved a stable initial boost off the launch rail before experiencing severe aerodynamic wobble and pitching over, caused by the shifted centre of gravity and broken fin from the pre-launch damage.'
-                    }
-                ],
-                gallery: [
-                    {
-                        id: 'fig-openrocket',
-                        tag: 'FIG 2.1',
-                        title: 'OpenRocket Simulation',
-                        subtitle: 'Hopes and Dreams II (A8-3 motor) — 1.4\u00A0cal stability, 149\u00A0m apogee, 69.1\u00A0m/s max velocity, and 332\u00A0m/s² max acceleration.',
-                        src: './assets/openrocket-simulation.png',
-                        w: 2930, h: 1826,
-                        whiteBg: true,
-                        imgClass: 'w-full h-full object-contain',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="18" y="166" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">APOGEE: 149m | MAX VEL: 69.1m/s | 1.4 CAL</text></svg>`
-                    },
-                    {
-                        id: 'fig-rocket-assembly',
-                        tag: 'FIG 2.2',
-                        title: 'Rocket Assembly',
-                        subtitle: 'Lightweight airframe components, balsa fins, and nose cone assembled prior to painting (cropped to focus on airframe).',
-                        src: './assets/rocket-assembly.jpg',
-                        w: 1012, h: 1800,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-[50%_52%] scale-[1.06]',
-                        lightboxClass: 'w-full aspect-[16/9] max-h-[70dvh] object-cover object-[50%_52%]',
-                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="108" y="120" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8">AIRFRAME</text></svg>`
-                    },
-                    {
-                        id: 'fig-completed-rocket',
-                        tag: 'FIG 2.3',
-                        title: 'Completed 28\u00A0cm, 29.5\u00A0g Rocket',
-                        subtitle: 'Final painted 28\u00A0cm, 29.5\u00A0g flight vehicle weighed and balanced prior to launch.',
-                        src: './assets/completed-rocket.jpg',
-                        fallbackSrc: './assets/rocket-main.jpg',
-                        w: 1350, h: 1800,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-contain',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="122" y="152" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="9.5">DRY MASS: 29.5 g</text></svg>`
-                    },
-                    {
-                        id: 'fig-launch-rail',
-                        tag: 'FIG 2.4',
-                        title: 'Rocket on Launch Rail',
-                        subtitle: 'Pre-ignition setup on the launch rail with igniter leads connected after field fin repair.',
-                        src: './assets/launch-rail.jpg',
-                        w: 1350, h: 1800,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-contain',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 340 180" aria-hidden="true" class="w-full h-full" fill="none"><text x="175" y="55" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="8.5">1. STABLE RAIL BOOST</text></svg>`
-                    }
-                ]
-            }
-        };
+      <div class="resume-section">
+        <h3>Technical Skills</h3>
+        <p style="font-size:14.5px; color:var(--body);">
+          <strong>Software &amp; CAD:</strong> SolidWorks, SolidWorks Simulation, Ansys Fluent, Ansys Mechanical, MATLAB, OpenRocket<br/>
+          <strong>Manufacturing:</strong> Manual Lathe, Manual Mill, Band Saw, FDM 3D Printing, Hand Tools<br/>
+          <strong>Engineering:</strong> DFMA, Rapid Prototyping, Tolerance Analysis, GD&amp;T, Engineering Drawings, Seal Design
+        </p>
+      </div>
+    </div>
+  </section>
 
-        // =========================================================================
-        // NAVIGATION & VIEW ROUTING
-        // =========================================================================
-        function navigateToProject(projectId) {
-            if (!Object.prototype.hasOwnProperty.call(projectsData, projectId)) return;
-            openProject(projectId);
-            try {
-                if (window.location.hash !== `#project/${projectId}`) {
-                    history.pushState({ projectId }, '', `#project/${projectId}`);
-                }
-            } catch {
-                // Ignore history restrictions in sandboxed preview iframes
-            }
-        }
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">&times;</button>
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
 
-        function openProject(projectId) {
-            const project = projectsData[projectId];
-            if (!project) return;
+  <script>
+    const header = document.getElementById('site-header');
 
-            document.getElementById('detail-org-badge').textContent = project.org;
-            document.getElementById('detail-meta').textContent = project.meta;
-            document.getElementById('detail-title').textContent = project.title;
-            document.getElementById('detail-gallery-heading').textContent = project.galleryHeading || 'CAD, Drawings & Photos';
+    function showView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
 
-            document.getElementById('detail-tags').innerHTML = project.tags.map(tag => `
-                <span ${tag.noTranslate ? 'translate="no"' : ''} class="${tag.highlight ? 'pill-teal font-medium' : 'surface-2'} tabular-nums px-2.5 py-1 rounded-[7px] font-mono text-xs" ${tag.highlight ? '' : 'style="color: var(--ink-primary);"'}>${tag.label}</span>
-            `).join('');
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName || (viewName === 'detail' && btn.dataset.nav === 'projects'));
+      });
 
-            document.getElementById('detail-sections').innerHTML = project.sections.map(sec => `
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8">
-                    <div class="flex items-center md:items-start gap-2 pt-0.5">
-                        <i data-lucide="${sec.icon}" class="w-4 h-4 stroke-w-semibold shrink-0" style="color: ${sec.color};" aria-hidden="true"></i>
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">${sec.label}</h3>
-                    </div>
-                    <div class="md:col-span-3 min-w-0">
-                        <p class="text-sm sm:text-base font-normal leading-relaxed" style="color: var(--ink-secondary);">${sec.text}</p>
-                    </div>
-                </div>
-            `).join('');
+      if (viewName === 'detail') {
+        header.classList.add('overlay-dark');
+      } else {
+        header.classList.remove('overlay-dark', 'scrolled');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
-            const renderFigureCard = (item) => {
-                const stageClass = item.whiteBg ? 'cad-paper-stage p-3' : 'photo-stage';
-                const imgClass = item.imgClass || 'w-full h-full object-contain';
-                const onErrorHandler = item.fallbackSrc
-                    ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1'; this.src='${item.fallbackSrc}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}`
-                    : `this.style.display='none'; this.nextElementSibling.classList.remove('hidden');`;
+    window.addEventListener('scroll', () => {
+      if (header.classList.contains('overlay-dark')) {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      }
+    });
 
-                const visualHtml = item.isVideo
-                    ? `<video src="${item.src}" poster="${item.poster || ''}" autoplay loop muted playsinline class="w-full h-full object-cover object-center"></video>`
-                    : (item.src
-                        ? `<img src="${item.src}" alt="${item.title}" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${imgClass}" onerror="${onErrorHandler}" /><span class="hidden w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`
-                        : `<span class="w-full h-full p-4 flex items-center justify-center">${item.svg}</span>`);
+    function scrollTrack(dx) {
+      document.getElementById('home-carousel').scrollBy({ left: dx, behavior: 'smooth' });
+    }
 
-                return `
-                    <figure class="surface-1 overflow-hidden flex flex-col" style="border-radius: var(--card-r);">
-                        <div class="px-4 py-2.5 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
-                            <span class="font-mono tabular-nums text-[11px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
-                            <i data-lucide="${item.isVideo ? 'play-circle' : 'zoom-in'}" class="w-3.5 h-3.5 stroke-w-regular" style="color: var(--ink-muted);" aria-hidden="true"></i>
-                        </div>
-                        <div class="card-media-shell">
-                            <button type="button" id="media-${item.id}" onclick="openLightbox('${project.id}', '${item.id}')" aria-label="Enlarge ${item.title}" class="card-media-inner ${stageClass} cursor-zoom-in h-52 w-full flex items-center justify-center">
-                                ${visualHtml}
-                            </button>
-                        </div>
-                        <figcaption class="p-4">
-                            <div class="font-semibold text-sm" style="color: var(--ink-primary);">${item.title}</div>
-                            <p class="text-xs font-normal mt-1 leading-relaxed" style="color: var(--ink-secondary);">${item.subtitle}</p>
-                        </figcaption>
-                    </figure>
-                `;
-            };
+    function openLightbox(src, caption, isVideo = false) {
+      const mediaEl = document.getElementById('lightbox-media');
+      mediaEl.innerHTML = isVideo
+        ? `<video src="${src}" autoplay loop muted controls playsinline></video>`
+        : `<img src="${src}" alt="${caption}" />`;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-media').innerHTML = '';
+    }
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-            const inlineFigIds = new Set();
-            const summaryEl = document.getElementById('detail-summary');
-            if (project.summary) {
-                const specCols = (project.summary.specs && project.summary.specs.length === 3)
-                    ? 'grid-cols-1 sm:grid-cols-3'
-                    : 'grid-cols-2 sm:grid-cols-4';
-                const specsHtml = project.summary.specs ? `
-                    <div class="grid ${specCols} gap-3">
-                        ${project.summary.specs.map(s => `
-                            <div class="surface-1 p-3.5" style="border-radius: 12px;">
-                                <div class="text-xs" style="color: var(--ink-muted);">${s.label}</div>
-                                <div class="font-mono tabular-nums text-base font-semibold mt-1" style="color: var(--ink-primary);">${s.value}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : '';
+    function openProject(id) {
+      const heroImg = document.getElementById('detail-hero-img');
+      const heroTitle = document.getElementById('detail-hero-title');
+      const heroSpec = document.getElementById('detail-hero-spec');
+      const body = document.getElementById('detail-body');
 
-                const tablesHtml = (project.summary.tables || []).map(tbl => {
-                    const matchedFigs = (tbl.figureIds || [])
-                        .map(id => project.gallery.find(g => g.id === id))
-                        .filter(Boolean);
-                    matchedFigs.forEach(f => inlineFigIds.add(f.id));
+      if (id === 'nozzle') {
+        heroImg.src = 'assets/nozzle-mach-pathlines.png';
+        heroTitle.textContent = 'Rao Bell Nozzle';
+        heroSpec.textContent = '2.0 kN Methalox Engine | 3.0 MPa Chamber | Mach 2.74 Exit | 1.70 Min FoS |';
+        body.innerHTML = `
+          <div class="spec-strip">
+            <div class="spec-box"><div class="spec-box-label">Chamber Pressure</div><div class="spec-box-val">3.0 MPa</div></div>
+            <div class="spec-box"><div class="spec-box-label">Throat Diameter</div><div class="spec-box-val">24.04 mm</div></div>
+            <div class="spec-box"><div class="spec-box-label">Exit Diameter</div><div class="spec-box-val">51.87 mm</div></div>
+          </div>
 
-                    const figsHtml = matchedFigs.length ? `
-                        <div class="grid ${tbl.figureCols || 'grid-cols-1 sm:grid-cols-2'} gap-5 pt-2">
-                            ${matchedFigs.map(renderFigureCard).join('')}
-                        </div>
-                    ` : '';
+          <div class="analysis-block">
+            <h2 class="section-h2">Compressible CFD Validation.</h2>
+            <div class="data-table-wrap">
+              <table class="eng-table">
+                <thead>
+                  <tr><th>Parameter</th><th class="num">1D MATLAB</th><th class="num">Ansys Fluent 3D</th><th class="num">% Diff</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Mass Flow Rate (ṁ)</strong></td><td class="num">0.7675 kg/s</td><td class="num">0.7638 kg/s</td><td class="num"><strong>0.48%</strong></td></tr>
+                  <tr><td><strong>Exit Mach Number (Me)</strong></td><td class="num">2.77</td><td class="num">2.74</td><td class="num"><strong>1.15%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="paired-figs cols-2">
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-mach-pathlines.png', 'Ansys Fluent Mach Number Pathlines (0.04 to 3.05)')">
+                <div class="fig-card-media"><img src="assets/nozzle-mach-pathlines.png" alt="Mach Pathlines"/></div>
+                <div class="fig-card-cap"><strong>Mach Number Pathlines</strong><span>Accelerating from Mach 0.04 in the chamber to Mach 2.74 average (3.05 local) at the exit.</span></div>
+              </div>
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-flow-animation.mp4', 'Looping Ansys Fluent Particle Pathline Pulse', true)">
+                <div class="fig-card-media"><video src="assets/nozzle-flow-animation.mp4" poster="assets/nozzle-mach-pathlines.png" autoplay loop muted playsinline></video></div>
+                <div class="fig-card-cap"><strong>Animated Flow Path</strong><span>Looping Fluent pathline animation showing choking at the throat and supersonic expansion.</span></div>
+              </div>
+            </div>
+          </div>
 
-                    return `
-                        <div class="space-y-3">
-                            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">${tbl.title}</h3>
-                            <div class="overflow-x-auto surface-1" style="border-radius: 12px;">
-                                <table class="w-full text-xs sm:text-sm text-left border-collapse">
-                                    <thead>
-                                        <tr style="background: var(--primary); color: var(--ink-on-accent);">
-                                            ${tbl.headers.map(h => `
-                                                <th class="px-3.5 py-2.5 font-semibold ${h.align === 'right' ? 'text-right' : 'text-left'}">${h.text}</th>
-                                            `).join('')}
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        ${tbl.rows.map((row, rIdx) => `
-                                            <tr style="${rIdx > 0 ? 'border-top: 1px solid var(--border-subtle);' : ''}">
-                                                ${row.map(cell => `
-                                                    <td class="px-3.5 py-2.5 ${cell.align === 'right' ? 'text-right' : 'text-left'} ${cell.mono ? 'font-mono tabular-nums' : ''} ${cell.bold ? 'font-semibold' : ''}" style="color: ${cell.muted ? 'var(--ink-secondary)' : 'var(--ink-primary)'};">${cell.text}</td>
-                                                `).join('')}
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                            ${figsHtml}
-                        </div>
-                    `;
-                }).join('');
+          <div class="analysis-block">
+            <h2 class="section-h2">Static Structural FEA.</h2>
+            <div class="data-table-wrap">
+              <table class="eng-table">
+                <thead>
+                  <tr><th>Metric</th><th class="num">FEA Result</th><th>Location &amp; Engineering Note</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Max von Mises Stress</strong></td><td class="num">146.9 MPa</td><td class="note">Inner converging corner (stress concentration + clamp bending)</td></tr>
+                  <tr><td><strong>Min Factor of Safety</strong></td><td class="num"><strong>1.70</strong></td><td class="note">vs. 250 MPa yield strength (Structural Steel baseline)</td></tr>
+                  <tr><td><strong>Max Total Deformation</strong></td><td class="num">0.074 mm</td><td class="note">Unsupported exit lip under conservative 3.0 MPa uniform load</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="paired-figs cols-3">
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-fea-stress.png', 'Equivalent von Mises Stress — 146.9 MPa Max')">
+                <div class="fig-card-media"><img src="assets/nozzle-fea-stress.png" alt="Equivalent Stress"/></div>
+                <div class="fig-card-cap"><strong>Equivalent Stress</strong><span>146.9 MPa peak at inner converging corner.</span></div>
+              </div>
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-fea-fos.png', 'Safety Factor — 1.70 Min')">
+                <div class="fig-card-media"><img src="assets/nozzle-fea-fos.png" alt="Safety Factor"/></div>
+                <div class="fig-card-cap"><strong>Safety Factor</strong><span>1.70 min FoS vs. 250 MPa yield strength.</span></div>
+              </div>
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-fea-deformation.png', 'Total Deformation — 0.074 mm Max')">
+                <div class="fig-card-media"><img src="assets/nozzle-fea-deformation.png" alt="Total Deformation"/></div>
+                <div class="fig-card-cap"><strong>Total Deformation</strong><span>0.074 mm max at unsupported exit lip.</span></div>
+              </div>
+            </div>
+          </div>
 
-                const assumptionsHtml = project.summary.assumptions ? `
-                    <div class="surface-1 p-4 sm:p-5 space-y-2" style="border-radius: 12px;">
-                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">Key Modeling Assumptions &amp; Limitations</h3>
-                        <ul class="text-xs sm:text-sm space-y-1.5 list-disc pl-4 leading-relaxed" style="color: var(--ink-secondary);">
-                            ${project.summary.assumptions.map(a => `<li>${a}</li>`).join('')}
-                        </ul>
-                    </div>
-                ` : '';
+          <div class="analysis-block">
+            <h2 class="section-h2">SolidWorks CAD.</h2>
+            <div class="paired-figs cols-2">
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-cad-chamber.png', 'SolidWorks CAD — Chamber Inlet')">
+                <div class="fig-card-media light"><img src="assets/nozzle-cad-chamber.png" alt="Chamber Inlet CAD"/></div>
+                <div class="fig-card-cap"><strong>Chamber Inlet View</strong><span>Revolved 3D chamber and converging section from MATLAB coordinates.</span></div>
+              </div>
+              <div class="fig-card" onclick="openLightbox('assets/nozzle-cad-exit.png', 'SolidWorks CAD — 80% Rao Bell Exit')">
+                <div class="fig-card-media light"><img src="assets/nozzle-cad-exit.png" alt="Bell Exit CAD"/></div>
+                <div class="fig-card-cap"><strong>80% Rao Bell Exit View</strong><span>41.55 mm bell length with 51.87 mm exit diameter.</span></div>
+              </div>
+            </div>
+          </div>
 
-                summaryEl.innerHTML = specsHtml + tablesHtml + assumptionsHtml;
-                summaryEl.classList.remove('hidden');
-            } else {
-                summaryEl.innerHTML = '';
-                summaryEl.classList.add('hidden');
-            }
+          <div class="narrative-block">
+            <h2>Key Assumptions.</h2>
+            <ul>
+              <li><strong>No Active Cooling:</strong> Adiabatic wall CFD and pressure-only FEA; real 3,350 K hot-fire hardware requires regenerative cooling or refractory/ablative liners.</li>
+              <li><strong>Constant-γ Ideal Gas:</strong> Exhaust modeled with constant γ = 1.22, whereas real combustion gas properties shift slightly as temperature drops down the bell.</li>
+              <li><strong>Internal Domain Only:</strong> Fluid domain ends at the exit plane (101.3 kPa), so external atmospheric shock diamonds are not captured.</li>
+            </ul>
+          </div>
+        `;
+      } else if (id === 'manifold') {
+        heroImg.src = 'assets/regen-chamber.jpg';
+        heroTitle.textContent = 'Chemical Circulation System';
+        heroSpec.textContent = 'UW Rocketry Propulsion | DFMA (~80% Stock Saved) | GD&T & O-Ring Sealing |';
+        body.innerHTML = `
+          <div class="pillars-grid">
+            <div>
+              <div class="pillar-img contain" onclick="openLightbox('assets/manifold-assembly.png', 'Bolted Fluid Manifold Assembly')"><img src="assets/manifold-assembly.png" alt="Manifold Assembly"/></div>
+              <h2 class="pillar-title">DFMA Optimization.</h2>
+              <p class="pillar-text">Modeled two custom bolted fluid manifold attachments in SolidWorks around the 3D-printed regeneratively cooled chamber port geometry, cutting raw stock usage by ~80% while keeping full structural and bolt-clamping support.</p>
+            </div>
+            <div>
+              <div class="pillar-img contain" onclick="openLightbox('assets/manifold-lid-drawing.png', 'ASME GD&T Manufacturing Drawing')"><img src="assets/manifold-lid-drawing.png" alt="GD&T Drawing"/></div>
+              <h2 class="pillar-title">Sealing &amp; GD&amp;T.</h2>
+              <p class="pillar-text">Sized custom O-ring glands for 27% static face seal compression and 16% radial seal compression to stay leak-tight under pumping pressure, documented with full ASME GD&amp;T drawings (datums, flatness, position).</p>
+            </div>
+            <div>
+              <div class="pillar-img contain" onclick="openLightbox('assets/manifold-piston.png', 'Manifold Piston & Lathe Operations')"><img src="assets/manifold-piston.png" alt="Manifold Piston"/></div>
+              <h2 class="pillar-title">Manufacturing.</h2>
+              <p class="pillar-text">Planned waterjet cutting for bolt-hole accuracy followed by manual lathe turning and O-ring grooving, alongside hands-on lathe machining of a female NPT adapter directly from shop drawings.</p>
+            </div>
+          </div>
 
-            // Quick-Jump Edge-Faded Figure Carousel
-            document.getElementById('detail-carousel').innerHTML = project.gallery.map(item => `
-                <button type="button" onclick="openLightbox('${project.id}', '${item.id}')" class="surface-interactive shrink-0 flex items-center gap-2.5 pr-3.5 text-left" style="padding: var(--thumb-pad); padding-right: 0.875rem; border-radius: var(--thumb-r);">
-                    <span class="relative w-10 h-10 overflow-hidden flex items-center justify-center shrink-0 ${item.whiteBg ? 'cad-paper-stage p-1' : 'photo-stage'}" style="border-radius: var(--thumb-inner-r); border: 1px solid var(--border-subtle);">
-                        <img src="${item.isVideo ? (item.poster || '') : item.src}" alt="" width="${item.w}" height="${item.h}" loading="lazy" decoding="async" class="${item.whiteBg ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}" />
-                        ${item.isVideo ? '<span class="absolute inset-0 flex items-center justify-center bg-black/35"><i data-lucide="play" class="w-3.5 h-3.5 text-white fill-white" aria-hidden="true"></i></span>' : ''}
-                    </span>
-                    <span class="leading-tight">
-                        <span class="block font-mono tabular-nums text-[10px] font-medium" style="color: var(--secondary-text);">${item.tag}</span>
-                        <span class="block text-xs font-medium whitespace-nowrap" style="color: var(--ink-primary);">${item.title}</span>
-                    </span>
-                </button>
-            `).join('');
+          <div class="edge-strip-wrap">
+            <div class="edge-strip">
+              <img src="assets/regen-chamber.jpg" alt="Regeneratively cooled chamber" onclick="openLightbox(this.src, this.alt)"/>
+              <img src="assets/manifold-assembly.png" alt="Manifold Assembly" onclick="openLightbox(this.src, this.alt)"/>
+              <img src="assets/manifold-lid.png" alt="Manifold Lid CAD" onclick="openLightbox(this.src, this.alt)"/>
+              <img src="assets/manifold-lid-drawing.png" alt="Manifold Lid Drawing" onclick="openLightbox(this.src, this.alt)"/>
+              <img src="assets/manifold-piston-drawing.png" alt="Manifold Piston Drawing" onclick="openLightbox(this.src, this.alt)"/>
+            </div>
+          </div>
 
-            // Gallery Cards (remaining figures not already paired under tables)
-            const remainingGallery = project.gallery.filter(item => !inlineFigIds.has(item.id));
-            document.getElementById('detail-gallery').innerHTML = remainingGallery.map(renderFigureCard).join('');
+          <div class="narrative-block">
+            <h2>Problem &amp; Purpose.</h2>
+            <p>Because the 3D-printed regeneratively cooled combustion chamber retains rough internal cooling channel surfaces, wall friction increases pressure drop and restricts coolant flow. This closed-loop chemical circulation system smooths those internal channels cleanly before hot-fire testing.</p>
+          </div>
+        `;
+      } else {
+        heroImg.src = 'assets/launch-rail.jpg';
+        heroTitle.textContent = 'Model Rocket Challenge';
+        heroSpec.textContent = 'OpenRocket | 28 cm / 29.5 g Airframe | 149 m Apogee | 1.4 Calibers Stability |';
+        body.innerHTML = `
+          <div class="pillars-grid">
+            <div>
+              <div class="pillar-img contain" onclick="openLightbox('assets/openrocket-simulation.png', 'OpenRocket Flight Simulation')"><img src="assets/openrocket-simulation.png" alt="OpenRocket Simulation"/></div>
+              <h2 class="pillar-title">Simulation.</h2>
+              <p class="pillar-text">Collaborated in a team of four under tight time constraints to design a 28 cm, 29.5 g rocket in OpenRocket, targeting a 1.4-caliber stability margin, 149 m predicted apogee, and 69.1 m/s peak velocity.</p>
+            </div>
+            <div>
+              <div class="pillar-img" onclick="openLightbox('assets/rocket-assembly.jpg', 'Lightweight Airframe Assembly')"><img src="assets/rocket-assembly.jpg" alt="Rocket Assembly"/></div>
+              <h2 class="pillar-title">Prototyping.</h2>
+              <p class="pillar-text">Manufactured lightweight airframe and fin hardware and integrated a compact parachute recovery system built for rapid field assembly.</p>
+            </div>
+            <div>
+              <div class="pillar-img" onclick="openLightbox('assets/completed-rocket.jpg', 'Flight-Ready Rocket')"><img src="assets/completed-rocket.jpg" alt="Completed Rocket"/></div>
+              <h2 class="pillar-title">Adaptability.</h2>
+              <p class="pillar-text">When pre-launch fin damage occurred at the pad, we quickly adjusted nose counterweights to rebalance the center of gravity, achieving a stable launch and intact parachute recovery.</p>
+            </div>
+          </div>
+        `;
+      }
 
-            const nextBtn = document.getElementById('next-project-btn');
-            document.getElementById('next-project-label').textContent = project.nextLabel;
-            nextBtn.href = `#project/${project.nextId}`;
-            nextBtn.onclick = (e) => {
-                e.preventDefault();
-                navigateToProject(project.nextId);
-            };
-
-            document.getElementById('home-view').classList.add('hidden');
-            document.getElementById('project-view').classList.remove('hidden');
-
-            document.getElementById('detail-title').focus({ preventScroll: true });
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            window.lucide?.createIcons();
-        }
-
-        function navigateHome(updateHash = true) {
-            document.getElementById('project-view').classList.add('hidden');
-            document.getElementById('home-view').classList.remove('hidden');
-            if (updateHash && window.location.hash) {
-                try {
-                    history.pushState("", document.title, window.location.pathname + window.location.search);
-                } catch {
-                    window.location.hash = '';
-                }
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function navigateToSection(sectionId) {
-            const isProjectOpen = !document.getElementById('project-view').classList.contains('hidden');
-            if (isProjectOpen) {
-                navigateHome(true);
-                setTimeout(() => {
-                    const el = document.getElementById(sectionId);
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 80);
-            } else {
-                const el = document.getElementById(sectionId);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function renderRoute() {
-            const lightbox = document.getElementById('lightbox');
-            if (lightbox.open) lightbox.close();
-
-            const hash = window.location.hash;
-            if (hash.startsWith('#project/')) {
-                const id = hash.slice('#project/'.length);
-                if (Object.prototype.hasOwnProperty.call(projectsData, id)) {
-                    openProject(id);
-                    return;
-                }
-            }
-            if (!document.getElementById('project-view').classList.contains('hidden')) {
-                navigateHome(false);
-            }
-        }
-
-        window.addEventListener('hashchange', renderRoute);
-        window.addEventListener('popstate', renderRoute);
-
-        // =========================================================================
-        // CAROUSEL BUTTON & KEYBOARD NAVIGATION
-        // =========================================================================
-        function scrollCarousel(id, delta) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            el.scrollBy({ left: delta, behavior: prefersReduced ? 'auto' : 'smooth' });
-        }
-
-        // =========================================================================
-        // LIGHTBOX ZOOM (Concentric inner radius: 24px - 16px = 8px; explicit dimensions)
-        // =========================================================================
-        function findGalleryItem(projectId, figId) {
-            const project = projectsData[projectId];
-            if (!project) return null;
-            return project.gallery.find(g => g.id === figId) || null;
-        }
-
-        function openLightbox(projectId, figId) {
-            const mediaEl = document.getElementById(`media-${figId}`);
-            const item = findGalleryItem(projectId, figId);
-            if (!mediaEl || !item) return;
-
-            document.getElementById('lightbox-caption').textContent = item.title;
-            const content = document.getElementById('lightbox-content');
-
-            if (item.isVideo) {
-                content.innerHTML = `<video src="${item.src}" poster="${item.poster || ''}" controls autoplay loop muted playsinline class="max-h-[70dvh] w-auto max-w-full" style="border-radius: var(--modal-inner-r);"></video>`;
-            } else {
-                const activeImg = mediaEl.querySelector('img');
-                if (activeImg && activeImg.style.display !== 'none') {
-                    const lbClass = item.lightboxClass || 'max-h-[68dvh] w-auto object-contain';
-                    if (item.whiteBg) {
-                        content.innerHTML = `
-                            <div class="cad-paper-stage w-full flex items-center justify-center p-4" style="border-radius: var(--modal-inner-r); border: 1px solid var(--border-subtle);">
-                                <img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" />
-                            </div>
-                        `;
-                    } else {
-                        content.innerHTML = `<img src="${activeImg.currentSrc || activeImg.src}" alt="${item.title}" width="${item.w}" height="${item.h}" class="${lbClass}" style="border-radius: var(--modal-inner-r);" />`;
-                    }
-                } else {
-                    content.innerHTML = `<div class="w-full max-w-2xl">${item.svg}</div>`;
-                }
-            }
-
-            const dialog = document.getElementById('lightbox');
-            dialog.onclose = () => { content.innerHTML = ''; };
-            dialog.showModal();
-        }
-
-        // =========================================================================
-        // UTILITIES: THEME TOGGLE (meta theme-color + aria-pressed), BLURRED SWAP, TOAST
-        // =========================================================================
-        function syncThemeMeta() {
-            const isDark = document.documentElement.classList.contains('dark');
-            const meta = document.getElementById('meta-theme-color');
-            if (meta) meta.setAttribute('content', isDark ? '#090C12' : '#F8F9FF');
-            const toggleBtn = document.getElementById('theme-toggle-btn');
-            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(isDark));
-        }
-
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            syncThemeMeta();
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2400);
-        }
-
-        function triggerIconSwap(buttonEl) {
-            if (!buttonEl) return;
-            const def = buttonEl.querySelector('[data-icon-default]');
-            const ok = buttonEl.querySelector('[data-icon-success]');
-            if (!def || !ok) return;
-            def.setAttribute('data-state', 'out');
-            ok.setAttribute('data-state', 'in');
-            clearTimeout(buttonEl._swapTimer);
-            buttonEl._swapTimer = setTimeout(() => {
-                def.setAttribute('data-state', 'in');
-                ok.setAttribute('data-state', 'out');
-            }, 1800);
-        }
-
-        async function copyText(text, label, buttonEl) {
-            try {
-                await navigator.clipboard.writeText(text);
-                triggerIconSwap(buttonEl);
-                showToast(`${label} copied: ${text}`);
-            } catch {
-                showToast(`Could not copy ${label} — select ${text} manually.`);
-            }
-        }
-
-        function copyEmail(btn) { copyText('alfiekang21@gmail.com', 'Email', btn); }
-        function copyPhone(btn) { copyText('647-613-2089', 'Phone', btn); }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            window.lucide?.createIcons();
-            syncThemeMeta();
-            renderRoute();
-        });
-    </script>
+      showView('detail');
+    }
+  </script>
 </body>
 </html>
