@@ -938,6 +938,11 @@
                 <!-- Populated by JS -->
             </section>
 
+            <!-- Structured Specs, Validation Tables & Assumptions -->
+            <section id="detail-summary" aria-label="Sizing, Validation & FEA Summary" class="hidden space-y-6 mb-14">
+                <!-- Populated by JS -->
+            </section>
+
             <!-- Project Media & Figures Gallery -->
             <section class="pt-10" style="border-top: 1px solid var(--border-default);">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
@@ -1019,7 +1024,7 @@
                 org: 'Personal Propulsion Project',
                 meta: 'PROPULSION • CFD, FEA & GAS DYNAMICS • DEC 2026',
                 title: 'Supersonic Combustion Chamber & Bell Nozzle',
-                galleryHeading: 'CFD & FEA Simulation, MATLAB Sizing & CAD Gallery',
+                galleryHeading: 'CFD & FEA Simulation & CAD Gallery',
                 tags: [
                     { label: '2\u00A0kN Thrust', highlight: true },
                     { label: 'Mach 2.74 Exit', highlight: true },
@@ -1059,6 +1064,69 @@
                         text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off MATLAB) and an average exit Mach of 2.74 (1.15% off 2.77), reaching Mach 3.05 locally. Static Structural FEA showed 146.9\u00A0MPa peak von Mises stress at the sharp inner 45\u00B0 converging corner (1.70 min FoS vs. 250\u00A0MPa yield) and 0.074\u00A0mm max deformation at the unsupported exit lip.'
                     }
                 ],
+                summary: {
+                    specs: [
+                        { label: 'Chamber Pressure', value: '3.0 MPa' },
+                        { label: 'Throat Diameter', value: '24.04 mm' },
+                        { label: 'Exit Diameter', value: '51.87 mm' },
+                        { label: 'Expansion Ratio (ε)', value: '4.66' }
+                    ],
+                    tables: [
+                        {
+                            title: '1D Isentropic vs. 3D CFD Validation (Ansys Fluent)',
+                            headers: [
+                                { text: 'Parameter', align: 'left' },
+                                { text: '1D MATLAB', align: 'right' },
+                                { text: 'Fluent 3D', align: 'right' },
+                                { text: '% Diff', align: 'right' }
+                            ],
+                            rows: [
+                                [
+                                    { text: 'Mass Flow Rate (ṁ)', bold: true },
+                                    { text: '0.7675 kg/s', mono: true, align: 'right' },
+                                    { text: '0.7638 kg/s', mono: true, align: 'right' },
+                                    { text: '0.48%', mono: true, bold: true, align: 'right' }
+                                ],
+                                [
+                                    { text: 'Exit Mach Number (Me)', bold: true },
+                                    { text: '2.77', mono: true, align: 'right' },
+                                    { text: '2.74', mono: true, align: 'right' },
+                                    { text: '1.15%', mono: true, bold: true, align: 'right' }
+                                ]
+                            ]
+                        },
+                        {
+                            title: 'Static Structural FEA (3.0 MPa Uniform Internal Pressure, Structural Steel)',
+                            headers: [
+                                { text: 'Metric', align: 'left' },
+                                { text: 'FEA Result', align: 'right' },
+                                { text: 'Location & Engineering Note', align: 'left' }
+                            ],
+                            rows: [
+                                [
+                                    { text: 'Max von Mises Stress', bold: true },
+                                    { text: '146.9 MPa', mono: true, align: 'right' },
+                                    { text: 'Inner 45° converging corner (stress concentration + clamp bending)', muted: true }
+                                ],
+                                [
+                                    { text: 'Min Factor of Safety', bold: true },
+                                    { text: '1.70', mono: true, bold: true, align: 'right' },
+                                    { text: 'vs. 250 MPa yield strength (Structural Steel baseline)', muted: true }
+                                ],
+                                [
+                                    { text: 'Max Total Deformation', bold: true },
+                                    { text: '0.074 mm', mono: true, align: 'right' },
+                                    { text: 'Unsupported exit lip (conservative 3.0 MPa uniform load)', muted: true }
+                                ]
+                            ]
+                        }
+                    ],
+                    assumptions: [
+                        '<strong>No Active Cooling:</strong> Adiabatic wall CFD and pressure-only FEA; real 3,350 K hot-fire hardware requires regenerative cooling or refractory/ablative liners.',
+                        '<strong>Constant-γ Ideal Gas:</strong> Exhaust modeled with constant γ = 1.22, whereas real combustion gas properties shift slightly as temperature drops down the bell.',
+                        '<strong>Internal Domain Only:</strong> Fluid domain ends at the exit plane (101.3 kPa), so external atmospheric shock diamonds are not captured.'
+                    ]
+                },
                 gallery: [
                     {
                         id: 'fig-nozzle-pathlines',
@@ -1105,20 +1173,8 @@
                         svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">SOLIDWORKS CAD // RAO BELL EXIT</text></svg>`
                     },
                     {
-                        id: 'fig-nozzle-matlab',
-                        tag: 'FIG 1.5',
-                        title: 'MATLAB Sizing Calculations',
-                        subtitle: '1D isentropic sizing calculations in MATLAB (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.77) used to export the Rao bell curve (rao_bell_sw.txt).',
-                        src: './assets/nozzle-matlab-sizing.png',
-                        w: 2176, h: 1381,
-                        whiteBg: false,
-                        imgClass: 'w-full h-full object-cover object-left-top',
-                        lightboxClass: 'max-h-[70dvh] w-auto object-contain',
-                        svg: `<svg viewBox="0 0 360 200" aria-hidden="true" class="w-full h-full" fill="none"><text x="180" y="100" text-anchor="middle" fill="#0B1C30" font-family="JetBrains Mono, monospace" font-size="10">MATLAB // ROCKET_NOZZLE.M</text></svg>`
-                    },
-                    {
                         id: 'fig-nozzle-fea-stress',
-                        tag: 'FIG 1.6',
+                        tag: 'FIG 1.5',
                         title: 'Static Structural FEA — Equivalent Stress',
                         subtitle: 'Ansys Mechanical von Mises stress under 3.0 MPa internal pressure (146.9 MPa peak at the sharp inner 45° converging corner due to stress concentration and clamp bending).',
                         src: './assets/nozzle-fea-stress.png',
@@ -1130,7 +1186,7 @@
                     },
                     {
                         id: 'fig-nozzle-fea-fos',
-                        tag: 'FIG 1.7',
+                        tag: 'FIG 1.6',
                         title: 'Static Structural FEA — Safety Factor',
                         subtitle: 'Minimum Safety Factor of 1.70 against 250 MPa yield strength (Structural Steel baseline) under conservative 3.0 MPa uniform pressure.',
                         src: './assets/nozzle-fea-fos.png',
@@ -1142,7 +1198,7 @@
                     },
                     {
                         id: 'fig-nozzle-fea-deformation',
-                        tag: 'FIG 1.8',
+                        tag: 'FIG 1.7',
                         title: 'Static Structural FEA — Total Deformation',
                         subtitle: 'Max total deformation of 0.074 mm at the unsupported exit lip (largest diameter farthest from the fixed chamber inlet).',
                         src: './assets/nozzle-fea-deformation.png',
@@ -1404,6 +1460,61 @@
                     </div>
                 </div>
             `).join('');
+
+            const summaryEl = document.getElementById('detail-summary');
+            if (project.summary) {
+                const specsHtml = project.summary.specs ? `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${project.summary.specs.map(s => `
+                            <div class="surface-1 p-3.5" style="border-radius: 12px;">
+                                <div class="text-xs" style="color: var(--ink-muted);">${s.label}</div>
+                                <div class="font-mono tabular-nums text-base font-semibold mt-1" style="color: var(--ink-primary);">${s.value}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                const tablesHtml = (project.summary.tables || []).map(tbl => `
+                    <div class="space-y-2">
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">${tbl.title}</h3>
+                        <div class="overflow-x-auto surface-1" style="border-radius: 12px;">
+                            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                                <thead>
+                                    <tr style="background: var(--primary); color: var(--ink-on-accent);">
+                                        ${tbl.headers.map(h => `
+                                            <th class="px-3.5 py-2.5 font-semibold ${h.align === 'right' ? 'text-right' : 'text-left'}">${h.text}</th>
+                                        `).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${tbl.rows.map((row, rIdx) => `
+                                        <tr style="${rIdx > 0 ? 'border-top: 1px solid var(--border-subtle);' : ''}">
+                                            ${row.map(cell => `
+                                                <td class="px-3.5 py-2.5 ${cell.align === 'right' ? 'text-right' : 'text-left'} ${cell.mono ? 'font-mono tabular-nums' : ''} ${cell.bold ? 'font-semibold' : ''}" style="color: ${cell.muted ? 'var(--ink-secondary)' : 'var(--ink-primary)'};">${cell.text}</td>
+                                            `).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `).join('');
+
+                const assumptionsHtml = project.summary.assumptions ? `
+                    <div class="surface-1 p-4 sm:p-5 space-y-2" style="border-radius: 12px;">
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-primary);">Key Modeling Assumptions &amp; Limitations</h3>
+                        <ul class="text-xs sm:text-sm space-y-1.5 list-disc pl-4 leading-relaxed" style="color: var(--ink-secondary);">
+                            ${project.summary.assumptions.map(a => `<li>${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : '';
+
+                summaryEl.innerHTML = specsHtml + tablesHtml + assumptionsHtml;
+                summaryEl.classList.remove('hidden');
+            } else {
+                summaryEl.innerHTML = '';
+                summaryEl.classList.add('hidden');
+            }
 
             // Quick-Jump Edge-Faded Figure Carousel
             document.getElementById('detail-carousel').innerHTML = project.gallery.map(item => `
