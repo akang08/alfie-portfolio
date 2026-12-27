@@ -1062,7 +1062,7 @@
                         label: 'Sizing',
                         icon: 'cpu',
                         color: 'var(--primary-text)',
-                        text: 'Wrote a MATLAB script using 1D isentropic equations (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to calculate the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the coordinates to SolidWorks.'
+                        text: 'Used 1D isentropic flow formulas in MATLAB (γ\u00A0=\u00A01.22, contraction ratio\u00A04.0) to solve for the throat radius (12.0\u00A0mm), exit radius (25.9\u00A0mm), 41.55\u00A0mm Rao bell length, 265.7\u00A0s Isp, 0.7675\u00A0kg/s mass flow, and Mach\u00A02.77 exit, then exported the contour curve to SolidWorks.'
                     },
                     {
                         label: 'CAD & CFD',
@@ -1074,7 +1074,7 @@
                         label: 'Results',
                         icon: 'check-circle-2',
                         color: 'var(--secondary-text)',
-                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off the MATLAB calculation, with a net imbalance of −1.13\u00A0×\u00A010⁻⁶\u00A0kg/s) and an average exit Mach number of 2.74 (1.15% off the 2.77 estimate), reaching a peak local Mach of 3.05.'
+                        text: 'Ansys Fluent gave a mass flow rate of 0.7638\u00A0kg/s (0.48% off the MATLAB calculation) and an average exit Mach number of 2.74 (1.15% off the 2.77 estimate), reaching a peak local Mach of 3.05.'
                     }
                 ],
                 gallery: [
@@ -1125,8 +1125,8 @@
                     {
                         id: 'fig-nozzle-matlab',
                         tag: 'FIG 1.5',
-                        title: 'MATLAB Sizing Script',
-                        subtitle: 'Rocket_Nozzle.m script calculating the 1D isentropic sizing (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.77) and exporting rao_bell_sw.txt.',
+                        title: 'MATLAB Sizing Calculations',
+                        subtitle: '1D isentropic sizing calculations in MATLAB (F = 2,000 N, γ = 1.22, Isp = 265.7 s, Me = 2.77) used to export the Rao bell curve (rao_bell_sw.txt).',
                         src: './assets/nozzle-matlab-sizing.png',
                         w: 2176, h: 1381,
                         whiteBg: false,
@@ -1138,7 +1138,7 @@
                         id: 'fig-nozzle-flux',
                         tag: 'FIG 1.6',
                         title: 'Fluent Mass Flow Report',
-                        subtitle: 'Inlet and outlet mass flow rate of 0.7638 kg/s (0.48% from MATLAB) with a −1.13 × 10⁻⁶ kg/s net imbalance.',
+                        subtitle: 'Inlet and outlet mass flow rate of 0.7638 kg/s (0.48% from the MATLAB calculation).',
                         src: './assets/nozzle-cfd-flux-report.png',
                         w: 1098, h: 742,
                         whiteBg: false,
